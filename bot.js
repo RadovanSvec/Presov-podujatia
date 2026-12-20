@@ -1,0 +1,1752 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as cheerio from 'cheerio';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, 'docs');
+const TZ = 'Europe/Bratislava';
+const BROWSER_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'sk-SK,sk;q=0.9,cs;q=0.8,en;q=0.7',
+};
+
+const DAYS = ['Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota', 'Nedeľa'];
+const MONTHS = [
+  'januára', 'februára', 'marca', 'apríla', 'mája', 'júna',
+  'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra',
+];
+const MONTH_MAP = {
+  januar: 1, januara: 1,
+  februar: 2, februara: 2,
+  marec: 3, marca: 3,
+  april: 4, aprila: 4,
+  maj: 5, maja: 5,
+  jun: 6, juna: 6,
+  jul: 7, jula: 7,
+  august: 8, augusta: 8,
+  september: 9, septembra: 9,
+  oktober: 10, oktobra: 10,
+  november: 11, novembra: 11,
+  december: 12, decembra: 12,
+};
+const OTHER = 'Iné';
+
+// Generic button/link captions and non-event entries that must never become titles
+const BAD_TITLES = new Set([
+  'viac info',
+  'viac informacii',
+  'viac o podujati',
+  'detail',
+  'detail podujatia',
+  'citat viac',
+  'zistit viac',
+  'podrobnosti',
+  'vstupenky',
+  'kupit vstupenky',
+  'program',
+  'viac',
+  'darcekova poukazka',
+  'nadchadzajuce podujatia',
+  'aktualne podujatia',
+  'kalendar podujati',
+  'pozri viac',
+]);
+
+// Known pure venue names that heuristic scrapers sometimes mistake for titles
+const VENUE_ONLY_TITLES = new Set([
+  'stromoradie',
+  'kino scala',
+  'kino scala presov',
+  'wave',
+  'wave presov',
+  'wave centrum nezavislej kultury',
+  'hlavna ulica',
+  'velka scena',
+  'mala scena',
+  'historicka budova',
+  'pko presov',
+  'park kultury a oddychu',
+  'msks sabinov',
+]);
+
+const STOP_WORDS = new Set([
+  'a', 'aj', 'ale', 'and', 'ako', 'bez', 'cez', 'do', 'ho', 'ich', 'in', 'je',
+  'k', 'ku', 'na', 'nad', 'o', 'od', 'po', 'pod', 'pre', 'pri', 's', 'sa', 'si',
+  'so', 'the', 'u', 'v', 'vo', 'z', 'za', 'zo', 'presov', 'presove', 'show',
+  'comedy', 'koncert', 'divadlo', 'vystava', 'podujatie', 'special', 'live',
+]);
+
+// ---------------------------------------------------------------- datetime ---
+// Naive local datetimes in Europe/Bratislava are stored as UTC timestamps so
+// arithmetic never shifts with the host machine's timezone.
+
+function makeNaive(year, month, day, hour = 0, minute = 0, second = 0) {
+  const d = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+  if (
+    d.getUTCFullYear() !== year ||
+    d.getUTCMonth() !== month - 1 ||
+    d.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return d;
+}
+
+function toLocalNaive(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+  const map = {};
+  for (const p of parts) {
+    if (p.type !== 'literal') map[p.type] = Number(p.value);
+  }
+  const hour = map.hour === 24 ? 0 : map.hour;
+  return new Date(Date.UTC(map.year, map.month - 1, map.day, hour, map.minute, map.second));
+}
+
+function nowNaive() {
+  return toLocalNaive(new Date());
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function toIsoNaive(d) {
+  return (
+    `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}` +
+    `T${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`
+  );
+}
+
+function toDateStr(d) {
+  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+}
+
+function toCompactDate(d) {
+  return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}`;
+}
+
+function toCompactDateTime(d) {
+  return `${toCompactDate(d)}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}`;
+}
+
+function addDays(d, days) {
+  return new Date(d.getTime() + days * 86400000);
+}
+
+function addHours(d, hours) {
+  return new Date(d.getTime() + hours * 3600000);
+}
+
+function startOfDay(d) {
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 0, 0, 0));
+}
+
+function weekdayMondayFirst(d) {
+  return (d.getUTCDay() + 6) % 7;
+}
+
+// ----------------------------------------------------------------- helpers ---
+
+function fold(s) {
+  return String(s ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function isBadTitle(title) {
+  const norm = fold(title)
+    .replace(/[^a-z0-9\s]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!norm || norm.length < 3) return true;
+  if (BAD_TITLES.has(norm)) return true;
+  if (VENUE_ONLY_TITLES.has(norm)) return true;
+  if (/^(viac|detail|citat|kupit|podrobnosti)\b/.test(norm) && norm.split(' ').length <= 3) {
+    return true;
+  }
+  return false;
+}
+
+function extractTextWithSpaces($, el) {
+  const parts = [];
+  function walk(node) {
+    if (!node) return;
+    if (node.type === 'text') {
+      parts.push(node.data || '');
+      return;
+    }
+    if (node.type === 'tag') {
+      const name = node.name?.toLowerCase();
+      if (name === 'script' || name === 'style' || name === 'noscript') return;
+      parts.push(' ');
+      if (node.children) {
+        for (const child of node.children) walk(child);
+      }
+      parts.push(' ');
+    } else if (node.children) {
+      for (const child of node.children) walk(child);
+    }
+  }
+  walk(el);
+  return parts.join('');
+}
+
+function clean(s, limit = null) {
+  const raw = String(s ?? '');
+  const $ = cheerio.load(`<div>${raw}</div>`, null, false);
+  let text = extractTextWithSpaces($, $('div').get(0));
+  text = text.replace(/\s+/g, ' ').trim();
+  if (limit && text.length > limit) {
+    const sliced = text.slice(0, limit);
+    const idx = sliced.lastIndexOf(' ');
+    text = (idx > 0 ? sliced.slice(0, idx) : sliced) + '…';
+  }
+  return text;
+}
+
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
+function safeUrl(url) {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.href;
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+function resolveUrl(base, rel) {
+  if (!rel) return '';
+  try {
+    return new URL(String(rel), base).href;
+  } catch {
+    return '';
+  }
+}
+
+function isBotChallenge(htmlText) {
+  if (!htmlText) return false;
+  return (
+    htmlText.includes('Počkajte prosím, kým sa overí vaša žiadosť') ||
+    htmlText.includes('cf-browser-verification') ||
+    htmlText.includes('_cf_chl_opt')
+  );
+}
+
+async function fetchText(url, { accept = BROWSER_HEADERS.Accept } = {}) {
+  let lastErr;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const res = await fetch(url, {
+        headers: {
+          ...BROWSER_HEADERS,
+          Accept: accept,
+        },
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!res.ok) {
+        if (res.status === 429 && i === 0) {
+          await new Promise((r) => setTimeout(r, 1200));
+          lastErr = new Error(`HTTP ${res.status}`);
+          continue;
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const text = await res.text();
+      if (isBotChallenge(text)) {
+        throw new Error('Anti-bot JS challenge');
+      }
+      return text;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
+}
+
+async function fetchJson(url) {
+  const txt = await fetchText(url, { accept: 'application/json,text/plain,*/*' });
+  return JSON.parse(txt);
+}
+
+const DATE_RE = /(?<!\d)(\d{1,2})\s*\.\s*(\d{1,2})\s*\.(?:\s*(\d{4}))?(?!\d)/g;
+const WORD_DATE_RE =
+  /(?<!\d)(\d{1,2})\s*\.\s*(janu[aá]ra?|febru[aá]ra?|marca?|marec|apr[ií]la?|m[aá]ja?|j[uú]na?|j[uú]la?|augusta?|septembra?|september|okt[oó]bra?|okt[oó]ber|novembra?|november|decembra?|december)(?:\s+(\d{4}))?/gi;
+const TIME_RE = /(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)/;
+const TIME2_RE = /\b(?:o|od)\s+([01]?\d|2[0-3])[.:]([0-5]\d)\s*(?:h|hod)?/i;
+
+function findDate(text, ref = null) {
+  const src = String(text ?? '');
+  const refDay = startOfDay(ref || nowNaive());
+
+  // 1. Numeric Slovak date: 21. 12. 2026 or 21.12.
+  const re = new RegExp(DATE_RE.source, 'g');
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const day = Number(m[1]);
+    const month = Number(m[2]);
+    const hasYear = Boolean(m[3]);
+    const year = hasYear ? Number(m[3]) : refDay.getUTCFullYear();
+    let date = makeNaive(year, month, day);
+    if (!date) continue;
+    if (!hasYear && date < addDays(refDay, -60)) {
+      date = makeNaive(year + 1, month, day);
+      if (!date) continue;
+    }
+    const window = src.slice(re.lastIndex, re.lastIndex + 80);
+    const t = TIME_RE.exec(window) || TIME2_RE.exec(window);
+    if (t) {
+      const dt = makeNaive(
+        date.getUTCFullYear(),
+        date.getUTCMonth() + 1,
+        date.getUTCDate(),
+        Number(t[1]),
+        Number(t[2]),
+      );
+      return [dt, false];
+    }
+    return [date, true];
+  }
+
+  // 2. Named Slovak month: 10. január 2027 / 12. januára
+  const wre = new RegExp(WORD_DATE_RE.source, 'gi');
+  while ((m = wre.exec(src)) !== null) {
+    const day = Number(m[1]);
+    const month = MONTH_MAP[fold(m[2])];
+    if (!month) continue;
+    const hasYear = Boolean(m[3]);
+    const year = hasYear ? Number(m[3]) : refDay.getUTCFullYear();
+    let date = makeNaive(year, month, day);
+    if (!date) continue;
+    if (!hasYear && date < addDays(refDay, -60)) {
+      date = makeNaive(year + 1, month, day);
+      if (!date) continue;
+    }
+    const window = src.slice(wre.lastIndex, wre.lastIndex + 80);
+    const t = TIME_RE.exec(window) || TIME2_RE.exec(window);
+    if (t) {
+      const dt = makeNaive(
+        date.getUTCFullYear(),
+        date.getUTCMonth() + 1,
+        date.getUTCDate(),
+        Number(t[1]),
+        Number(t[2]),
+      );
+      return [dt, false];
+    }
+    return [date, true];
+  }
+
+  return null;
+}
+
+const END_DATE_PHRASE_RE =
+  /(?:(?:bude\s+)?trv[aá]\s+(?:a[žz]\s+)?do|potrv[aá]\s+(?:a[žz]\s+)?do|a[žz]\s+do|výstava\s+do|otvoren[aáeé]\s+do|\bdo)\s+(\d{1,2}\s*\.\s*\d{1,2}\s*\.(?:\s*\d{4})?|\d{1,2}\s*\.\s*(?:janu[aá]ra?|febru[aá]ra?|marca?|marec|apr[ií]la?|m[aá]ja?|j[uú]na?|j[uú]la?|augusta?|septembra?|september|okt[oó]bra?|okt[oó]ber|novembra?|november|decembra?|december)(?:\s+\d{4})?)/gi;
+
+const DATE_RANGE_SEP_RE =
+  /(\d{1,2}\s*\.\s*\d{1,2}\s*\.(?:\s*\d{4})?|\d{1,2}\s*\.\s*(?:janu[aá]ra?|febru[aá]ra?|marca?|marec|apr[ií]la?|m[aá]ja?|j[uú]na?|j[uú]la?|augusta?|septembra?|september|okt[oó]bra?|okt[oó]ber|novembra?|november|decembra?|december)(?:\s+\d{4})?)\s*[–—-]\s*(\d{1,2}\s*\.\s*\d{1,2}\s*\.(?:\s*\d{4})?|\d{1,2}\s*\.\s*(?:janu[aá]ra?|febru[aá]ra?|marca?|marec|apr[ií]la?|m[aá]ja?|j[uú]na?|j[uú]la?|augusta?|septembra?|september|okt[oó]bra?|okt[oó]ber|novembra?|november|decembra?|december)(?:\s+\d{4})?)/gi;
+
+function findEndDate(text, startDate = null) {
+  const src = String(text ?? '');
+  const ref = startDate || nowNaive();
+
+  // 1. Explicit date range "10. 12. 2026 – 4. 4. 2027"
+  const rre = new RegExp(DATE_RANGE_SEP_RE.source, 'gi');
+  let m;
+  while ((m = rre.exec(src)) !== null) {
+    const first = findDate(m[1], ref);
+    const second = findDate(m[2], first ? first[0] : ref);
+    if (second) {
+      const endDate = startOfDay(second[0]);
+      if (!startDate || toDateStr(endDate) >= toDateStr(startDate)) {
+        return endDate;
+      }
+    }
+  }
+
+  // 2. Explicit Slovak end-date phrase "bude trvať až do 11. januára 2027" / "potrvá do 28. 2. 2027"
+  const pre = new RegExp(END_DATE_PHRASE_RE.source, 'gi');
+  while ((m = pre.exec(src)) !== null) {
+    const parsed = findDate(m[1], ref);
+    if (!parsed) continue;
+    const endDate = startOfDay(parsed[0]);
+    if (startDate && toDateStr(endDate) < toDateStr(startDate)) continue;
+    return endDate;
+  }
+
+  return null;
+}
+
+function parseDt(v) {
+  if (!v) return [null, false];
+  const s = String(v).trim();
+  const hasTime = /[T ]\d{2}:\d{2}/.test(s);
+
+  // Date-only YYYY-MM-DD
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (dateOnly) {
+    const d = makeNaive(Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3]));
+    return [d, true];
+  }
+
+  // Naive local YYYY-MM-DD[T ]HH:MM(:SS)? without timezone offset
+  const naiveMatch = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/.exec(s);
+  if (naiveMatch) {
+    const d = makeNaive(
+      Number(naiveMatch[1]),
+      Number(naiveMatch[2]),
+      Number(naiveMatch[3]),
+      Number(naiveMatch[4]),
+      Number(naiveMatch[5]),
+      Number(naiveMatch[6] || 0),
+    );
+    return [d, !hasTime];
+  }
+
+  // ISO with explicit timezone OR RFC-2822 / JS Date.toString() (used by goout.net JSON-LD)
+  const parsed = new Date(s);
+  if (Number.isNaN(parsed.getTime())) return [null, false];
+  return [toLocalNaive(parsed), !hasTime];
+}
+
+function parseAny(v) {
+  if (typeof v !== 'string' || !v.trim()) return [null, false];
+  const s = v.trim();
+  if (/^\d{8}$/.test(s)) {
+    const d = makeNaive(Number(s.slice(0, 4)), Number(s.slice(4, 6)), Number(s.slice(6, 8)));
+    return d ? [d, true] : [null, false];
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+    return parseDt(s);
+  }
+  const slash = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  const candidate = slash ? `${slash[1]}.${slash[2]}.${slash[3]}` : s;
+  const found = findDate(candidate);
+  return found || [null, false];
+}
+
+function makeEvent({
+  title,
+  start,
+  source,
+  all_day = false,
+  end = null,
+  place = '',
+  organizer = '',
+  description = '',
+  url = '',
+}) {
+  const cleanedTitle = clean(title);
+  if (!cleanedTitle || !start || isBadTitle(cleanedTitle)) return null;
+  return {
+    title: cleanedTitle,
+    start,
+    end: end || null,
+    all_day: Boolean(all_day),
+    place: clean(place),
+    organizer: clean(organizer),
+    description: clean(description, 500),
+    url: url || '',
+    sources: [source],
+  };
+}
+
+// ---------------------------------------------------------------- adapters ---
+
+function fromJsonLd(page, base, source, defaults) {
+  const $ = cheerio.load(page);
+  const found = [];
+
+  function walk(o) {
+    if (Array.isArray(o)) {
+      for (const x of o) walk(x);
+    } else if (o && typeof o === 'object') {
+      const t = o['@type'];
+      const types = Array.isArray(t) ? t : [t];
+      if (types.some((x) => typeof x === 'string' && x.endsWith('Event'))) {
+        found.push(o);
+      }
+      for (const k of ['@graph', 'itemListElement', 'item', 'subEvent']) {
+        if (k in o) walk(o[k]);
+      }
+    }
+  }
+
+  $('script[type="application/ld+json"]').each((_, el) => {
+    try {
+      const raw = $(el).text();
+      if (raw) walk(JSON.parse(raw));
+    } catch {
+      // Ignore invalid JSON-LD blocks
+    }
+  });
+
+  const out = [];
+  for (const o of found) {
+    const [start, allDay] = parseDt(o.startDate);
+    const [end] = parseDt(o.endDate);
+    let loc = o.location || {};
+    if (Array.isArray(loc)) loc = loc[0] || {};
+    let place = '';
+    if (loc && typeof loc === 'object') {
+      place = loc.name || '';
+      const addr = loc.address;
+      if (addr && typeof addr === 'object' && addr.addressLocality) {
+        place = [place, addr.addressLocality].filter(Boolean).join(', ');
+      }
+    } else if (loc) {
+      place = String(loc);
+    }
+    let org = o.organizer || {};
+    if (Array.isArray(org)) org = org[0] || {};
+    const orgName = org && typeof org === 'object' ? org.name || '' : String(org);
+    const desc = String(o.description || '')
+      .replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1')
+      .replace(/\n+/g, ' ');
+    const item = makeEvent({
+      title: o.name,
+      start,
+      source,
+      all_day: allDay,
+      end,
+      place,
+      organizer: orgName || defaults.organizer || '',
+      description: desc,
+      url: o.url ? resolveUrl(base, o.url) : '',
+    });
+    if (item) out.push(item);
+  }
+  return out;
+}
+
+function unescapeIcs(v) {
+  return String(v ?? '')
+    .replace(/\\n/g, ' ')
+    .replace(/\\N/g, ' ')
+    .replace(/\\,/g, ',')
+    .replace(/\\;/g, ';');
+}
+
+function parseIcsDt(k, v) {
+  const val = String(v ?? '').trim();
+  const upperK = String(k ?? '').toUpperCase();
+  const allDay =
+    (upperK.includes('VALUE=DATE') && !upperK.includes('VALUE=DATE-TIME')) || val.length === 8;
+  if (allDay) {
+    const d = makeNaive(Number(val.slice(0, 4)), Number(val.slice(4, 6)), Number(val.slice(6, 8)));
+    return [d, true];
+  }
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/.exec(val);
+  if (!m) return [null, false];
+  const [, y, mo, da, h, mi, se, z] = m;
+  if (z === 'Z') {
+    const utcDate = new Date(
+      Date.UTC(Number(y), Number(mo) - 1, Number(da), Number(h), Number(mi), Number(se)),
+    );
+    return [toLocalNaive(utcDate), false];
+  }
+  const d = makeNaive(Number(y), Number(mo), Number(da), Number(h), Number(mi), Number(se));
+  return [d, false];
+}
+
+function parseIcs(text, source, defaults) {
+  const unfolded = String(text ?? '').replace(/\r?\n[ \t]/g, '');
+  const out = [];
+  const blockRe = /BEGIN:VEVENT([\s\S]*?)END:VEVENT/g;
+  let bm;
+  while ((bm = blockRe.exec(unfolded)) !== null) {
+    const props = {};
+    for (const line of bm[1].trim().split(/\r?\n/)) {
+      const idx = line.indexOf(':');
+      if (idx === -1) continue;
+      const k = line.slice(0, idx);
+      const v = line.slice(idx + 1);
+      const propName = k.split(';')[0].toUpperCase();
+      if (!(propName in props)) props[propName] = [k, v];
+    }
+    if (!props.DTSTART) continue;
+    let [start, allDay] = parseIcsDt(props.DTSTART[0], props.DTSTART[1]);
+    let end = props.DTEND ? parseIcsDt(props.DTEND[0], props.DTEND[1])[0] : null;
+    if (allDay && end) end = addDays(end, -1);
+    // Normalize midnight-to-23:59 multi-day iCal entries (e.g. lipany.sk) as all-day
+    if (
+      start &&
+      end &&
+      !allDay &&
+      start.getUTCHours() === 0 &&
+      start.getUTCMinutes() === 0 &&
+      toDateStr(end) > toDateStr(start)
+    ) {
+      allDay = true;
+    }
+    let org = '';
+    if (props.ORGANIZER) {
+      const om = /CN="?([^";:]+)/.exec(props.ORGANIZER[0]);
+      org = om ? om[1] : '';
+    }
+    const item = makeEvent({
+      title: unescapeIcs(props.SUMMARY ? props.SUMMARY[1] : ''),
+      start,
+      source,
+      all_day: allDay,
+      end,
+      place: unescapeIcs(props.LOCATION ? props.LOCATION[1] : ''),
+      organizer: org || defaults.organizer || '',
+      description: unescapeIcs(props.DESCRIPTION ? props.DESCRIPTION[1] : ''),
+      url: props.URL ? props.URL[1].trim() : '',
+    });
+    if (item) out.push(item);
+  }
+  return out;
+}
+
+async function fetchTribe(url, source, defaults) {
+  const u = new URL(url);
+  const todayStr = toDateStr(nowNaive());
+  const api = `${u.protocol}//${u.host}/wp-json/tribe/events/v1/events?per_page=50&start_date=${todayStr}`;
+  const data = await fetchJson(api);
+  const out = [];
+  for (const e of data.events || []) {
+    const [start] = parseDt(e.start_date);
+    const [end] = parseDt(e.end_date);
+    let venue = e.venue || {};
+    if (Array.isArray(venue)) venue = venue[0] || {};
+    const orgs = Array.isArray(e.organizer) ? e.organizer : [];
+    const org = orgs
+      .filter((o) => o && typeof o === 'object')
+      .map((o) => clean(o.organizer || ''))
+      .filter(Boolean)
+      .join(', ');
+    const item = makeEvent({
+      title: e.title,
+      start,
+      source,
+      all_day: Boolean(e.all_day),
+      end,
+      place: [venue.venue, venue.city].filter(Boolean).join(', '),
+      organizer: org || defaults.organizer || '',
+      description: e.description || e.excerpt || '',
+      url: e.url || '',
+    });
+    if (item) out.push(item);
+  }
+  return out;
+}
+
+function heuristic(page, base, source, defaults) {
+  const $ = cheerio.load(page);
+  $('script, style, nav, footer, header, noscript, form, .elementor-button-wrapper').remove();
+  const seen = new Set();
+  const out = [];
+
+  $('h1, h2, h3, h4, h5, a').each((_, el) => {
+    const $el = $(el);
+    const title = extractTextWithSpaces($, el).replace(/\s+/g, ' ').trim();
+    if (title.length < 8 || title.length > 140) return;
+    if (isBadTitle(title)) return;
+    if (new RegExp(DATE_RE.source).test(title) && title.length < 25) return;
+
+    let node = el;
+    let info = null;
+    for (let i = 0; i < 4; i++) {
+      node = node.parent;
+      if (!node || node.type !== 'tag') break;
+      const txt = extractTextWithSpaces($, node).replace(/\s+/g, ' ').trim();
+      const dates = [
+        ...txt.matchAll(new RegExp(DATE_RE.source, 'g')),
+        ...txt.matchAll(new RegExp(WORD_DATE_RE.source, 'gi')),
+      ];
+      if (!dates.length && txt.length < 500) continue;
+      const isRange =
+        dates.length === 2 &&
+        Math.abs(dates[1].index - (dates[0].index + dates[0][0].length)) < 40;
+      const tagName = node.name?.toLowerCase();
+      const isHeading = ['h2', 'h3', 'h4', 'h5'].includes(tagName);
+      const nHeadings = $(node).find('h2, h3, h4, h5').length + (isHeading ? 1 : 0);
+      if ((dates.length === 1 || isRange) && txt.length < 500 && nHeadings <= 1) {
+        info = { node, txt };
+      }
+      break;
+    }
+    if (!info) return;
+    const res = findDate(info.txt);
+    if (!res) return;
+    const key = `${fold(title)}|${toDateStr(res[0])}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    let href = '';
+    if (el.name?.toLowerCase() === 'a' && $el.attr('href')) {
+      href = $el.attr('href');
+    } else {
+      const link = $(info.node).find('a[href]').first();
+      if (link.length) href = link.attr('href') || '';
+    }
+    const url = href ? resolveUrl(base, href) : base;
+    const end = findEndDate(info.txt, res[0]);
+    const desc = info.txt
+      .replace(title, '')
+      .replace(new RegExp(DATE_RE.source, 'g'), '')
+      .replace(new RegExp(WORD_DATE_RE.source, 'gi'), '')
+      .replace(TIME_RE, '');
+    const item = makeEvent({
+      title,
+      start: res[0],
+      source,
+      all_day: res[1],
+      end: end && toDateStr(end) > toDateStr(res[0]) ? end : null,
+      place: '',
+      organizer: defaults.organizer || '',
+      description: desc,
+      url,
+    });
+    if (item) out.push(item);
+  });
+
+  return out;
+}
+
+// Dedicated parser for podujatia.pkopresov.sk (.tt-evt-li cards)
+async function adapterPko(src) {
+  const page = await fetchText(src.url);
+  const $ = cheerio.load(page);
+  const out = [];
+
+  $('.tt-evt-li').each((_, el) => {
+    const $card = $(el);
+    const $nameLink = $card.find('a.tt-evt-li__name').first();
+    const href = $nameLink.attr('href') || '';
+    if (href.includes('/voucher-detail/')) return; // Skip gift vouchers
+
+    const title = clean($nameLink.text());
+    const dateTxt = clean($card.find('.tt-evt-li__sub-info--BeginDate').text());
+    const timeTxt = clean($card.find('.tt-evt-li__sub-info--BeginTime').text());
+    const place = clean($card.find('.tt-evt-li__sub-info--BuildingName').text());
+    const tags = $card
+      .find('.tt-evt-li__sub-info--CategoriesAndTags .tt-desc-tag')
+      .map((__, t) => clean($(t).text()))
+      .get()
+      .filter(Boolean);
+
+    const found = findDate(`${dateTxt} ${timeTxt}`);
+    if (!found) return;
+    const [start, allDay] = found;
+
+    const item = makeEvent({
+      title,
+      start,
+      source: src.name,
+      all_day: allDay,
+      end: null,
+      place,
+      organizer: src.organizer || 'Park kultúry a oddychu Prešov',
+      description: tags.join(', '),
+      url: resolveUrl(src.url, href),
+    });
+    if (item) out.push(item);
+  });
+
+  if (out.length) return [out, 'PKO Prešov parser'];
+  const fallback = heuristic(page, src.url, src.name, src);
+  return [fallback, 'odhad z textu stránky (menej presné)'];
+}
+
+// Dedicated parser for www.svkpo.sk/events calendar grid (current + next 2 months)
+async function adapterSvkpo(src) {
+  const baseUrl = src.url.replace(/\/?$/, '');
+  const now = nowNaive();
+  const byId = new Map();
+
+  for (let offset = 0; offset < 3; offset++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + offset, 1));
+    const year = d.getUTCFullYear();
+    const month = pad2(d.getUTCMonth() + 1);
+    const url = offset === 0 ? baseUrl : `${baseUrl}/?year=${year}&month=${month}`;
+    let page;
+    try {
+      page = await fetchText(url);
+    } catch {
+      if (offset === 0) throw new Error('ŠVK kalendár sa nepodarilo načítať');
+      continue;
+    }
+    const $ = cheerio.load(page);
+    $('.calendar-day-event').each((_, dayEl) => {
+      const dayText = clean($(dayEl).find('.day-number').first().text());
+      const dm = /^(\d{1,2})\s*\.\s*(\d{1,2})/.exec(dayText);
+      if (!dm) return;
+      const date = makeNaive(year, Number(dm[2]), Number(dm[1]));
+      if (!date) return;
+
+      $(dayEl)
+        .find('.calendar-event a[href*="/events/detail/"]')
+        .each((__, a) => {
+          const href = resolveUrl(baseUrl, $(a).attr('href') || '');
+          const title = clean($(a).text());
+          if (!href || !title || isBadTitle(title)) return;
+          const idKey = href.split('?')[0];
+          if (byId.has(idKey)) {
+            const existing = byId.get(idKey);
+            if (date < existing.start) existing.start = date;
+            if (!existing.end || date > existing.end) existing.end = date;
+          } else {
+            byId.set(idKey, {
+              title,
+              start: date,
+              end: date,
+              url: href,
+            });
+          }
+        });
+    });
+  }
+
+  const out = [];
+  for (const e of byId.values()) {
+    const isMultiDay = toDateStr(e.end) > toDateStr(e.start);
+    const item = makeEvent({
+      title: e.title,
+      start: e.start,
+      source: src.name,
+      all_day: true,
+      end: isMultiDay ? e.end : null,
+      place: 'Štátna vedecká knižnica v Prešove',
+      organizer: src.organizer || 'Štátna vedecká knižnica v Prešove',
+      description: '',
+      url: e.url,
+    });
+    if (item) out.push(item);
+  }
+  return [out, 'ŠVK kalendár'];
+}
+
+// Dedicated parser for DJZ Prešov (djz.sk) with auto fallback
+async function adapterDjz(src) {
+  const [autoEvents, autoHow] = await adapterAuto(src);
+  if (autoEvents.length && !autoHow.startsWith('odhad')) {
+    return [autoEvents, autoHow];
+  }
+
+  const page = await fetchText(src.url);
+  const $ = cheerio.load(page);
+  const out = [];
+  const seen = new Set();
+  const ref = nowNaive();
+
+  // Track active Slovak month heading as we walk program rows/cards
+  let activeYear = ref.getUTCFullYear();
+  let activeMonth = ref.getUTCMonth() + 1;
+
+  $('h1, h2, h3, tr, .program-item, .event, article').each((_, el) => {
+    const tag = el.name?.toLowerCase();
+    const txt = extractTextWithSpaces($, el).replace(/\s+/g, ' ').trim();
+    if (!txt) return;
+
+    if (tag === 'h1' || tag === 'h2' || tag === 'h3') {
+      const hm = /(janu[aá]r|febru[aá]r|marec|apr[ií]l|m[aá]j|j[uú]n|j[uú]l|august|september|okt[oó]ber|november|december)(?:\s+(\d{4}))?/i.exec(txt);
+      if (hm && txt.length < 40) {
+        activeMonth = MONTH_MAP[fold(hm[1])] || activeMonth;
+        if (hm[2]) activeYear = Number(hm[2]);
+        return;
+      }
+    }
+
+    if (txt.length < 10 || txt.length > 400) return;
+    let found = findDate(txt, ref);
+    if (!found) {
+      const dayOnly = /^(\d{1,2})\.\s*\D/.exec(txt);
+      if (dayOnly) {
+        const d = makeNaive(activeYear, activeMonth, Number(dayOnly[1]));
+        if (d) {
+          const t = TIME_RE.exec(txt);
+          found = t
+            ? [makeNaive(activeYear, activeMonth, Number(dayOnly[1]), Number(t[1]), Number(t[2])), false]
+            : [d, true];
+        }
+      }
+    }
+    if (!found) return;
+
+    const $link = $(el).find('a[href]').first();
+    const title = clean($link.text() || $(el).find('h3, h4, strong').first().text());
+    if (!title || isBadTitle(title)) return;
+    const key = `${fold(title)}|${toDateStr(found[0])}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    let place = 'DJZ Prešov';
+    if (/veľká scéna/i.test(txt)) place = 'DJZ Prešov – Veľká scéna';
+    else if (/malá scéna/i.test(txt)) place = 'DJZ Prešov – Malá scéna';
+    else if (/historická budova/i.test(txt)) place = 'DJZ Prešov – Historická budova';
+
+    const item = makeEvent({
+      title,
+      start: found[0],
+      source: src.name,
+      all_day: found[1],
+      end: null,
+      place,
+      organizer: src.organizer || 'Divadlo Jonáša Záborského v Prešove',
+      description: txt.replace(title, '').slice(0, 260),
+      url: resolveUrl(src.url, $link.attr('href') || ''),
+    });
+    if (item) out.push(item);
+  });
+
+  if (out.length) return [out, 'DJZ program parser'];
+  return [autoEvents, autoHow];
+}
+
+async function adapterAuto(src) {
+  const { url, name } = src;
+  const page = await fetchText(url);
+  const $ = cheerio.load(page);
+  let out = [];
+  const how = [];
+
+  const feeds = [];
+  $('link[href]').each((_, el) => {
+    const type = $(el).attr('type') || '';
+    if (type.includes('calendar')) feeds.push(resolveUrl(url, $(el).attr('href')));
+  });
+  $('a[href]').each((_, el) => {
+    const href = $(el).attr('href') || '';
+    if (/\.ics(\?|$)|ical=1|outlook-ical|iCalFeed/i.test(href)) {
+      feeds.push(resolveUrl(url, href));
+    }
+  });
+
+  for (const f of [...new Set(feeds)].slice(0, 3)) {
+    if (!f) continue;
+    try {
+      const got = parseIcs(await fetchText(f, { accept: 'text/calendar,*/*' }), name, src);
+      if (got.length) {
+        out = out.concat(got);
+        how.push('iCal');
+      }
+    } catch {
+      // Ignore individual feed failures
+    }
+  }
+
+  try {
+    const got = await fetchTribe(url, name, src);
+    if (got.length) {
+      out = out.concat(got);
+      how.push('Events Calendar');
+    }
+  } catch {
+    // Not a Tribe Events site
+  }
+
+  const ld = fromJsonLd(page, url, name, src);
+  if (ld.length) {
+    out = out.concat(ld);
+    how.push('JSON-LD');
+  }
+
+  if (!out.length) {
+    out = heuristic(page, url, name, src);
+    how.push('odhad z textu stránky (menej presné)');
+  }
+
+  return [out, how.join(', ')];
+}
+
+async function adapterJsonLd(src) {
+  const page = await fetchText(src.url);
+  return [fromJsonLd(page, src.url, src.name, src), 'JSON-LD'];
+}
+
+async function adapterIcal(src) {
+  const text = await fetchText(src.url, { accept: 'text/calendar,*/*' });
+  return [parseIcs(text, src.name, src), 'iCal'];
+}
+
+async function adapterRegionsaris(src) {
+  let items = null;
+  let lastErr;
+  for (const url of [src.url, src.url.replace('/wp-json', '/en/wp-json')]) {
+    try {
+      items = await fetchJson(url);
+      break;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  if (!Array.isArray(items)) throw lastErr || new Error('Invalid Región Šariš response');
+
+  const out = [];
+  let fetched = 0;
+  for (const it of items) {
+    const title = clean(it?.title?.rendered);
+    const link = it?.link || '';
+    const text = clean(it?.content?.rendered);
+    let start = null;
+    let end = null;
+    let allDay = false;
+    let place = '';
+
+    for (const bag of [it?.acf, it?.meta]) {
+      if (bag && typeof bag === 'object' && !Array.isArray(bag)) {
+        for (const [k, v] of Object.entries(bag)) {
+          if (typeof v !== 'string') continue;
+          if (!start && /date|datum|start|kedy/i.test(k) && !/end|koniec|_do\b|^do$/i.test(k)) {
+            const [s, ad] = parseAny(v);
+            if (s) {
+              start = s;
+              allDay = ad;
+            }
+          }
+          if (!end && /end|koniec|_do\b|^do$|\bto$/i.test(k)) {
+            const [ed] = parseAny(v);
+            if (ed) end = startOfDay(ed);
+          }
+        }
+      }
+    }
+
+    if (!start) {
+      const r = findDate(text.slice(0, 400));
+      if (r) [start, allDay] = r;
+    }
+
+    let pageText = '';
+    if ((!start || !place) && link && fetched < 60) {
+      try {
+        fetched += 1;
+        const page = await fetchText(link);
+        const $ = cheerio.load(page);
+        $('script, style, noscript').remove();
+        const rawLines = $.root()
+          .text()
+          .split(/\r?\n/)
+          .map((ln) => ln.trim())
+          .filter(Boolean);
+        pageText = rawLines.join('\n');
+        for (let i = 0; i < rawLines.length; i++) {
+          const ln = rawLines[i];
+          if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(ln)) {
+            if (!start) {
+              const nxt = rawLines.slice(i + 1, i + 6).join(' ');
+              const t = TIME_RE.exec(nxt);
+              const foundDay = findDate(ln);
+              if (foundDay) {
+                const day = foundDay[0];
+                start = makeNaive(
+                  day.getUTCFullYear(),
+                  day.getUTCMonth() + 1,
+                  day.getUTCDate(),
+                  t ? Number(t[1]) : 0,
+                  t ? Number(t[2]) : 0,
+                );
+                allDay = !t;
+              }
+            }
+            const nxtLine = rawLines[i + 1] || '';
+            if (
+              nxtLine.length > 3 &&
+              nxtLine.length < 80 &&
+              !new RegExp(DATE_RE.source).test(nxtLine)
+            ) {
+              place = nxtLine;
+            }
+            break;
+          }
+        }
+      } catch {
+        // Ignore detail page errors
+      }
+    }
+
+    if (!end) {
+      const detectedEnd = findEndDate(`${title} ${text} ${pageText}`, start);
+      if (detectedEnd && (!start || toDateStr(detectedEnd) > toDateStr(start))) {
+        end = detectedEnd;
+      }
+    }
+
+    let org = '';
+    const om = /(?:Zdroj|Source|Organizátor|Organizer)\s*:\s*([^\n]{3,80})/.exec(pageText || text);
+    if (om) org = om[1];
+
+    const item = makeEvent({
+      title,
+      start,
+      source: src.name,
+      all_day: allDay,
+      end,
+      place,
+      organizer: org,
+      description: text,
+      url: link,
+    });
+    if (item) out.push(item);
+  }
+  return [out, 'Región Šariš API'];
+}
+
+async function adapterManual(src) {
+  const filePath = path.join(ROOT, src.file || 'manual_events.json');
+  const out = [];
+  try {
+    const raw = await fs.readFile(filePath, 'utf-8');
+    const items = JSON.parse(raw);
+    for (const e of items) {
+      const [start, allDay] = parseDt(e.time ? `${e.date}T${e.time}` : e.date);
+      const [end] = parseDt(e.end_date);
+      const item = makeEvent({
+        title: e.title,
+        start,
+        source: 'Ručne pridané',
+        all_day: allDay,
+        end,
+        place: e.place || '',
+        organizer: e.organizer || '',
+        description: e.description || '',
+        url: e.url || '',
+      });
+      if (item) out.push(item);
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+  return [out, 'manual_events.json'];
+}
+
+const ADAPTERS = {
+  auto: adapterAuto,
+  jsonld: adapterJsonLd,
+  ical: adapterIcal,
+  regionsaris: adapterRegionsaris,
+  pko: adapterPko,
+  svkpo: adapterSvkpo,
+  djz: adapterDjz,
+  manual: adapterManual,
+};
+
+// ----------------------------------------------------------------- process ---
+
+function keyOf(e) {
+  const base = fold(e.title).replace(/[^a-z0-9]+/g, '') + toCompactDate(e.start);
+  return crypto.createHash('sha1').update(base).digest('hex').slice(0, 12);
+}
+
+function titleTokens(title) {
+  const norm = fold(title)
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b20\d{2}\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  return new Set(
+    norm
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !STOP_WORDS.has(w)),
+  );
+}
+
+function isAllCaps(s) {
+  const letters = String(s || '').replace(/[^a-zA-ZÀ-ž]+/g, '');
+  return letters.length > 4 && letters === letters.toUpperCase();
+}
+
+function rangesOverlap(a, b) {
+  const aStart = toDateStr(a.start);
+  const aEnd = toDateStr(a.end || a.start);
+  const bStart = toDateStr(b.start);
+  const bEnd = toDateStr(b.end || b.start);
+  return aStart <= bEnd && bStart <= aEnd;
+}
+
+function isMultiDay(e) {
+  return Boolean(e.end && toDateStr(e.end) > toDateStr(e.start));
+}
+
+function isDuplicateEvent(a, b) {
+  const sameStartDay = toDateStr(a.start) === toDateStr(b.start);
+  const overlappingMultiDay = (isMultiDay(a) || isMultiDay(b)) && rangesOverlap(a, b);
+  if (!sameStartDay && !overlappingMultiDay) return false;
+
+  // Same URL (ignoring trailing slash/query)
+  if (a.url && b.url) {
+    const ua = a.url.split('?')[0].replace(/\/+$/, '');
+    const ub = b.url.split('?')[0].replace(/\/+$/, '');
+    if (ua === ub) return true;
+  }
+
+  // Exact core normalized title
+  const ca = fold(a.title)
+    .replace(/\b20\d{2}\b/g, '')
+    .replace(/[^a-z0-9]+/g, '');
+  const cb = fold(b.title)
+    .replace(/\b20\d{2}\b/g, '')
+    .replace(/[^a-z0-9]+/g, '');
+  if (ca && ca === cb) return true;
+
+  // Fuzzy token overlap on meaningful words (catches "&" vs "a", subtitles, diacritics)
+  const ta = titleTokens(a.title);
+  const tb = titleTokens(b.title);
+  if (ta.size >= 2 && tb.size >= 2) {
+    let overlap = 0;
+    for (const w of ta) {
+      if (tb.has(w)) overlap++;
+    }
+    const minSize = Math.min(ta.size, tb.size);
+    const sameTimeOrAllDay =
+      overlappingMultiDay ||
+      a.all_day ||
+      b.all_day ||
+      toCompactDateTime(a.start) === toCompactDateTime(b.start);
+    if (sameTimeOrAllDay && overlap / minSize >= 0.75) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function mergeInto(target, incoming) {
+  if (isAllCaps(target.title) && !isAllCaps(incoming.title)) {
+    target.title = incoming.title;
+  }
+  if ((incoming.description || '').length > (target.description || '').length) {
+    target.description = incoming.description;
+  }
+  for (const f of ['place', 'organizer', 'url']) {
+    target[f] = target[f] || incoming[f];
+  }
+  if (isMultiDay(target) || isMultiDay(incoming)) {
+    if (incoming.start < target.start) {
+      target.start = incoming.start;
+      target.all_day = target.all_day || incoming.all_day;
+    }
+    if (incoming.end && (!target.end || incoming.end > target.end)) {
+      target.end = incoming.end;
+    }
+  } else if (target.all_day && !incoming.all_day) {
+    target.start = incoming.start;
+    target.all_day = false;
+  } else if (incoming.end && (!target.end || incoming.end > target.end)) {
+    target.end = incoming.end;
+  }
+  target.sources = [...new Set([...target.sources, ...incoming.sources])].sort();
+}
+
+function topicsOf(e, topics) {
+  const text = fold([e.title, e.description, e.place].join(' '));
+  return Object.entries(topics)
+    .filter(([, kws]) => kws.some((k) => text.includes(fold(k))))
+    .map(([name]) => name);
+}
+
+const OTHER_CITY = 'Okolie';
+const PRESOV_VENUES = [
+  'wave',
+  'kino scala',
+  'stromoradie',
+  'pko',
+  'djz',
+  'divadlo jonasa zaborskeho',
+  'divadlo alexandra duchnovica',
+  'alexander duchnovic',
+  'velka scena',
+  'mala scena',
+  'historicka budova',
+  'hlavna ulica',
+  'trojica',
+  'm arena',
+  'nc max',
+  'hvezdaren',
+  'planetarium',
+  'evanjelicke kolegium',
+  'frantiskansky kostol',
+  'statna vedecka kniznica',
+  'kniznica p. o. hviezdoslava',
+  'krajska galeria',
+  'krajske muzeum',
+  'tripolitana',
+  'druzba',
+  'spojka roastery',
+  'bosakova banka',
+  'rakociho palac',
+];
+
+function cityOf(e, cities = ['Prešov', 'Lipany', 'Sabinov']) {
+  const place = fold(e.place);
+  const org = fold([e.organizer, ...(e.sources || [])].join(' '));
+  const text = fold([e.title, e.description].join(' '));
+
+  // 1. Direct match in venue/place field (highest confidence)
+  if (place.includes('lipan') || place.includes('lipiansk')) return 'Lipany';
+  if (place.includes('sabinov')) return 'Sabinov';
+  if (place.includes('presov')) return 'Prešov';
+  if (place && PRESOV_VENUES.some((v) => place.includes(v))) return 'Prešov';
+
+  // 2. If place explicitly names another town/castle outside Prešov/Lipany/Sabinov
+  if (
+    place.includes('kapusany') ||
+    place.includes('kapusiansky') ||
+    place.includes('hrad saris') ||
+    place.includes('velky saris') ||
+    place.includes('kosice') ||
+    place.includes('stropkov') ||
+    place.includes('hanusovce') ||
+    place.includes('bardejov')
+  ) {
+    return OTHER_CITY;
+  }
+
+  // 3. Fallback to organizer/sources (e.g. Mesto Lipany, MsKS Sabinov, PKO Prešov)
+  if (org.includes('lipan')) return 'Lipany';
+  if (org.includes('sabinov')) return 'Sabinov';
+  if (org.includes('presov') || PRESOV_VENUES.some((v) => org.includes(v))) return 'Prešov';
+
+  // 4. Fallback to title/description text
+  if (text.includes('lipan') || text.includes('lipiansk')) return 'Lipany';
+  if (text.includes('sabinov')) return 'Sabinov';
+  if (text.includes('presov') || PRESOV_VENUES.some((v) => text.includes(v))) return 'Prešov';
+
+  return cities.includes(e.city) ? e.city : OTHER_CITY;
+}
+
+function toJsonEvent(e) {
+  return {
+    title: e.title,
+    start: toIsoNaive(e.start),
+    end: e.end ? toIsoNaive(e.end) : null,
+    all_day: e.all_day,
+    place: e.place,
+    city: e.city || OTHER_CITY,
+    organizer: e.organizer,
+    description: e.description,
+    url: e.url,
+    sources: e.sources,
+    key: e.key,
+    topics: e.topics,
+    first_seen: e.first_seen,
+    new: e.new,
+  };
+}
+
+function fromJsonEvent(d) {
+  const [start] = parseDt(d.start);
+  const [end] = d.end ? parseDt(d.end) : [null];
+  return { ...d, start, end };
+}
+
+async function collect(cfg, previous) {
+  const events = [];
+  const status = [];
+
+  for (const src of cfg.sources) {
+    try {
+      const adapter = ADAPTERS[src.type || 'auto'];
+      const [got, note] = await adapter(src);
+      status.push({
+        name: src.name,
+        url: src.url || '',
+        ok: true,
+        count: got.length,
+        note,
+      });
+      for (const e of got) {
+        e._local = src.local !== false;
+        events.push(e);
+      }
+    } catch (ex) {
+      status.push({
+        name: src.name,
+        url: src.url || '',
+        ok: false,
+        count: 0,
+        note: `${ex?.name || 'Error'}: ${ex?.message || ex}`.slice(0, 220),
+      });
+      console.error(`[CHYBA] ${src.name}: ${ex?.message || ex}`);
+    }
+  }
+
+  const failed = new Set(status.filter((s) => !s.ok).map((s) => s.name));
+  if (failed.size > 0) {
+    const have = new Set(events.map(keyOf));
+    for (const p of previous) {
+      if (
+        p.start &&
+        !isBadTitle(p.title) &&
+        (p.sources || []).some((s) => failed.has(s)) &&
+        !have.has(keyOf(p))
+      ) {
+        events.push({ ...p, _local: true });
+      }
+    }
+  }
+
+  return [events, status];
+}
+
+function processEvents(events, cfg, prevSeen, firstRun) {
+  const today = startOfDay(nowNaive());
+  const todayStr = toDateStr(today);
+  const horizon = addDays(today, cfg.days_ahead ?? 75);
+  const places = (cfg.places || []).map(fold);
+  const deduped = [];
+
+  for (const raw of events) {
+    if (!raw?.start || isBadTitle(raw.title)) continue;
+    const e = { ...raw };
+    if (!e.end) {
+      const detectedEnd = findEndDate(`${e.title} ${e.description || ''}`, e.start);
+      if (detectedEnd && toDateStr(detectedEnd) > toDateStr(e.start)) {
+        e.end = detectedEnd;
+      }
+    }
+    const end = e.end || e.start;
+    if (toDateStr(end) < todayStr || e.start > horizon) continue;
+    const isLocal = e._local !== false;
+    delete e._local;
+    if (!isLocal) {
+      const blob = fold([e.place, e.title, e.description].join(' '));
+      if (!places.some((p) => blob.includes(p))) continue;
+    }
+
+    const match = deduped.find((existing) => isDuplicateEvent(existing, e));
+    if (match) {
+      mergeInto(match, e);
+    } else {
+      e.key = keyOf(e);
+      deduped.push(e);
+    }
+  }
+
+  const out = deduped.sort((a, b) => {
+    const diff = a.start.getTime() - b.start.getTime();
+    if (diff !== 0) return diff;
+    return fold(a.title).localeCompare(fold(b.title));
+  });
+
+  const cutoff = toDateStr(addDays(today, -(cfg.new_days ?? 7)));
+  const cities = cfg.cities || ['Prešov', 'Lipany', 'Sabinov'];
+  for (const e of out) {
+    e.key = e.key || keyOf(e);
+    e.topics = topicsOf(e, cfg.topics || {});
+    e.city = cityOf(e, cities);
+    e.first_seen = prevSeen[e.key] || todayStr;
+    e.new = !firstRun && e.first_seen >= cutoff;
+  }
+
+  return out;
+}
+
+// ------------------------------------------------------------------ output ---
+
+function fmtDay(d, currentYear) {
+  const dayName = DAYS[weekdayMondayFirst(d)];
+  const monthName = MONTHS[d.getUTCMonth()];
+  const yearPart = d.getUTCFullYear() !== currentYear ? ` ${d.getUTCFullYear()}` : '';
+  return `${dayName} ${d.getUTCDate()}. ${monthName}${yearPart}`;
+}
+
+function fmtEndLabel(end, currentYear) {
+  if (end.getUTCFullYear() - currentYear >= 5) return 'dlhodobo';
+  const y = end.getUTCFullYear() !== currentYear ? ` ${end.getUTCFullYear()}` : '';
+  return `do ${end.getUTCDate()}. ${end.getUTCMonth() + 1}.${y}`;
+}
+
+function renderCard(e, running, currentYear) {
+  const multiDay = isMultiDay(e);
+  let when = '';
+  if (running && e.end) {
+    when = fmtEndLabel(e.end, currentYear);
+  } else if (e.all_day && multiDay) {
+    when = fmtEndLabel(e.end, currentYear);
+  } else if (!e.all_day) {
+    when = `${pad2(e.start.getUTCHours())}:${pad2(e.start.getUTCMinutes())}`;
+  }
+
+  let title = escHtml(e.title);
+  const href = safeUrl(e.url);
+  if (href) {
+    title = `<a href="${escHtml(href)}" target="_blank" rel="noopener">${title}</a>`;
+  }
+  const badge = e.new ? '<span class="new">Nové</span>' : '';
+  const bits = [];
+  if (!running && !e.all_day && multiDay) {
+    bits.push(escHtml(fmtEndLabel(e.end, currentYear)));
+  }
+  if (e.place) bits.push(escHtml(e.place));
+  bits.push(
+    e.organizer
+      ? `Organizátor: ${escHtml(e.organizer)}`
+      : '<span class="dim">organizátor neuvedený</span>',
+  );
+  const topics = e.topics && e.topics.length ? e.topics : [OTHER];
+  const city = e.city || OTHER_CITY;
+  const blob = fold([e.title, e.description, e.place, e.organizer, city].join(' '));
+  const desc = e.description ? `<p class="desc">${escHtml(e.description)}</p>` : '';
+
+  return (
+    `<article class="ev" data-topics="${escHtml(topics.join('|'))}" data-city="${escHtml(city)}" data-text="${escHtml(blob)}">` +
+    `<div class="when">${escHtml(when)}</div><div class="body">` +
+    `<h3>${title} ${badge}</h3><p class="meta">${bits.join(' · ')}</p>${desc}` +
+    `<p class="tags">${escHtml(topics.join(' · '))} · ${escHtml(city)} · zdroj: ${escHtml(e.sources.join(', '))}</p>` +
+    `</div></article>`
+  );
+}
+
+const CSS = `
+:root{--bg:#faf8f5;--fg:#1f2328;--mut:#5f6670;--card:#fff;--line:#e7e2da;--acc:#b4442b}
+@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececec;--mut:#a0a6ad;--card:#1f2024;--line:#2f3136;--acc:#f08a6c}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em}.sub{color:var(--mut);margin:0 0 16px;font-size:.92rem}
+a{color:var(--acc)}
+.tools{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+#chips,#city-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#city-chips{margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.city[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+#count{color:var(--mut);font-size:.88rem;margin:10px 0 0}
+.day h2{font-size:1.05rem;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.ev{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.when{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+h3{font-size:1.02rem;margin:0 0 2px}h3 a{color:var(--fg);text-decoration:none}h3 a:hover{text-decoration:underline}
+.meta{margin:0;color:var(--mut);font-size:.92rem}.dim{opacity:.75}
+.desc{margin:6px 0 0;font-size:.93rem}.tags{margin:6px 0 0;color:var(--mut);font-size:.8rem}
+.new{background:var(--acc);color:#fff;font-size:.68rem;padding:2px 7px;border-radius:99px;vertical-align:middle;font-weight:600}
+details{margin-top:36px;color:var(--mut);font-size:.88rem}summary{cursor:pointer}
+details li{margin:4px 0}.bad{color:#c0392b}
+@media(max-width:480px){.ev{grid-template-columns:1fr;gap:2px}}
+`;
+
+const JS = `
+const topicChips=[...document.querySelectorAll('#chips .chip')],cityChips=[...document.querySelectorAll('#city-chips .chip')],q=document.getElementById('q'),cnt=document.getElementById('count');
+const fold=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+function apply(){
+ const onTopics=new Set(topicChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.t));
+ const onCities=new Set(cityChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.c));
+ const term=fold(q.value.trim());let shown=0,all=0;
+ document.querySelectorAll('.ev').forEach(e=>{all++;
+  const ok=e.dataset.topics.split('|').some(x=>onTopics.has(x))&&onCities.has(e.dataset.city)&&(!term||e.dataset.text.includes(term));
+  e.hidden=!ok;if(ok)shown++;});
+ document.querySelectorAll('.day').forEach(d=>d.hidden=!d.querySelector('.ev:not([hidden])'));
+ cnt.textContent='Zobrazených '+shown+' z '+all+' podujatí';
+}
+[...topicChips,...cityChips].forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');apply();}));
+q.addEventListener('input',apply);apply();
+`;
+
+function buildHtml(events, status, cfg, updated) {
+  const todayStr = toDateStr(updated);
+  const currentYear = updated.getUTCFullYear();
+  const names = [...Object.keys(cfg.topics || {}), OTHER];
+  const defaultOn = new Set(cfg.default_topics || Object.keys(cfg.topics || {}));
+
+  const chips = names
+    .map(
+      (n) =>
+        `<button class="chip" type="button" data-t="${escHtml(n)}" aria-pressed="${defaultOn.has(n) ? 'true' : 'false'}">${escHtml(n)}</button>`,
+    )
+    .join('');
+
+  const cityNames = [...(cfg.cities || ['Prešov', 'Lipany', 'Sabinov']), OTHER_CITY];
+  const cityChips = cityNames
+    .map(
+      (c) =>
+        `<button class="chip city" type="button" data-c="${escHtml(c)}" aria-pressed="true">${escHtml(c)}</button>`,
+    )
+    .join('');
+
+  const running = events
+    .filter((e) => toDateStr(e.start) < todayStr && toDateStr(e.end || e.start) >= todayStr)
+    .sort((a, b) => {
+      const ae = (a.end || a.start).getTime();
+      const be = (b.end || b.start).getTime();
+      if (ae !== be) return ae - be;
+      return fold(a.title).localeCompare(fold(b.title));
+    });
+  const upcoming = events.filter((e) => toDateStr(e.start) >= todayStr);
+  const parts = [];
+
+  if (running.length) {
+    parts.push(
+      '<section class="day"><h2>Práve prebieha</h2>' +
+        running.map((e) => renderCard(e, true, currentYear)).join('') +
+        '</section>',
+    );
+  }
+
+  let day = null;
+  for (const e of upcoming) {
+    const dStr = toDateStr(e.start);
+    if (dStr !== day) {
+      if (day !== null) parts.push('</section>');
+      parts.push(`<section class="day"><h2>${escHtml(fmtDay(e.start, currentYear))}</h2>`);
+      day = dStr;
+    }
+    parts.push(renderCard(e, false, currentYear));
+  }
+  if (day !== null) parts.push('</section>');
+  if (!parts.length) {
+    parts.push('<p>Zatiaľ som nenašla žiadne podujatia. Pozri „Stav zdrojov“ nižšie.</p>');
+  }
+
+  const st = status
+    .map((s) => {
+      const url = safeUrl(s.url);
+      const label = url
+        ? `<a href="${escHtml(url)}">${escHtml(s.name)}</a>`
+        : escHtml(s.name);
+      return (
+        `<li>${s.ok ? '✓' : '<span class="bad">✗</span>'} ` +
+        `${label}: ${s.count} podujatí${s.note ? ` (${escHtml(s.note)})` : ''}</li>`
+      );
+    })
+    .join('');
+
+  const updatedText =
+    `${updated.getUTCDate()}. ${updated.getUTCMonth() + 1}. ${updated.getUTCFullYear()} ` +
+    `o ${pad2(updated.getUTCHours())}:${pad2(updated.getUTCMinutes())}`;
+
+  return `<!doctype html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podujatia v Prešove a okolí</title><style>${CSS}</style></head>
+<body><div class="wrap">
+<h1>Podujatia v Prešove a okolí</h1>
+<p class="sub">Aktualizované ${updatedText} ·
+<a href="events.ics">Odoberať v kalendári</a></p>
+<div class="tools"><input id="q" type="search" placeholder="Hľadať (napr. prednáška, knižnica, koncert)">
+<div id="chips">${chips}</div><div id="city-chips">${cityChips}</div><p id="count"></p></div>
+<main>${parts.join('')}</main>
+<details><summary>Stav zdrojov</summary><ul>${st}</ul>
+<p>Zoznam vzniká automaticky z verejných webov, preto skontroluj dôležité údaje u organizátora.</p></details>
+</div><script>${JS}</script></body></html>`;
+}
+
+function icsEscape(s) {
+  return String(s ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\n/g, '\\n');
+}
+
+function buildIcs(events) {
+  const todayStr = toDateStr(nowNaive());
+  const stamp = toCompactDateTime(nowNaive());
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//presov-podujatia//SK',
+    'X-WR-CALNAME:Podujatia Prešov',
+    'X-WR-TIMEZONE:Europe/Bratislava',
+  ];
+
+  for (const e of events) {
+    const activeEnd = e.end || e.start;
+    if (toDateStr(activeEnd) < todayStr) continue;
+    lines.push('BEGIN:VEVENT', `UID:${e.key}@presov-podujatia`, `DTSTAMP:${stamp}`);
+    if (e.all_day) {
+      lines.push(`DTSTART;VALUE=DATE:${toCompactDate(e.start)}`);
+      if (isMultiDay(e)) {
+        // RFC 5545 exclusive end date for all-day events
+        lines.push(`DTEND;VALUE=DATE:${toCompactDate(addDays(startOfDay(e.end), 1))}`);
+      }
+    } else {
+      lines.push(`DTSTART:${toCompactDateTime(e.start)}`);
+      const endDt = isMultiDay(e) ? e.end : addHours(e.start, 2);
+      lines.push(`DTEND:${toCompactDateTime(endDt)}`);
+    }
+    lines.push(`SUMMARY:${icsEscape(e.title)}`);
+    if (e.place) lines.push(`LOCATION:${icsEscape(e.place)}`);
+    const desc =
+      (e.description || '') + (e.organizer ? `\nOrganizátor: ${e.organizer}` : '');
+    if (desc.trim()) lines.push(`DESCRIPTION:${icsEscape(desc.trim())}`);
+    if (e.url) lines.push(`URL:${e.url}`);
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+
+export async function runBot() {
+  const cfgRaw = await fs.readFile(path.join(ROOT, 'config.json'), 'utf-8');
+  const cfg = JSON.parse(cfgRaw);
+  await fs.mkdir(OUT, { recursive: true });
+
+  const prevPath = path.join(OUT, 'events.json');
+  let previous = [];
+  const prevSeen = {};
+  let firstRun = true;
+
+  try {
+    const prevData = JSON.parse(await fs.readFile(prevPath, 'utf-8'));
+    previous = (prevData.events || []).map(fromJsonEvent).filter((e) => e.start);
+    for (const e of previous) {
+      if (e.key && e.first_seen) prevSeen[e.key] = e.first_seen;
+    }
+    firstRun = false;
+  } catch (err) {
+    if (err.code !== 'ENOENT') {
+      console.warn(`[VAROVANIE] starý events.json sa nepodarilo načítať: ${err.message}`);
+    }
+  }
+
+  const [raw, status] = await collect(cfg, previous);
+  const events = processEvents(raw, cfg, prevSeen, firstRun);
+  const updated = nowNaive();
+  const payload = {
+    updated: toIsoNaive(updated),
+    status,
+    events: events.map(toJsonEvent),
+  };
+
+  await fs.writeFile(path.join(OUT, 'index.html'), buildHtml(events, status, cfg, updated), 'utf-8');
+  await fs.writeFile(path.join(OUT, 'events.ics'), buildIcs(events), 'utf-8');
+  await fs.writeFile(prevPath, JSON.stringify(payload, null, 1), 'utf-8');
+
+  return payload;
+}
+
+export { isBadTitle, isDuplicateEvent, findDate, findEndDate, cityOf, parseDt, parseIcs, fromJsonLd, processEvents };
+
+// Run directly from CLI: `node bot.js`
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runBot()
+    .then((res) => {
+      console.log(`Hotovo: ${res.events.length} podujatí.`);
+      for (const s of res.status) {
+        console.log(`  ${s.ok ? 'OK ' : 'ERR'} ${s.name}: ${s.count} (${s.note})`);
+      }
+    })
+    .catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
+}
