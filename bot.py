@@ -687,6 +687,7 @@ def build_ics(events: list[dict]) -> str:
 def main() -> int:
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
     OUT.mkdir(exist_ok=True)
+    (OUT / ".nojekyll").touch()
     prev_path = OUT / "events.json"
     previous, prev_seen, first_run = [], {}, True
     if prev_path.exists():
