@@ -5,7 +5,7 @@ X-WR-CALNAME:Podujatia Prešov
 X-WR-TIMEZONE:Europe/Bratislava
 BEGIN:VEVENT
 UID:8407974214dc@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20160101T130000
 DTEND:20380101T010000
 SUMMARY:Sakrálne umenie 15.-19. storočia
@@ -15,7 +15,7 @@ URL:https://goout.net/cs/sakralne-umenie-15-19-storocia/szyawuw/
 END:VEVENT
 BEGIN:VEVENT
 UID:4f51377740d6@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20260928
 DTEND;VALUE=DATE:20261221
 SUMMARY:Vianočná zbierka pre deti zo znevýhodnených rodín
@@ -24,7 +24,7 @@ DESCRIPTION:Organizátor: Mesto Lipany
 END:VEVENT
 BEGIN:VEVENT
 UID:9b08a0264b63@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261001T080000
 DTEND:20270131T150000
 SUMMARY:Zberateľská výstava – Krása\, ktorá pretrváva
@@ -33,7 +33,7 @@ DESCRIPTION:Organizátor: Mesto Lipany
 END:VEVENT
 BEGIN:VEVENT
 UID:c20dccaef943@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20270101
 SUMMARY:Umenie (ne)myslieť – interaktívna vzdelávacia výstava
@@ -42,7 +42,7 @@ URL:https://www.regionsaris.sk/podujatie/umenie-nemysliet-interaktivna-vzdelavac
 END:VEVENT
 BEGIN:VEVENT
 UID:6a7f93deac77@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20270118
 SUMMARY:Vianočný bus v Prešove
@@ -51,7 +51,7 @@ URL:https://www.regionsaris.sk/podujatie/vianocny-bus/
 END:VEVENT
 BEGIN:VEVENT
 UID:c4d0f2caef8b@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20270227
 SUMMARY:Prešovskí bardi výtvarného umenia
@@ -60,7 +60,7 @@ URL:https://www.regionsaris.sk/podujatie/vernisaz-vystavy-presovski-bardi-vytvar
 END:VEVENT
 BEGIN:VEVENT
 UID:dbe721e63d61@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270227
 SUMMARY:Vernisáž predajnej výstavy obrazov MaryArt
@@ -70,7 +70,7 @@ URL:https://www.regionsaris.sk/podujatie/vernisaz-predajnej-vystavy-obrazov-mary
 END:VEVENT
 BEGIN:VEVENT
 UID:cb27de1156f6@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20270101
 SUMMARY:Prešovské vianočné trhy
@@ -80,7 +80,7 @@ URL:https://www.regionsaris.sk/podujatie/presovske-vianocne-trhy/
 END:VEVENT
 BEGIN:VEVENT
 UID:2974f5b80e57@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270301
 SUMMARY:Cestami známymi i neznámymi – výstava
@@ -90,7 +90,7 @@ URL:https://www.svkpo.sk/events/detail/339
 END:VEVENT
 BEGIN:VEVENT
 UID:5d6c27183ec6@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270101
 SUMMARY:Dôležité výročia v dejinách Slovenska – ponuka dokumentov
@@ -100,7 +100,7 @@ URL:https://www.svkpo.sk/events/detail/350
 END:VEVENT
 BEGIN:VEVENT
 UID:68797b13fcfc@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270131
 SUMMARY:Dotyk dvoch svetov
@@ -110,7 +110,7 @@ URL:https://www.svkpo.sk/events/detail/357
 END:VEVENT
 BEGIN:VEVENT
 UID:577a9f58e96d@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270227
 SUMMARY:Ťažko na cvičisku\, ľahko na bojisku
@@ -120,7 +120,7 @@ URL:https://www.svkpo.sk/events/detail/358
 END:VEVENT
 BEGIN:VEVENT
 UID:58f8e4597bb1@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270227
 SUMMARY:Výstava – Cesty ukryté v knihách
@@ -130,7 +130,7 @@ URL:https://www.svkpo.sk/events/detail/354
 END:VEVENT
 BEGIN:VEVENT
 UID:eff15fee2e2b@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20270301
 SUMMARY:Výstava – Jazyk a jeho podoby na príklade spisovnej slovenčiny
@@ -140,7 +140,7 @@ URL:https://www.svkpo.sk/events/detail/344
 END:VEVENT
 BEGIN:VEVENT
 UID:c1b1e4b348c7@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261202T170000
 DTEND:20270131T000000
 SUMMARY:Uvedenie knihy Z pokoja do pekla
@@ -149,7 +149,7 @@ URL:https://www.regionsaris.sk/podujatie/uvedenie-knihy-z-pokoja-do-pekla/
 END:VEVENT
 BEGIN:VEVENT
 UID:84069bbff228@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261205T160000
 DTEND:20270131T000000
 SUMMARY:Mikulášske mini trhy
@@ -158,7 +158,7 @@ URL:https://www.regionsaris.sk/podujatie/mikulasske-mini-trhy/
 END:VEVENT
 BEGIN:VEVENT
 UID:fcbe2d1f5000@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261205T170000
 DTEND:20270131T000000
 SUMMARY:Mikulášsky večer na Drienici
@@ -167,7 +167,7 @@ URL:https://www.regionsaris.sk/podujatie/mikulassky-vecer-na-drienici/
 END:VEVENT
 BEGIN:VEVENT
 UID:e71752ef3b65@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20270112
 SUMMARY:Rómski spisovatelia a spisovateľky v dielach Šarloty Bottovej
@@ -177,7 +177,7 @@ URL:https://www.regionsaris.sk/podujatie/romski-spisovatelia-a-spisovatelky-v-di
 END:VEVENT
 BEGIN:VEVENT
 UID:d8ebfdcb0472@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261211T103000
 DTEND:20270108T000000
 SUMMARY:Výstava súťažných prác z 27. ročníka medzinárodnej súťaže Najkrajší betlehem
@@ -186,7 +186,7 @@ URL:https://www.regionsaris.sk/podujatie/vystava-sutaznych-prac-z-27-rocnika-med
 END:VEVENT
 BEGIN:VEVENT
 UID:b9290d87e71b@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261212T153000
 DTEND:20270131T000000
 SUMMARY:Kysacké Vianočné trhy
@@ -195,7 +195,7 @@ URL:https://www.regionsaris.sk/podujatie/kysacke-vianocne-trhy/
 END:VEVENT
 BEGIN:VEVENT
 UID:e93fa575693b@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20270201
 SUMMARY:Vianočné Trhy s úsmevom
@@ -204,7 +204,7 @@ URL:https://www.regionsaris.sk/podujatie/vianocne-trhy-s-usmevom/
 END:VEVENT
 BEGIN:VEVENT
 UID:aca4c3175b9c@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261219T143000
 DTEND:20261220T170000
 SUMMARY:Vianočne koncerty ZUŠ Lipany
@@ -213,7 +213,7 @@ DESCRIPTION:Organizátor: Mesto Lipany
 END:VEVENT
 BEGIN:VEVENT
 UID:a765216ccbc5@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261220T110000
 DTEND:20261220T130000
 SUMMARY:Divadlo Portál: Vianočná rozprávka
@@ -222,7 +222,7 @@ URL:https://www.regionsaris.sk/podujatie/divadlo-portal-vianocna-rozpravka/
 END:VEVENT
 BEGIN:VEVENT
 UID:12e92012653c@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261220T183000
 DTEND:20270131T000000
 SUMMARY:Divadlo bez masky / Threeem
@@ -231,7 +231,7 @@ URL:https://www.regionsaris.sk/podujatie/divadlo-bez-masky-threeem/
 END:VEVENT
 BEGIN:VEVENT
 UID:37072496dea8@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261220T190000
 DTEND:20261220T210000
 SUMMARY:Pop Animal – Derniéra
@@ -241,7 +241,7 @@ URL:https://goout.net/cs/pop-animal-derniera/szegdmy/
 END:VEVENT
 BEGIN:VEVENT
 UID:dd1c39653da9@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261220T200000
 DTEND:20261220T220000
 SUMMARY:Simona – Tichá noc (vánoční stand-up speciál)
@@ -251,7 +251,7 @@ URL:https://goout.net/cs/simona-ticha-noc-vanocni-stand-up-special/szrwdiy/
 END:VEVENT
 BEGIN:VEVENT
 UID:459c901a1688@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261221T180000
 DTEND:20261221T200000
 SUMMARY:Japonsko\, ako ho (ne)poznáte
@@ -260,7 +260,7 @@ URL:https://www.regionsaris.sk/podujatie/japonsko-ako-ho-nepoznate/
 END:VEVENT
 BEGIN:VEVENT
 UID:a5da049d66ed@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261221T183000
 DTEND:20261221T203000
 SUMMARY:Nad a bez
@@ -270,7 +270,7 @@ URL:https://goout.net/cs/nad-a-bez/sziikqy/
 END:VEVENT
 BEGIN:VEVENT
 UID:32e31f228b05@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261222T190000
 DTEND:20261222T210000
 SUMMARY:Vianočné pocity naslepo
@@ -279,7 +279,7 @@ URL:https://www.regionsaris.sk/podujatie/vianocne-pocity-naslepo/
 END:VEVENT
 BEGIN:VEVENT
 UID:ba423b6ee22a@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261223T190000
 DTEND:20261223T210000
 SUMMARY:Alltide and friends (support: júlia vranuch)
@@ -288,7 +288,7 @@ URL:https://www.regionsaris.sk/podujatie/alltide-and-friends-support-julia-vranu
 END:VEVENT
 BEGIN:VEVENT
 UID:64d779b37365@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261225T160000
 DTEND:20270131T000000
 SUMMARY:Vianočný koncert Ľudové Vianoce
@@ -298,7 +298,7 @@ URL:https://www.regionsaris.sk/podujatie/vianocny-koncert-ludove-vianoce/
 END:VEVENT
 BEGIN:VEVENT
 UID:2f36dc000470@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261226T103000
 DTEND:20261226T123000
 SUMMARY:Štefanský výstup na Kapušiansky hrad
@@ -307,7 +307,7 @@ URL:https://www.regionsaris.sk/podujatie/stefansky-vystup-na-kapusiansky-hrad/
 END:VEVENT
 BEGIN:VEVENT
 UID:b12484cb0ec3@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261226T193000
 DTEND:20261226T213000
 SUMMARY:Štefanská zábava
@@ -317,7 +317,7 @@ URL:https://www.regionsaris.sk/podujatie/stefanska-zabava/
 END:VEVENT
 BEGIN:VEVENT
 UID:7421ecc90042@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261227T090000
 DTEND:20261227T110000
 SUMMARY:Spomienkový halový turnaj priateľov Jána Varechu
@@ -327,7 +327,7 @@ URL:https://www.regionsaris.sk/podujatie/spomienkovy-halovy-turnaj-priatelov-jan
 END:VEVENT
 BEGIN:VEVENT
 UID:50c192a655f1@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261228T183000
 DTEND:20261228T203000
 SUMMARY:Melódia Vianoc s kapelou BASAWELL a špeciálnymi hosťami
@@ -336,7 +336,7 @@ URL:https://www.regionsaris.sk/podujatie/melodia-vianoc-s-kapelou-basawell-a-spe
 END:VEVENT
 BEGIN:VEVENT
 UID:9087bc3ae5f0@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261229T180000
 DTEND:20261229T200000
 SUMMARY:Vianočný koncert pri jasličkách
@@ -345,7 +345,7 @@ URL:https://www.regionsaris.sk/podujatie/vianocny-koncert-pri-jaslickach/
 END:VEVENT
 BEGIN:VEVENT
 UID:0c5c1bd57808@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261230T200000
 DTEND:20261230T220000
 SUMMARY:Zvuková vlna: Worst of 2026
@@ -354,7 +354,7 @@ URL:https://www.regionsaris.sk/podujatie/zvukova-vlna-worst-of-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:11030fc512a2@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261231T090000
 DTEND:20261231T110000
 SUMMARY:Silvestrovský beh
@@ -363,7 +363,7 @@ URL:https://www.regionsaris.sk/podujatie/silvestrovsky-beh/
 END:VEVENT
 BEGIN:VEVENT
 UID:66586c855212@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261231T110000
 DTEND:20261231T130000
 SUMMARY:Silvester na hrade Šariš
@@ -372,7 +372,7 @@ URL:https://www.regionsaris.sk/podujatie/silvester-na-hrade-saris/
 END:VEVENT
 BEGIN:VEVENT
 UID:6d8aa093010a@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261231T190000
 DTEND:20261231T210000
 SUMMARY:Silvester v meste Lipany
@@ -382,7 +382,7 @@ URL:https://www.regionsaris.sk/podujatie/silvester-v-meste-lipany/
 END:VEVENT
 BEGIN:VEVENT
 UID:4b28b9cff449@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261231T230000
 DTEND:20270101T010000
 SUMMARY:Silvester 2026
@@ -392,7 +392,7 @@ URL:https://podujatia.pkopresov.sk/event-detail/6af18f160029ced186610598/
 END:VEVENT
 BEGIN:VEVENT
 UID:4480c613eb50@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20261231T230000
 DTEND:20270101T010000
 SUMMARY:Silvester v Prešove
@@ -401,7 +401,7 @@ URL:https://www.regionsaris.sk/podujatie/silvester-v-presove/
 END:VEVENT
 BEGIN:VEVENT
 UID:99aaba626309@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270201
 SUMMARY:Dôležité výročia v dejinách Slovenska – ponuka dokumentov
@@ -411,7 +411,7 @@ URL:https://www.svkpo.sk/events/detail/364?year=2027&month=01
 END:VEVENT
 BEGIN:VEVENT
 UID:6244949219cc@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270108T180000
 DTEND:20270108T200000
 SUMMARY:ŠTEFAN ŠTEC S FAJTOU - ŠTEDRUJ
@@ -421,7 +421,7 @@ URL:https://podujatia.pkopresov.sk/event-detail/6abf9620de115ed6ce7cc31d/
 END:VEVENT
 BEGIN:VEVENT
 UID:d20087cb26ae@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270212
 SUMMARY:Ocenení ilustrátori BIB 2025 – prvá výstavná zastávka v roku 2027 v ŠVK v Prešove
@@ -431,7 +431,7 @@ URL:https://www.svkpo.sk/events/detail/363?year=2027&month=01
 END:VEVENT
 BEGIN:VEVENT
 UID:c3dffcb2ffa3@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270111T190000
 DTEND:20270111T210000
 SUMMARY:SPRÁVA O STAVE REPUBLIKY
@@ -441,7 +441,7 @@ URL:https://podujatia.pkopresov.sk/event-detail/6ad0813b11614a218742c468/
 END:VEVENT
 BEGIN:VEVENT
 UID:ec17b7c15297@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270113T180000
 DTEND:20270113T200000
 SUMMARY:Snow Film Fest
@@ -450,7 +450,7 @@ URL:https://www.regionsaris.sk/podujatie/snow-film-fest/
 END:VEVENT
 BEGIN:VEVENT
 UID:f79af738ef8c@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270114T180000
 DTEND:20270114T200000
 SUMMARY:Hudba pod hviezdnou oblohou – Johann Sebastian Bach
@@ -459,7 +459,7 @@ URL:https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-johann-seba
 END:VEVENT
 BEGIN:VEVENT
 UID:1407b3b606ae@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270115T080000
 DTEND:20270115T100000
 SUMMARY:BURZA STAROŽITNOSTÍ A KURIOZÍT
@@ -469,7 +469,7 @@ URL:https://podujatia.pkopresov.sk/event-detail/6b23f41d2a48277ae29da8cb/
 END:VEVENT
 BEGIN:VEVENT
 UID:938f862899f6@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270116T170000
 DTEND:20270116T190000
 SUMMARY:Novoročný koncert Diridonky
@@ -479,7 +479,7 @@ URL:https://www.regionsaris.sk/podujatie/novorocny-koncert-diridonky/
 END:VEVENT
 BEGIN:VEVENT
 UID:2a609e21d08a@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270121T180000
 DTEND:20270121T200000
 SUMMARY:RIADITEĽKY ZEMEGULE
@@ -489,7 +489,7 @@ URL:https://podujatia.pkopresov.sk/event-detail/6a9e94eac5017f0b251ec697/
 END:VEVENT
 BEGIN:VEVENT
 UID:98b1b8c50070@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270122T190000
 DTEND:20270122T210000
 SUMMARY:100 - ČLENNÝ CIGÁNSKY ORCHESTER Z BUDAPEŠTI
@@ -499,7 +499,7 @@ URL:https://podujatia.pkopresov.sk/event-detail/6afac6855e75c979250e975e/
 END:VEVENT
 BEGIN:VEVENT
 UID:980b8b88a21d@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270123T180000
 DTEND:20270123T200000
 SUMMARY:Viva Opera! – Eva Pieronová
@@ -508,7 +508,7 @@ URL:https://www.regionsaris.sk/podujatie/viva-opera-eva-pieronova/
 END:VEVENT
 BEGIN:VEVENT
 UID:5cc6b78dcef1@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270128T180000
 DTEND:20270128T200000
 SUMMARY:Hudba pod hviezdnou oblohou – Enya
@@ -517,7 +517,7 @@ URL:https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-enya/
 END:VEVENT
 BEGIN:VEVENT
 UID:a7b01d2bb13e@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270128T190000
 DTEND:20270128T210000
 SUMMARY:Večer najlepších filmov a seriálov roka 2026 s Petrom Konečným
@@ -526,7 +526,7 @@ URL:https://www.regionsaris.sk/podujatie/vecer-najlepsich-filmov-a-serialov-roka
 END:VEVENT
 BEGIN:VEVENT
 UID:f55681f8fc5b@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270130T183000
 DTEND:20270130T203000
 SUMMARY:ZA OPONOU – Výnimočné príbehy\, výnimoční ľudia
@@ -535,7 +535,7 @@ URL:https://www.regionsaris.sk/podujatie/za-oponou-vynimocne-pribehy-vynimocni-l
 END:VEVENT
 BEGIN:VEVENT
 UID:c92d43e4c0d4@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20270207
 SUMMARY:Všetko čo má Ander rád
 DESCRIPTION:Humor\, hudba\, spev a skvelá nálada – Všetko čo má Ander rád ! Pozývame vás na večer plný smiechu\, spevu a dobrej nálady. Kedy? 7.2.2027 (nedeľa) Kde? Estrádna sála MsKS Sabinov Vstupné 24 € - Vstupenky kúpite TU alebo v MsKS. Hostia večera: Viliam Kalman\, Ľubo Šimčík\, Anka Poráčová\, Marianna Železná Zdroj: Pútač.sk\nOrganizátor: Pútač.sk
@@ -543,7 +543,7 @@ URL:https://www.regionsaris.sk/podujatie/vsetko-co-ma-ander-rad-2/
 END:VEVENT
 BEGIN:VEVENT
 UID:f12d8919f78d@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART;VALUE=DATE:20270211
 SUMMARY:Hudba pod hviezdnou oblohou – The Beatles
 DESCRIPTION:Hudba pod hviezdnou oblohou – The Beatles Kedy? 11.2.2027 (štvrtok) Kde? Hvezdáreň a planetárium\, Prešov Vstupné: 5 € pre 2 osoby Dĺžka trvania: 60 minút Hudobný audiovizuálny program v planetáriu o rockovej skupine 60-tych rokov 20. storočia The Beatles \, ktorej piesne si podmanili celý svet. Alebo inak\, príbeh štyroch mladíkov z Liverpoolu\, ktorí svojou hudbou\, textami ale i konaním nezmazateľne ovplyvnili vývoj populárnej hudby. Zdroj: Pútač.sk\nOrganizátor: Pútač.sk
@@ -551,7 +551,7 @@ URL:https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-the-beatles
 END:VEVENT
 BEGIN:VEVENT
 UID:77c4fcdd074c@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270212T190000
 DTEND:20270212T210000
 SUMMARY:Favoritom do Srbska
@@ -561,7 +561,7 @@ URL:https://goout.net/cs/favoritom-do-srbska/szjihqy/
 END:VEVENT
 BEGIN:VEVENT
 UID:c2b9a3249b68@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270219T200000
 DTEND:20270225T000000
 SUMMARY:Tour Jubilantom 2027: Vec + Kriss Krimm & Zverina
@@ -571,7 +571,7 @@ URL:https://www.regionsaris.sk/podujatie/tour-jubilantom-2027-vec-kriss-krimm-zv
 END:VEVENT
 BEGIN:VEVENT
 UID:121198188745@presov-podujatia
-DTSTAMP:20261220T110429
+DTSTAMP:20261220T113102
 DTSTART:20270225T173000
 DTEND:20270225T193000
 SUMMARY:Peťa Polnišová & Evelyn: Inžinierky lásky (comedy show)

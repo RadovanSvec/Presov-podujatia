@@ -1,6 +1,7 @@
 {
   "days_ahead": 75,
   "new_days": 7,
+  "repo": "RadovanSvec/Presov-podujatia",
   "cities": ["Prešov", "Lipany", "Sabinov"],
   "default_topics": ["Prednášky a besedy", "Koncerty a divadlo", "Výstavy a história"],
   "topics": {
@@ -22,6 +23,6 @@
     {"name": "Hvezdáreň a planetárium Prešov", "type": "auto", "url": "https://astropresov.sk/", "organizer": "Hvezdáreň a planetárium v Prešove", "local": true},
     {"name": "Mesto Sabinov (MsKS)", "type": "auto", "url": "https://www.kulturnestredisko.sk/kic-podujatia/", "organizer": "MsKS Sabinov", "local": true},
     {"name": "Mesto Lipany", "type": "ical", "url": "https://www.lipany.sk/kalendar/iCalFeed?category=0&ongoing=0", "organizer": "Mesto Lipany", "local": true},
-    {"name": "Ručne pridané", "type": "manual", "file": "manual_events.json"}
+    {"name": "Pridané verejnosťou", "type": "manual", "file": "manual_events.json"}
   ]
 }

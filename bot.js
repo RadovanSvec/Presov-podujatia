@@ -460,6 +460,7 @@ function makeEvent({
   organizer = '',
   description = '',
   url = '',
+  community = false,
 }) {
   const cleanedTitle = clean(title);
   if (!cleanedTitle || !start || isBadTitle(cleanedTitle)) return null;
@@ -473,6 +474,7 @@ function makeEvent({
     description: clean(description, 500),
     url: url || '',
     sources: [source],
+    community: Boolean(community),
   };
 }
 
@@ -1122,13 +1124,14 @@ async function adapterManual(src) {
       const item = makeEvent({
         title: e.title,
         start,
-        source: 'Ručne pridané',
+        source: 'Pridané verejnosťou',
         all_day: allDay,
         end,
         place: e.place || '',
         organizer: e.organizer || '',
         description: e.description || '',
         url: e.url || '',
+        community: true,
       });
       if (item) out.push(item);
     }
@@ -1253,6 +1256,7 @@ function mergeInto(target, incoming) {
   } else if (incoming.end && (!target.end || incoming.end > target.end)) {
     target.end = incoming.end;
   }
+  if (incoming.community) target.community = true;
   target.sources = [...new Set([...target.sources, ...incoming.sources])].sort();
 }
 
@@ -1333,6 +1337,80 @@ function cityOf(e, cities = ['Prešov', 'Lipany', 'Sabinov']) {
   return cities.includes(e.city) ? e.city : OTHER_CITY;
 }
 
+function isFreeEvent(e) {
+  const txt = fold([e.title, e.description].join(' '));
+  const explicitFree =
+    /\b(?:vstup(?:\s*:|\s+je)?\s*(?:voln\w*|zadarmo|zdarma|dobrovoln\w*)|volny\s+vstup|vstupne(?:\s*:|\s+je)?\s*(?:voln\w*|dobrovoln\w*|zadarmo|zdarma|0\s*(?:€|eur))|bezplatn\w*)/.test(
+      txt,
+    );
+  const anyFreeWord = /\b(?:zdarma|zadarmo|dobrovoln\w*)\b/.test(txt);
+  if (!explicitFree && !anyFreeWord) return false;
+  // Avoid marking paid events where only kids/seniors get free admission
+  const hasPaidPrice = /\b[1-9]\d*(?:[.,]\d+)?\s*(?:€|eur\b)/.test(txt);
+  if (hasPaidPrice && !explicitFree) return false;
+  if (hasPaidPrice && /\b(?:deti|ztp|student|senior)\b.{0,25}\b(?:zdarma|zadarmo)\b/.test(txt)) {
+    return false;
+  }
+  return true;
+}
+
+const NOTE_TYPES = {
+  info: 'Poznámka',
+  price: 'Vstupné',
+  change: 'Zmena',
+  cancelled: 'Už sa nekoná',
+};
+
+function isCommunityEvent(e) {
+  return Boolean(
+    e.community ||
+      (e.sources || []).some((s) => s === 'Pridané verejnosťou' || s === 'Ručne pridané'),
+  );
+}
+
+function sanitizeNoteText(val, maxLen) {
+  return String(val ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+async function loadEventNotes(filePath = path.join(ROOT, 'event_notes.json')) {
+  const map = new Map();
+  try {
+    const raw = await fs.readFile(filePath, 'utf-8');
+    const items = JSON.parse(raw);
+    if (!Array.isArray(items)) return map;
+    for (const n of items) {
+      if (!n || typeof n !== 'object') continue;
+      const key = String(n.key || '').trim().toLowerCase();
+      const text = sanitizeNoteText(n.text, 300);
+      if (!/^[a-f0-9]{8,24}$/.test(key) || !text) continue;
+      const type = Object.hasOwn(NOTE_TYPES, n.type) ? n.type : 'info';
+      const author = sanitizeNoteText(n.author, 60);
+      const createdRaw = String(n.created || '').trim();
+      const created = /^\d{4}-\d{2}-\d{2}$/.test(createdRaw) ? createdRaw : '';
+      const entry = { type, text };
+      if (author) entry.author = author;
+      if (created) entry.created = created;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(entry);
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') {
+      console.warn(`[VAROVANIE] event_notes.json sa nepodarilo načítať: ${err.message}`);
+    }
+  }
+  return map;
+}
+
+function fmtNoteDate(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ''));
+  if (!m) return '';
+  return `${Number(m[3])}. ${Number(m[2])}. ${m[1]}`;
+}
+
 function toJsonEvent(e) {
   return {
     title: e.title,
@@ -1347,6 +1425,9 @@ function toJsonEvent(e) {
     sources: e.sources,
     key: e.key,
     topics: e.topics,
+    free: Boolean(e.free),
+    community: isCommunityEvent(e),
+    notes: Array.isArray(e.notes) ? e.notes : [],
     first_seen: e.first_seen,
     new: e.new,
   };
@@ -1407,7 +1488,7 @@ async function collect(cfg, previous) {
   return [events, status];
 }
 
-function processEvents(events, cfg, prevSeen, firstRun) {
+function processEvents(events, cfg, prevSeen, firstRun, notesByKey = null) {
   const today = startOfDay(nowNaive());
   const todayStr = toDateStr(today);
   const horizon = addDays(today, cfg.days_ahead ?? 75);
@@ -1453,6 +1534,9 @@ function processEvents(events, cfg, prevSeen, firstRun) {
     e.key = e.key || keyOf(e);
     e.topics = topicsOf(e, cfg.topics || {});
     e.city = cityOf(e, cities);
+    e.free = isFreeEvent(e);
+    e.community = isCommunityEvent(e);
+    e.notes = notesByKey ? notesByKey.get(e.key) || [] : Array.isArray(e.notes) ? e.notes : [];
     e.first_seen = prevSeen[e.key] || todayStr;
     e.new = !firstRun && e.first_seen >= cutoff;
   }
@@ -1471,8 +1555,8 @@ function fmtDay(d, currentYear) {
 
 function fmtEndLabel(end, currentYear) {
   if (end.getUTCFullYear() - currentYear >= 5) return 'dlhodobo';
-  const y = end.getUTCFullYear() !== currentYear ? ` ${end.getUTCFullYear()}` : '';
-  return `do ${end.getUTCDate()}. ${end.getUTCMonth() + 1}.${y}`;
+  const y = end.getUTCFullYear() !== currentYear ? `${end.getUTCFullYear()}` : '';
+  return `do ${end.getUTCDate()}.${end.getUTCMonth() + 1}.${y}`;
 }
 
 function renderCard(e, running, currentYear) {
@@ -1486,91 +1570,466 @@ function renderCard(e, running, currentYear) {
     when = `${pad2(e.start.getUTCHours())}:${pad2(e.start.getUTCMinutes())}`;
   }
 
+  const city = e.city || OTHER_CITY;
+  const free = Boolean(e.free ?? isFreeEvent(e));
+  const community = isCommunityEvent(e);
+  const notes = Array.isArray(e.notes) ? e.notes : [];
+  const hasCancelled = notes.some((n) => n.type === 'cancelled');
   let title = escHtml(e.title);
   const href = safeUrl(e.url);
   if (href) {
     title = `<a href="${escHtml(href)}" target="_blank" rel="noopener">${title}</a>`;
   }
-  const badge = e.new ? '<span class="new">Nové</span>' : '';
+  const badges = [];
+  if (e.new) badges.push('<span class="new">Nové</span>');
+  if (free) badges.push('<span class="free">Vstup voľný</span>');
+  if (community) badges.push('<span class="pub">Pridané verejnosťou</span>');
+  if (hasCancelled) badges.push('<span class="canc">Už sa nekoná?</span>');
+
   const bits = [];
   if (!running && !e.all_day && multiDay) {
     bits.push(escHtml(fmtEndLabel(e.end, currentYear)));
   }
-  if (e.place) bits.push(escHtml(e.place));
+  if (e.place) {
+    const mapQuery = [e.place, city !== OTHER_CITY ? city : '', 'Slovensko']
+      .filter(Boolean)
+      .join(', ');
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+    bits.push(
+      `<a class="map" href="${escHtml(mapUrl)}" target="_blank" rel="noopener" title="Otvoriť na mape">${escHtml(e.place)}</a>`,
+    );
+  }
   bits.push(
     e.organizer
       ? `Organizátor: ${escHtml(e.organizer)}`
       : '<span class="dim">organizátor neuvedený</span>',
   );
   const topics = e.topics && e.topics.length ? e.topics : [OTHER];
-  const city = e.city || OTHER_CITY;
-  const blob = fold([e.title, e.description, e.place, e.organizer, city].join(' '));
+  const blob = fold([e.title, e.description, e.place, e.organizer, city, ...notes.map((n) => n.text)].join(' '));
   const desc = e.description ? `<p class="desc">${escHtml(e.description)}</p>` : '';
+  const notesHtml = notes.length
+    ? `<div class="notes">${notes
+        .map((n) => {
+          const tKey = Object.hasOwn(NOTE_TYPES, n.type) ? n.type : 'info';
+          const metaParts = ['od verejnosti'];
+          if (n.author) metaParts.push(escHtml(n.author));
+          if (n.created) metaParts.push(escHtml(fmtNoteDate(n.created)));
+          return (
+            `<div class="note-item nt-${tKey}">` +
+            `<span class="nt-tag">${escHtml(NOTE_TYPES[tKey])}</span> ` +
+            `<span class="nt-text">${escHtml(n.text)}</span> ` +
+            `<span class="nt-meta">(${metaParts.join(' · ')})</span>` +
+            `</div>`
+          );
+        })
+        .join('')}</div>`
+    : '';
+  const startIso = toIsoNaive(e.start);
+  const endIso = e.end ? toIsoNaive(e.end) : '';
+
+  const actions =
+    `<div class="acts">` +
+    `<button class="act note" type="button" title="Pridať verejnú poznámku (vstupné, zmena, zrušenie)">+ Poznámka</button>` +
+    `<button class="act fav" type="button" data-fav="${escHtml(e.key)}" aria-pressed="false">☆ Uložiť</button>` +
+    `<button class="act gcal" type="button">Google kalendár</button>` +
+    `<button class="act ics" type="button">.ics</button>` +
+    `</div>`;
 
   return (
-    `<article class="ev" data-topics="${escHtml(topics.join('|'))}" data-city="${escHtml(city)}" data-text="${escHtml(blob)}">` +
+    `<article class="ev${hasCancelled ? ' has-canc' : ''}" data-key="${escHtml(e.key)}" data-start="${escHtml(startIso)}" data-end="${escHtml(endIso)}" ` +
+    `data-allday="${e.all_day ? '1' : '0'}" data-new="${e.new ? '1' : '0'}" data-free="${free ? '1' : '0'}" ` +
+    `data-title="${escHtml(e.title)}" data-place="${escHtml(e.place || '')}" data-url="${escHtml(href)}" ` +
+    `data-topics="${escHtml(topics.join('|'))}" data-city="${escHtml(city)}" data-text="${escHtml(blob)}">` +
     `<div class="when">${escHtml(when)}</div><div class="body">` +
-    `<h3>${title} ${badge}</h3><p class="meta">${bits.join(' · ')}</p>${desc}` +
-    `<p class="tags">${escHtml(topics.join(' · '))} · ${escHtml(city)} · zdroj: ${escHtml(e.sources.join(', '))}</p>` +
+    `<h3>${title}${badges.length ? ' ' + badges.join(' ') : ''}</h3>` +
+    `<p class="meta">${bits.join(' · ')}</p>${desc}${notesHtml}` +
+    `<div class="foot"><p class="tags">${escHtml(topics.join(' · '))} · ${escHtml(city)} · zdroj: ${escHtml(e.sources.join(', '))}</p>${actions}</div>` +
     `</div></article>`
   );
 }
 
 const CSS = `
-:root{--bg:#faf8f5;--fg:#1f2328;--mut:#5f6670;--card:#fff;--line:#e7e2da;--acc:#b4442b}
-@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececec;--mut:#a0a6ad;--card:#1f2024;--line:#2f3136;--acc:#f08a6c}}
+:root{--bg:#faf8f5;--fg:#1f2328;--mut:#5f6670;--card:#fff;--line:#e7e2da;--acc:#b4442b;--ok:#2e7d32;--okbg:#e8f5e9;--pub:#1e5f8c;--pubbg:#e7f2fa;--warn:#8a5300;--warnbg:#fff6e5;--warnline:#f0d6a3;--canc:#a62323;--cancbg:#fdeaea}
+@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececec;--mut:#a0a6ad;--card:#1f2024;--line:#2f3136;--acc:#f08a6c;--ok:#81c784;--okbg:#1e3022;--pub:#7cc0f0;--pubbg:#1a2b38;--warn:#f0c27b;--warnbg:#2a2216;--warnline:#534022;--canc:#f28b82;--cancbg:#381f20}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:1.6rem;margin:.2em 0 .1em}.sub{color:var(--mut);margin:0 0 16px;font-size:.92rem}
-a{color:var(--acc)}
+h1{font-size:1.6rem;margin:.2em 0 .1em}.sub{color:var(--mut);margin:0 0 10px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.notice{margin:0 0 12px;padding:9px 12px;border:1px solid var(--warnline);background:var(--warnbg);color:var(--fg);border-radius:8px;font-size:.86rem;line-height:1.45}
+.notice strong{color:var(--warn)}
+a{color:var(--acc)}.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;cursor:pointer;text-decoration:underline}
 .tools{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
 input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
-#chips,#city-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#city-chips{margin-top:8px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer}
+#chips,#city-chips,#quick-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+#city-chips,#quick-chips{margin-top:7px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:5px 11px;border-radius:99px;font:inherit;font-size:.86rem;cursor:pointer;user-select:none}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.city[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-#count{color:var(--mut);font-size:.88rem;margin:10px 0 0}
+.chip.q[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;font-size:.86rem;color:var(--mut)}
+#count{margin:0}.bar-acts{display:flex;gap:12px;align-items:center}
 .day h2{font-size:1.05rem;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
-.ev{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.when{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.ev{display:grid;grid-template-columns:104px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.ev.has-canc{border-color:var(--canc)}
+.when{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
 h3{font-size:1.02rem;margin:0 0 2px}h3 a{color:var(--fg);text-decoration:none}h3 a:hover{text-decoration:underline}
-.meta{margin:0;color:var(--mut);font-size:.92rem}.dim{opacity:.75}
-.desc{margin:6px 0 0;font-size:.93rem}.tags{margin:6px 0 0;color:var(--mut);font-size:.8rem}
-.new{background:var(--acc);color:#fff;font-size:.68rem;padding:2px 7px;border-radius:99px;vertical-align:middle;font-weight:600}
+.meta{margin:0;color:var(--mut);font-size:.92rem}.meta a.map{color:var(--mut);text-decoration:underline dotted;text-underline-offset:2px}.meta a.map:hover{color:var(--acc)}
+.dim{opacity:.75}.desc{margin:6px 0 0;font-size:.93rem}
+.notes{margin:8px 0 0;display:flex;flex-direction:column;gap:5px}
+.note-item{font-size:.85rem;line-height:1.4;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:var(--bg)}
+.note-item.nt-cancelled{background:var(--cancbg);border-color:var(--canc)}
+.note-item.nt-price{background:var(--pubbg);border-color:var(--pubbg)}
+.note-item.nt-change{background:var(--warnbg);border-color:var(--warnline)}
+.nt-tag{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.02em;color:var(--pub)}
+.note-item.nt-cancelled .nt-tag{color:var(--canc)}
+.note-item.nt-change .nt-tag{color:var(--warn)}
+.nt-meta{color:var(--mut);font-size:.78rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;margin-top:7px}
+.tags{margin:0;color:var(--mut);font-size:.79rem}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.act{border:1px solid var(--line);background:transparent;color:var(--mut);padding:2px 8px;border-radius:99px;font:inherit;font-size:.75rem;cursor:pointer}
+.act:hover{color:var(--fg);border-color:var(--fg)}
+.act.fav[aria-pressed=true]{color:var(--acc);border-color:var(--acc);font-weight:600}
+.new,.free,.pub,.canc{font-size:.68rem;padding:2px 7px;border-radius:99px;vertical-align:middle;font-weight:600;white-space:nowrap}
+.new{background:var(--acc);color:#fff}
+.free{background:var(--okbg);color:var(--ok)}
+.pub{background:var(--pubbg);color:var(--pub)}
+.canc{background:var(--cancbg);color:var(--canc)}
 details{margin-top:36px;color:var(--mut);font-size:.88rem}summary{cursor:pointer}
 details li{margin:4px 0}.bad{color:#c0392b}
-@media(max-width:480px){.ev{grid-template-columns:1fr;gap:2px}}
+.credit{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--mut)}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;max-width:520px;width:calc(100% - 24px);padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-size:1.15rem;margin:0 0 6px}.dlg-sub{margin:0 0 12px;color:var(--mut);font-size:.88rem}
+dialog label{display:block;font-size:.83rem;color:var(--mut);margin:8px 0 3px}
+dialog input,dialog textarea,dialog select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.92rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlg-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 14px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.dlg-note{margin:10px 0 0;font-size:.8rem;color:var(--mut)}
+@media(max-width:480px){.ev{grid-template-columns:1fr;gap:2px}.grid2{grid-template-columns:1fr}}
 `;
 
 const JS = `
-const topicChips=[...document.querySelectorAll('#chips .chip')],cityChips=[...document.querySelectorAll('#city-chips .chip')],q=document.getElementById('q'),cnt=document.getElementById('count');
-const fold=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-function apply(){
- const onTopics=new Set(topicChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.t));
- const onCities=new Set(cityChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.c));
- const term=fold(q.value.trim());let shown=0,all=0;
- document.querySelectorAll('.ev').forEach(e=>{all++;
-  const ok=e.dataset.topics.split('|').some(x=>onTopics.has(x))&&onCities.has(e.dataset.city)&&(!term||e.dataset.text.includes(term));
-  e.hidden=!ok;if(ok)shown++;});
- document.querySelectorAll('.day').forEach(d=>d.hidden=!d.querySelector('.ev:not([hidden])'));
- cnt.textContent='Zobrazených '+shown+' z '+all+' podujatí';
+const topicChips=[...document.querySelectorAll('#chips .chip')],
+      cityChips=[...document.querySelectorAll('#city-chips .chip')],
+      whenChips=[...document.querySelectorAll('#quick-chips .chip[data-w]')],
+      newChip=document.getElementById('chip-new'),
+      freeChip=document.getElementById('chip-free'),
+      favChip=document.getElementById('chip-fav'),
+      q=document.getElementById('q'),
+      cnt=document.getElementById('count'),
+      copyBtn=document.getElementById('copy-link'),
+      resetBtn=document.getElementById('reset-filters'),
+      cards=[...document.querySelectorAll('.ev')];
+const STORE_KEY='presov_filters_v1',FAV_KEY='presov_favs_v1';
+const fold=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const p2=n=>String(n).padStart(2,'0');
+const dStr=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const cDate=s=>s.slice(0,10).replace(/-/g,'');
+const cDateTime=s=>cDate(s)+'T'+s.slice(11,19).replace(/:/g,'');
+const REPO=document.body.dataset.repo||'';
+
+const today=(()=>{const t=document.body.dataset.today;if(t){const[y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d);}const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());})();
+const todayStr=dStr(today);
+const weekEndStr=dStr(addD(today,6));
+const dow=(today.getDay()+6)%7; // 0=Mon..6=Sun
+const wkStart=dow>=4?today:addD(today,4-dow);
+const wkEnd=dow>=5?addD(today,6-dow):addD(today,6-dow);
+const wkStartStr=dStr(wkStart),wkEndStr=dStr(wkEnd);
+
+const defTopics=topicChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.t);
+const defCities=cityChips.map(c=>c.dataset.c);
+
+let favs=new Set();
+try{const raw=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');if(Array.isArray(raw))favs=new Set(raw);}catch{}
+function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify([...favs]));}catch{}}
+function syncFavUI(){
+ favChip.textContent='Moje ('+favs.size+')';
+ cards.forEach(e=>{
+  const on=favs.has(e.dataset.key),b=e.querySelector('.act.fav');
+  if(b){b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'★ Uložené':'☆ Uložiť';}
+ });
 }
-[...topicChips,...cityChips].forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');apply();}));
-q.addEventListener('input',apply);apply();
+
+function getState(){
+ return {
+  t:topicChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.t),
+  c:cityChips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.dataset.c),
+  w:(whenChips.find(c=>c.getAttribute('aria-pressed')==='true')||{}).dataset?.w||'all',
+  n:newChip.getAttribute('aria-pressed')==='true',
+  f:freeChip.getAttribute('aria-pressed')==='true',
+  fav:favChip.getAttribute('aria-pressed')==='true',
+  q:q.value.trim()
+ };
+}
+function setState(st){
+ const ts=new Set(st.t||defTopics),cs=new Set(st.c||defCities),w=st.w||'all';
+ topicChips.forEach(c=>c.setAttribute('aria-pressed',ts.has(c.dataset.t)?'true':'false'));
+ cityChips.forEach(c=>c.setAttribute('aria-pressed',cs.has(c.dataset.c)?'true':'false'));
+ whenChips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.w===w?'true':'false'));
+ newChip.setAttribute('aria-pressed',st.n?'true':'false');
+ freeChip.setAttribute('aria-pressed',st.f?'true':'false');
+ favChip.setAttribute('aria-pressed',st.fav?'true':'false');
+ q.value=st.q||'';
+}
+function loadInitialState(){
+ const p=new URLSearchParams(location.search);
+ if([...p.keys()].some(k=>['t','c','w','n','f','fav','q'].includes(k))){
+  setState({
+   t:p.has('t')?p.get('t').split('|').filter(Boolean):defTopics,
+   c:p.has('c')?p.get('c').split('|').filter(Boolean):defCities,
+   w:p.get('w')||'all',n:p.get('n')==='1',f:p.get('f')==='1',fav:p.get('fav')==='1',q:p.get('q')||''
+  });
+  return;
+ }
+ try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(s&&typeof s==='object')setState(s);}catch{}
+}
+function persistState(st){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(st));}catch{}
+ const p=new URLSearchParams();
+ const sameT=st.t.length===defTopics.length&&defTopics.every(x=>st.t.includes(x));
+ const sameC=st.c.length===defCities.length&&defCities.every(x=>st.c.includes(x));
+ if(!sameT)p.set('t',st.t.join('|'));
+ if(!sameC)p.set('c',st.c.join('|'));
+ if(st.w&&st.w!=='all')p.set('w',st.w);
+ if(st.n)p.set('n','1');
+ if(st.f)p.set('f','1');
+ if(st.fav)p.set('fav','1');
+ if(st.q)p.set('q',st.q);
+ const qs=p.toString();
+ try{history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);}catch{}
+}
+function matchesWhen(e,w){
+ if(w==='all')return true;
+ const s=e.dataset.start.slice(0,10),end=(e.dataset.end||e.dataset.start).slice(0,10);
+ if(w==='today')return s<=todayStr&&end>=todayStr;
+ if(w==='weekend')return s<=wkEndStr&&end>=wkStartStr;
+ if(w==='week')return s<=weekEndStr&&end>=todayStr;
+ return true;
+}
+function apply(save=true){
+ const st=getState(),onT=new Set(st.t),onC=new Set(st.c),term=fold(st.q);
+ let shown=0;
+ cards.forEach(e=>{
+  const ok=e.dataset.topics.split('|').some(x=>onT.has(x))
+   &&onC.has(e.dataset.city)
+   &&matchesWhen(e,st.w)
+   &&(!st.n||e.dataset.new==='1')
+   &&(!st.f||e.dataset.free==='1')
+   &&(!st.fav||favs.has(e.dataset.key))
+   &&(!term||e.dataset.text.includes(term));
+  e.hidden=!ok;if(ok)shown++;
+ });
+ document.querySelectorAll('.day').forEach(d=>d.hidden=!d.querySelector('.ev:not([hidden])'));
+ cnt.textContent='Zobrazených '+shown+' z '+cards.length+' podujatí';
+ if(save)persistState(st);
+}
+
+function isolateChip(group,target){
+ const onlyThis=group.filter(c=>c.getAttribute('aria-pressed')==='true').length===1&&target.getAttribute('aria-pressed')==='true';
+ group.forEach(c=>c.setAttribute('aria-pressed',onlyThis||c===target?'true':'false'));
+ apply();
+}
+[...topicChips,...cityChips].forEach(c=>{
+ c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');apply();});
+ c.addEventListener('dblclick',()=>{isolateChip(topicChips.includes(c)?topicChips:cityChips,c);});
+});
+whenChips.forEach(c=>c.addEventListener('click',()=>{
+ whenChips.forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));apply();
+}));
+[newChip,freeChip,favChip].forEach(c=>c.addEventListener('click',()=>{
+ c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');apply();
+}));
+q.addEventListener('input',()=>apply());
+resetBtn.addEventListener('click',()=>{setState({t:defTopics,c:defCities,w:'all',n:false,f:false,fav:false,q:''});apply();});
+copyBtn.addEventListener('click',async()=>{
+ const txt=location.href;
+ try{await navigator.clipboard.writeText(txt);copyBtn.textContent='Skopírované!';setTimeout(()=>copyBtn.textContent='Kopírovať odkaz',1500);}
+ catch{prompt('Skopíruj odkaz:',txt);}
+});
+
+// Per-event favorites + Google Calendar + single-event .ics download
+function gcalDates(el){
+ const s=el.dataset.start,e=el.dataset.end,all=el.dataset.allday==='1';
+ if(all){
+  const sd=cDate(s);
+  const edBase=e?new Date(e.slice(0,10)+'T00:00:00'):new Date(s.slice(0,10)+'T00:00:00');
+  const ed=dStr(addD(edBase,1)).replace(/-/g,'');
+  return sd+'/'+ed;
+ }
+ const st=cDateTime(s);
+ let en;
+ if(e&&e.slice(0,10)>s.slice(0,10))en=cDateTime(e);
+ else{const dt=new Date(s);dt.setHours(dt.getHours()+2);en=dStr(dt).replace(/-/g,'')+'T'+p2(dt.getHours())+p2(dt.getMinutes())+'00';}
+ return st+'/'+en;
+}
+function icsEsc(v){return String(v||'').replace(/\\\\/g,'\\\\\\\\').replace(/;/g,'\\\\;').replace(/,/g,'\\\\,').replace(/\\n/g,'\\\\n');}
+function downloadSingleIcs(el){
+ const [ds,de]=gcalDates(el).split('/'),all=el.dataset.allday==='1';
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//presov-podujatia//SK','BEGIN:VEVENT',
+  'UID:'+el.dataset.key+'@presov-podujatia',
+  all?'DTSTART;VALUE=DATE:'+ds:'DTSTART:'+ds,
+  all?'DTEND;VALUE=DATE:'+de:'DTEND:'+de,
+  'SUMMARY:'+icsEsc(el.dataset.title)];
+ if(el.dataset.place)lines.push('LOCATION:'+icsEsc(el.dataset.place));
+ if(el.dataset.url)lines.push('URL:'+el.dataset.url);
+ lines.push('END:VEVENT','END:VCALENDAR');
+ const blob=new Blob([lines.join('\\r\\n')+'\\r\\n'],{type:'text/calendar;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=(el.dataset.key||'podujatie')+'.ics';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},200);
+}
+cards.forEach(el=>{
+ el.querySelector('.act.fav')?.addEventListener('click',()=>{
+  const k=el.dataset.key;if(favs.has(k))favs.delete(k);else favs.add(k);
+  saveFavs();syncFavUI();if(favChip.getAttribute('aria-pressed')==='true')apply(false);
+ });
+ el.querySelector('.act.gcal')?.addEventListener('click',()=>{
+  const p=new URLSearchParams({action:'TEMPLATE',text:el.dataset.title,dates:gcalDates(el),ctz:'Europe/Bratislava'});
+  if(el.dataset.place)p.set('location',el.dataset.place);
+  if(el.dataset.url)p.set('details',el.dataset.url);
+  window.open('https://calendar.google.com/calendar/render?'+p.toString(),'_blank','noopener');
+ });
+ el.querySelector('.act.ics')?.addEventListener('click',()=>downloadSingleIcs(el));
+});
+
+// Quick-add (Facebook / WhatsApp text paste) modal
+const dlg=document.getElementById('add-dlg'),openDlg=document.getElementById('open-add'),
+      pasteBox=document.getElementById('ad-paste'),fTitle=document.getElementById('ad-title'),
+      fDate=document.getElementById('ad-date'),fTime=document.getElementById('ad-time'),
+      fEnd=document.getElementById('ad-end'),fPlace=document.getElementById('ad-place'),
+      fOrg=document.getElementById('ad-org'),fUrl=document.getElementById('ad-url'),
+      fDesc=document.getElementById('ad-desc'),copyJson=document.getElementById('ad-copy'),
+      ghBtn=document.getElementById('ad-gh');
+openDlg?.addEventListener('click',()=>dlg?.showModal());
+document.getElementById('ad-close')?.addEventListener('click',()=>dlg?.close());
+dlg?.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});
+
+const mMap={januar:1,januara:1,februar:2,februara:2,marec:3,marca:3,april:4,aprila:4,maj:5,maja:5,jun:6,juna:6,jul:7,jula:7,august:8,augusta:8,september:9,septembra:9,oktober:10,oktobra:10,november:11,novembra:11,december:12,decembra:12};
+function parsePaste(raw){
+ const txt=String(raw||'').trim();if(!txt)return;
+ const urlM=/https?:\\/\\/\\S+/i.exec(txt);if(urlM&&!fUrl.value)fUrl.value=urlM[0].replace(/[).,;]+$/,'');
+ const lines=txt.split(/\\r?\\n/).map(s=>s.trim()).filter(s=>s&&!/^https?:\\/\\//i.test(s));
+ if(lines.length&&!fTitle.value)fTitle.value=lines[0].slice(0,120);
+ const dRe=/(?<!\\d)(\\d{1,2})\\s*\\.\\s*(\\d{1,2})\\s*\\.(?:\\s*(\\d{4}))?(?!\\d)/g;
+ const dates=[];let dm;const yr=today.getFullYear();
+ while((dm=dRe.exec(txt))!==null){const d=Number(dm[1]),m=Number(dm[2]),y=dm[3]?Number(dm[3]):yr;if(m>=1&&m<=12&&d>=1&&d<=31)dates.push(y+'-'+p2(m)+'-'+p2(d));}
+ if(!dates.length){
+  const wm=/(?<!\\d)(\\d{1,2})\\s*\\.\\s*(janu[aá]ra?|febru[aá]ra?|marca?|marec|apr[ií]la?|m[aá]ja?|j[uú]na?|j[uú]la?|augusta?|septembra?|september|okt[oó]bra?|okt[oó]ber|novembra?|november|decembra?|december)(?:\\s+(\\d{4}))?/i.exec(txt);
+  if(wm){const mo=mMap[fold(wm[2])];if(mo)dates.push((wm[3]?Number(wm[3]):yr)+'-'+p2(mo)+'-'+p2(Number(wm[1])));}
+ }
+ if(dates[0]&&!fDate.value)fDate.value=dates[0];
+ if(dates[1]&&dates[1]>dates[0]&&!fEnd.value)fEnd.value=dates[1];
+ const tm=/\\b([01]?\\d|2[0-3]):([0-5]\\d)\\b/.exec(txt);if(tm&&!fTime.value)fTime.value=p2(tm[1])+':'+tm[2];
+ const km=/(?:kde|miesto)\\s*[:?]?\\s*([^\\n]{3,90})/i.exec(txt);if(km&&!fPlace.value)fPlace.value=km[1].trim();
+ if(!fDesc.value)fDesc.value=txt.replace(/https?:\\/\\/\\S+/gi,'').replace(/\\s+/g,' ').trim().slice(0,400);
+}
+function buildManualObj(){
+ const o={title:fTitle.value.trim(),date:fDate.value.trim()};
+ if(fTime.value.trim())o.time=fTime.value.trim();
+ if(fEnd.value.trim())o.end_date=fEnd.value.trim();
+ if(fPlace.value.trim())o.place=fPlace.value.trim();
+ if(fOrg.value.trim())o.organizer=fOrg.value.trim();
+ if(fDesc.value.trim())o.description=fDesc.value.trim();
+ if(fUrl.value.trim())o.url=fUrl.value.trim();
+ return o;
+}
+function syncGhHref(){
+ const o=buildManualObj();
+ const p=new URLSearchParams({
+  template:'pridat-podujatie.yml',
+  labels:'manual-event',
+  title:'Pridať: '+(o.title||'podujatie'),
+  'event-title':o.title||'',
+  'event-date':o.date||'',
+  'event-time':o.time||'',
+  'event-end':o.end_date||'',
+  'event-place':o.place||'',
+  'event-org':o.organizer||'',
+  'event-url':o.url||'',
+  'event-desc':o.description||''
+ });
+ ghBtn.href='https://github.com/'+(REPO||'RadovanSvec/Presov-podujatia')+'/issues/new?'+p.toString();
+}
+pasteBox?.addEventListener('input',()=>{parsePaste(pasteBox.value);syncGhHref();});
+[fTitle,fDate,fTime,fEnd,fPlace,fOrg,fUrl,fDesc].forEach(el=>el?.addEventListener('input',syncGhHref));
+copyJson?.addEventListener('click',async()=>{
+ const o=buildManualObj();if(!o.title||!o.date){copyJson.textContent='Vyplň názov a dátum';setTimeout(()=>copyJson.textContent='Kopírovať JSON',1600);return;}
+ const j=JSON.stringify(o,null,2);
+ try{await navigator.clipboard.writeText(j);copyJson.textContent='JSON skopírovaný!';setTimeout(()=>copyJson.textContent='Kopírovať JSON',1600);}
+ catch{prompt('Skopíruj JSON do manual_events.json:',j);}
+});
+syncGhHref();
+
+// Public note per existing event modal
+const ntDlg=document.getElementById('note-dlg'),
+      ntEvName=document.getElementById('nt-ev-name'),
+      ntType=document.getElementById('nt-type'),
+      ntText=document.getElementById('nt-text'),
+      ntAuthor=document.getElementById('nt-author'),
+      ntGh=document.getElementById('nt-gh'),
+      ntCopy=document.getElementById('nt-copy');
+let activeNoteEv={key:'',ref:'',title:''};
+const NT_LABEL_TO_TYPE={'Informácia':'info','Vstupné':'price','Zmena (čas, miesto...)':'change','Už sa nekoná / zrušené':'cancelled'};
+function syncNoteHref(){
+ const label=ntType?.value||'Informácia';
+ const p=new URLSearchParams({
+  template:'pridat-poznamku.yml',
+  labels:'event-note',
+  title:'Poznámka: '+(activeNoteEv.title||'podujatie'),
+  'event-key':activeNoteEv.key||'',
+  'event-ref':activeNoteEv.ref||'',
+  'note-type':label,
+  'note-text':(ntText?.value||'').trim(),
+  'note-author':(ntAuthor?.value||'').trim()
+ });
+ if(ntGh)ntGh.href='https://github.com/'+(REPO||'RadovanSvec/Presov-podujatia')+'/issues/new?'+p.toString();
+}
+cards.forEach(el=>{
+ el.querySelector('.act.note')?.addEventListener('click',()=>{
+  const title=el.dataset.title||'',date=(el.dataset.start||'').slice(0,10);
+  activeNoteEv={key:el.dataset.key||'',title,ref:title+(date?' ('+date+')':'')};
+  if(ntEvName)ntEvName.textContent=activeNoteEv.ref;
+  if(ntType)ntType.value='Informácia';
+  if(ntText)ntText.value='';
+  if(ntAuthor)ntAuthor.value='';
+  syncNoteHref();
+  ntDlg?.showModal();
+ });
+});
+document.getElementById('nt-close')?.addEventListener('click',()=>ntDlg?.close());
+ntDlg?.addEventListener('click',ev=>{if(ev.target===ntDlg)ntDlg.close();});
+[ntType,ntText,ntAuthor].forEach(el=>el?.addEventListener('input',syncNoteHref));
+ntType?.addEventListener('change',syncNoteHref);
+ntCopy?.addEventListener('click',async()=>{
+ const text=(ntText?.value||'').trim();
+ if(text.length<3){ntCopy.textContent='Napíš aspoň 3 znaky';setTimeout(()=>ntCopy.textContent='Kopírovať JSON',1600);return;}
+ const o={key:activeNoteEv.key,event_ref:activeNoteEv.ref,type:NT_LABEL_TO_TYPE[ntType?.value]||'info',text,created:todayStr};
+ const a=(ntAuthor?.value||'').trim();if(a)o.author=a;
+ try{await navigator.clipboard.writeText(JSON.stringify(o,null,2));ntCopy.textContent='JSON skopírovaný!';}
+ catch{ntCopy.textContent='Skopírovanie zlyhalo';}
+ setTimeout(()=>ntCopy.textContent='Kopírovať JSON',1600);
+});
+
+syncFavUI();
+loadInitialState();
+apply(false);
 `;
 
 function buildHtml(events, status, cfg, updated) {
   const todayStr = toDateStr(updated);
   const currentYear = updated.getUTCFullYear();
+  const repo = cfg.repo || 'RadovanSvec/Presov-podujatia';
   const names = [...Object.keys(cfg.topics || {}), OTHER];
   const defaultOn = new Set(cfg.default_topics || Object.keys(cfg.topics || {}));
 
   const chips = names
     .map(
       (n) =>
-        `<button class="chip" type="button" data-t="${escHtml(n)}" aria-pressed="${defaultOn.has(n) ? 'true' : 'false'}">${escHtml(n)}</button>`,
+        `<button class="chip" type="button" data-t="${escHtml(n)}" aria-pressed="${defaultOn.has(n) ? 'true' : 'false'}" title="Dvojklik: len táto téma">${escHtml(n)}</button>`,
     )
     .join('');
 
@@ -1578,7 +2037,7 @@ function buildHtml(events, status, cfg, updated) {
   const cityChips = cityNames
     .map(
       (c) =>
-        `<button class="chip city" type="button" data-c="${escHtml(c)}" aria-pressed="true">${escHtml(c)}</button>`,
+        `<button class="chip city" type="button" data-c="${escHtml(c)}" aria-pressed="true" title="Dvojklik: len toto mesto">${escHtml(c)}</button>`,
     )
     .join('');
 
@@ -1637,15 +2096,79 @@ function buildHtml(events, status, cfg, updated) {
 <html lang="sk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Podujatia v Prešove a okolí</title><style>${CSS}</style></head>
-<body><div class="wrap">
+<body data-today="${escHtml(todayStr)}" data-repo="${escHtml(repo)}"><div class="wrap">
 <h1>Podujatia v Prešove a okolí</h1>
-<p class="sub">Aktualizované ${updatedText} ·
-<a href="events.ics">Odoberať v kalendári</a></p>
+<p class="sub"><span>Aktualizované ${updatedText}</span> ·
+<a href="events.ics">Odoberať v kalendári</a> ·
+<button id="open-add" class="linkbtn" type="button">+ Pridať podujatie</button></p>
+<div class="notice" role="note"><strong>Upozornenie:</strong> Prehľad sa zbiera automaticky z verejných zdrojov bez ľudskej kontroly, preto majú údaje iba informatívny charakter. Termín, miesto, vstupné alebo prípadné zrušenie si pred návštevou vždy overte u organizátora. Položky a poznámky označené ako <em>pridané verejnosťou</em> pochádzajú od návštevníkov.</div>
 <div class="tools"><input id="q" type="search" placeholder="Hľadať (napr. prednáška, knižnica, koncert)">
-<div id="chips">${chips}</div><div id="city-chips">${cityChips}</div><p id="count"></p></div>
+<div id="chips">${chips}</div>
+<div id="city-chips">${cityChips}</div>
+<div id="quick-chips">
+<button class="chip q" type="button" data-w="all" aria-pressed="true">Všetko</button>
+<button class="chip q" type="button" data-w="today" aria-pressed="false">Dnes</button>
+<button class="chip q" type="button" data-w="weekend" aria-pressed="false">Tento víkend</button>
+<button class="chip q" type="button" data-w="week" aria-pressed="false">Tento týždeň</button>
+<button id="chip-new" class="chip q" type="button" aria-pressed="false">Len nové</button>
+<button id="chip-free" class="chip q" type="button" aria-pressed="false">Vstup voľný</button>
+<button id="chip-fav" class="chip q" type="button" aria-pressed="false">Moje (0)</button>
+</div>
+<div class="bar"><p id="count"></p><div class="bar-acts">
+<button id="copy-link" class="linkbtn" type="button">Kopírovať odkaz</button>
+<button id="reset-filters" class="linkbtn" type="button">Reset</button>
+</div></div></div>
 <main>${parts.join('')}</main>
 <details><summary>Stav zdrojov</summary><ul>${st}</ul>
-<p>Zoznam vzniká automaticky z verejných webov, preto skontroluj dôležité údaje u organizátora.</p></details>
+<p>Tip: dvojklikom na tému alebo mesto zobrazíš iba tú jednu položku. Tlačidlom „+ Poznámka“ pri podujatí môžeš doplniť napr. výšku vstupného alebo upozorniť, že sa už nekoná.</p></details>
+<footer class="credit">Vytvorené <a href="https://www.facebook.com/OZagregat" target="_blank" rel="noopener">Agregat o.z.</a></footer>
+<dialog id="add-dlg">
+<h2>Pridať podujatie (aj z Facebooku)</h2>
+<p class="dlg-sub">Vlož text alebo odkaz z Facebooku / WhatsAppu — dátum, čas a odkaz sa doplnia automaticky. Pridané podujatie bude na stránke označené ako <strong>Pridané verejnosťou</strong>.</p>
+<label for="ad-paste">Text / odkaz z Facebooku alebo WhatsAppu</label>
+<textarea id="ad-paste" rows="3" placeholder="Vlož sem skopírovaný príspevok alebo odkaz…"></textarea>
+<label for="ad-title">Názov *</label><input id="ad-title" type="text" placeholder="Napr. Beseda v knižnici">
+<div class="grid2">
+<div><label for="ad-date">Dátum od *</label><input id="ad-date" type="date"></div>
+<div><label for="ad-time">Čas (voliteľné)</label><input id="ad-time" type="time"></div>
+</div>
+<div class="grid2">
+<div><label for="ad-end">Dátum do (viacdňové)</label><input id="ad-end" type="date"></div>
+<div><label for="ad-place">Miesto</label><input id="ad-place" type="text" placeholder="Wave, Prešov"></div>
+</div>
+<div class="grid2">
+<div><label for="ad-org">Organizátor</label><input id="ad-org" type="text"></div>
+<div><label for="ad-url">Odkaz (FB / web)</label><input id="ad-url" type="url" placeholder="https://…"></div>
+</div>
+<label for="ad-desc">Popis</label><textarea id="ad-desc" rows="2"></textarea>
+<div class="dlg-acts">
+<a id="ad-gh" class="btn pri" href="#" target="_blank" rel="noopener">Pridať cez GitHub</a>
+<button id="ad-copy" class="btn" type="button">Kopírovať JSON</button>
+<button id="ad-close" class="btn" type="button">Zavrieť</button>
+</div>
+<p class="dlg-note">Návrhy od verejnosti sa najskôr zobrazia na schválenie v GitHub Issues; po pridaní sa označia ako <strong>Pridané verejnosťou</strong>.</p>
+</dialog>
+<dialog id="note-dlg">
+<h2>Pridať verejnú poznámku</h2>
+<p class="dlg-sub" id="nt-ev-name"></p>
+<label for="nt-type">Typ poznámky</label>
+<select id="nt-type">
+<option value="Informácia">Informácia</option>
+<option value="Vstupné">Vstupné</option>
+<option value="Zmena (čas, miesto...)">Zmena (čas, miesto...)</option>
+<option value="Už sa nekoná / zrušené">Už sa nekoná / zrušené</option>
+</select>
+<label for="nt-text">Poznámka *</label>
+<textarea id="nt-text" rows="3" maxlength="300" placeholder="Napr. Vstupné je 10 € na mieste. Alebo: Podujatie bolo zrušené."></textarea>
+<label for="nt-author">Meno alebo zdroj (voliteľné)</label>
+<input id="nt-author" type="text" maxlength="60" placeholder="Napr. FB organizátora (nechaj prázdne pre anonymné)">
+<div class="dlg-acts">
+<a id="nt-gh" class="btn pri" href="#" target="_blank" rel="noopener">Odoslať cez GitHub</a>
+<button id="nt-copy" class="btn" type="button">Kopírovať JSON</button>
+<button id="nt-close" class="btn" type="button">Zavrieť</button>
+</div>
+<p class="dlg-note">Poznámka sa po odoslaní a schválení zobrazí pri tomto podujatí s označením <strong>od verejnosti</strong>.</p>
+</dialog>
 </div><script>${JS}</script></body></html>`;
 }
 
@@ -1685,8 +2208,19 @@ function buildIcs(events) {
     }
     lines.push(`SUMMARY:${icsEscape(e.title)}`);
     if (e.place) lines.push(`LOCATION:${icsEscape(e.place)}`);
+    const notesText = Array.isArray(e.notes) && e.notes.length
+      ? '\n' +
+        e.notes
+          .map(
+            (n) =>
+              `Poznámka od verejnosti (${NOTE_TYPES[n.type] || 'Poznámka'}): ${n.text}`,
+          )
+          .join('\n')
+      : '';
     const desc =
-      (e.description || '') + (e.organizer ? `\nOrganizátor: ${e.organizer}` : '');
+      (e.description || '') +
+      (e.organizer ? `\nOrganizátor: ${e.organizer}` : '') +
+      notesText;
     if (desc.trim()) lines.push(`DESCRIPTION:${icsEscape(desc.trim())}`);
     if (e.url) lines.push(`URL:${e.url}`);
     lines.push('END:VEVENT');
@@ -1718,8 +2252,9 @@ export async function runBot() {
     }
   }
 
+  const notesByKey = await loadEventNotes();
   const [raw, status] = await collect(cfg, previous);
-  const events = processEvents(raw, cfg, prevSeen, firstRun);
+  const events = processEvents(raw, cfg, prevSeen, firstRun, notesByKey);
   const updated = nowNaive();
   const payload = {
     updated: toIsoNaive(updated),
@@ -1734,7 +2269,24 @@ export async function runBot() {
   return payload;
 }
 
-export { isBadTitle, isDuplicateEvent, findDate, findEndDate, cityOf, parseDt, parseIcs, fromJsonLd, processEvents };
+export {
+  isBadTitle,
+  isDuplicateEvent,
+  isFreeEvent,
+  isCommunityEvent,
+  loadEventNotes,
+  findDate,
+  findEndDate,
+  cityOf,
+  parseDt,
+  parseIcs,
+  fromJsonLd,
+  processEvents,
+  buildHtml,
+  buildIcs,
+  toJsonEvent,
+  fromJsonEvent,
+};
 
 // Run directly from CLI: `node bot.js`
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

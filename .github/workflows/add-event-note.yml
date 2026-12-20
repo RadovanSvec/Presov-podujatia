@@ -1,0 +1,123 @@
+name: Pridať verejnú poznámku z Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add-note:
+    if: >
+      contains(github.event.issue.labels.*.name, 'event-note') &&
+      (
+        (
+          (
+            github.event.action == 'opened' ||
+            (github.event.action == 'labeled' && github.event.label.name == 'event-note')
+          ) &&
+          (
+            github.event.issue.author_association == 'OWNER' ||
+            github.event.issue.author_association == 'COLLABORATOR' ||
+            github.event.issue.author_association == 'MEMBER'
+          )
+        ) ||
+        (
+          github.event.action == 'labeled' &&
+          github.event.label.name == 'schvalene'
+        )
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+
+      - name: Spracovať formulár a pridať do event_notes.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const body = process.env.ISSUE_BODY || "";
+
+            function cleanText(val, maxLen) {
+              return String(val || "")
+                .replace(/[\u0000-\u001f\u007f]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, maxLen);
+            }
+
+            function field(label) {
+              const re = new RegExp("###\\s+" + label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\n+([\\s\\S]*?)(?=\\n###\\s+|$)");
+              const m = re.exec(body);
+              if (!m) return "";
+              const val = m[1].trim();
+              return val === "_No response_" ? "" : val;
+            }
+
+            const key = field("ID podujatia (kľúč)").trim().toLowerCase();
+            const eventRef = cleanText(field("Podujatie (názov a dátum)"), 160);
+            const rawType = cleanText(field("Typ poznámky"), 60).toLowerCase();
+            const text = cleanText(field("Text poznámky"), 300);
+            const author = cleanText(field("Meno alebo zdroj (voliteľné)"), 60);
+
+            if (!/^[a-f0-9]{8,24}$/.test(key)) {
+              throw new Error("Neplatné ID podujatia.");
+            }
+            if (text.length < 3) {
+              throw new Error("Poznámka je príliš krátka (min. 3 znaky).");
+            }
+
+            let type = "info";
+            if (rawType.includes("vstupn") || rawType.includes("cena")) type = "price";
+            else if (rawType.includes("zmen")) type = "change";
+            else if (rawType.includes("nekon") || rawType.includes("zru")) type = "cancelled";
+
+            const created = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Europe/Bratislava",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+            }).format(new Date());
+
+            const entry = { key, type, text, created };
+            if (eventRef) entry.event_ref = eventRef;
+            if (author) entry.author = author;
+
+            const path = "event_notes.json";
+            const existing = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : [];
+            const dup = existing.some(
+              (n) => n.key === key && n.type === type && String(n.text || "").toLowerCase() === text.toLowerCase(),
+            );
+            if (!dup) {
+              existing.push(entry);
+              fs.writeFileSync(path, JSON.stringify(existing, null, 2) + "\n", "utf8");
+            }
+            console.log(dup ? "Already exists:" : "Added:", JSON.stringify(entry));
+          '
+
+      - name: Aktualizovať stránku
+        run: npm run update
+
+      - name: Uložiť zmeny do repozitára
+        env:
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "podujatia-bot"
+          git config user.email "podujatia-bot@users.noreply.github.com"
+          git add event_notes.json docs
+          git diff --staged --quiet || (git commit -m "Verejná poznámka z Issue #${ISSUE_NUM}" && git push)
+
+      - name: Potvrdiť a zavrieť Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --body "Poznámka bola pridaná do event_notes.json a stránka sa aktualizuje."
+          gh issue close "$ISSUE_NUM"

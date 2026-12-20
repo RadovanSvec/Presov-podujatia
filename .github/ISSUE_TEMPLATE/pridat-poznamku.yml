@@ -1,0 +1,54 @@
+name: Pridať verejnú poznámku k podujatiu
+description: Pridá verejnú poznámku (napr. vstupné, zmena času alebo že sa už nekoná) k existujúcemu podujatiu.
+title: "Poznámka: "
+labels: ["event-note"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Poznámka sa zobrazí pri konkrétnom podujatí s označením **Poznámka od verejnosti**.
+        - Ak ste správca repozitára, poznámka sa pridá automaticky asi do minúty.
+        - Ak ste návštevník z verejnosti, správca ju najprv skontroluje a po pridaní štítku `schvalene` sa automaticky zverejní.
+
+  - type: input
+    id: event-key
+    attributes:
+      label: ID podujatia (kľúč)
+      description: Vyplní sa automaticky po kliknutí na „+ Poznámka“ pri podujatí.
+      placeholder: Napr. a1b2c3d4e5f6
+    validations:
+      required: true
+
+  - type: input
+    id: event-ref
+    attributes:
+      label: Podujatie (názov a dátum)
+      description: Pomôcka pre orientáciu a kontrolu.
+      placeholder: Napr. Koncert XYZ (2026-12-20)
+
+  - type: dropdown
+    id: note-type
+    attributes:
+      label: Typ poznámky
+      options:
+        - Informácia
+        - Vstupné
+        - Zmena (čas, miesto...)
+        - Už sa nekoná / zrušené
+    validations:
+      required: true
+
+  - type: textarea
+    id: note-text
+    attributes:
+      label: Text poznámky
+      description: Napr. „Vstupné je 10 € na mieste“ alebo „Podujatie bolo zrušené.“ (max. 300 znakov)
+      placeholder: Napíš krátku a vecnú informáciu…
+    validations:
+      required: true
+
+  - type: input
+    id: note-author
+    attributes:
+      label: Meno alebo zdroj (voliteľné)
+      description: Nechaj prázdne pre anonymné zobrazenie (napr. „návštevník“, „FB organizátora“).

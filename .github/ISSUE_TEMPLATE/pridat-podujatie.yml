@@ -1,0 +1,62 @@
+name: Pridať podujatie (Facebook / verejnosť)
+description: Pridá podujatie do zoznamu s označením „Pridané verejnosťou“.
+title: "Pridať: "
+labels: ["manual-event"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Po pridaní bude toto podujatie na stránke viditeľne označené ako **Pridané verejnosťou**.
+        - Ak ste správca repozitára, podujatie sa pridá automaticky asi do minúty.
+        - Ak ste návštevník z verejnosti, správca váš návrh najprv skontroluje a po pridaní štítku `schvalene` sa automaticky zverejní.
+
+  - type: input
+    id: event-title
+    attributes:
+      label: Názov podujatia
+      placeholder: Napr. Koncert kapely XYZ
+    validations:
+      required: true
+
+  - type: input
+    id: event-date
+    attributes:
+      label: Dátum začiatku (YYYY-MM-DD)
+      placeholder: "2027-01-15"
+    validations:
+      required: true
+
+  - type: input
+    id: event-time
+    attributes:
+      label: Čas začiatku (HH:MM, voliteľné)
+      placeholder: "19:00"
+
+  - type: input
+    id: event-end
+    attributes:
+      label: Dátum konca pre viacdňové (YYYY-MM-DD, voliteľné)
+      placeholder: "2027-01-20"
+
+  - type: input
+    id: event-place
+    attributes:
+      label: Miesto
+      placeholder: Wave, Prešov
+
+  - type: input
+    id: event-org
+    attributes:
+      label: Organizátor (voliteľné)
+
+  - type: input
+    id: event-url
+    attributes:
+      label: Odkaz (Facebook / web, voliteľné)
+      placeholder: https://www.facebook.com/events/...
+
+  - type: textarea
+    id: event-desc
+    attributes:
+      label: Krátky popis (voliteľné)
+      placeholder: Stručný popis podujatia alebo vstupné…
