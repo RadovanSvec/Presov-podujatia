@@ -1,0 +1,19 @@
+{
+  "days_ahead": 75,
+  "new_days": 7,
+  "default_topics": ["Prednášky a besedy", "Koncerty a divadlo", "Výstavy a história"],
+  "topics": {
+    "Prednášky a besedy": ["prednáška", "prednášky", "beseda", "diskusia", "workshop", "seminár", "autorské čítanie", "stretnutie s autorom", "cestopis", "čítanie", "knižnica", "univerzit", "festival čítania", "premietanie dokument"],
+    "Koncerty a divadlo": ["koncert", "divadlo", "predstavenie", "hudba", "kapela", "stand-up", "muzikál", "recitál", "opera", "tour", "folklór", "derniéra", "premiéra"],
+    "Výstavy a história": ["výstava", "vernisáž", "expozícia", "galéria", "múzeum", "prehliadka", "história", "historick", "pamiatk", "umenie"]
+  },
+  "places": ["Prešov", "Veľký Šariš", "Sabinov", "Lipany", "Kapušany", "Haniska", "Ľubotice", "Nižná Šebastová", "Široké", "Fintice", "Drienov", "Košice"],
+  "sources": [
+    {"name": "Región Šariš", "type": "regionsaris", "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc", "local": true},
+    {"name": "goout.net – Prešov", "type": "auto", "url": "https://goout.net/cs/presov/akce/lezrhdmkk/", "local": true},
+    {"name": "PKO Prešov", "type": "auto", "url": "https://podujatia.pkopresov.sk/", "organizer": "Park kultúry a oddychu Prešov", "local": true},
+    {"name": "Krajská knižnica P. O. Hviezdoslava", "type": "auto", "url": "https://www.kniznica-poh.sk/", "organizer": "Krajská knižnica P. O. Hviezdoslava v Prešove", "local": true},
+    {"name": "Štátna vedecká knižnica", "type": "auto", "url": "https://www.svkpo.sk/", "organizer": "Štátna vedecká knižnica v Prešove", "local": true},
+    {"name": "Ručne pridané", "type": "manual", "file": "manual_events.json"}
+  ]
+}
