@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-21T13:47:45",
+ "updated": "2026-12-22T13:30:03",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 86,
+   "count": 83,
    "note": "Región Šariš API"
   },
   {
    "name": "goout.net – Prešov",
    "url": "https://goout.net/cs/presov/akce/lezrhdmkk/",
    "ok": true,
-   "count": 7,
+   "count": 5,
    "note": "JSON-LD"
   },
   {
@@ -27,7 +27,7 @@
    "url": "https://www.kniznica-poh.sk/",
    "ok": false,
    "count": 0,
-   "note": "TypeError: fetch failed"
+   "note": "Error: HTTP 403"
   },
   {
    "name": "Štátna vedecká knižnica",
@@ -81,9 +81,9 @@
   {
    "name": "Mesto Lipany",
    "url": "https://www.lipany.sk/kalendar/iCalFeed?category=0&ongoing=0",
-   "ok": true,
-   "count": 19,
-   "note": "iCal"
+   "ok": false,
+   "count": 0,
+   "note": "TypeError: fetch failed"
   },
   {
    "name": "Pridané verejnosťou",
@@ -234,15 +234,14 @@
   {
    "title": "Vernisáž predajnej výstavy obrazov MaryArt",
    "start": "2026-11-20T00:00:00",
-   "end": "2027-02-26T23:59:00",
+   "end": "2027-02-26T00:00:00",
    "all_day": true,
-   "place": "Mestská galéria Lipany",
+   "place": "",
    "city": "Lipany",
-   "organizer": "Mesto Lipany",
+   "organizer": "",
    "description": "Srdečne vás pozývame do Mestskej galérie v Lipanoch na vernisáž a otvorenie predajnej výstavy obrazov MaryArt autorky PaedDr. Márie Lašovej. Základné informácie: Autorka diel: PaedDr. Mária Lašová, Kurátorka výstavy: Gabriela Pinterová, DiS. art., Trvanie výstavy: 20. 11. 2026 – 26. 2. 2027, Miesto: Mestská galéria v Lipanoch Slávnostná vernisáž: 20.11.2026 (piatok) o 16:30 Termín návštevy galérie si, prosím, dohodnite vopred u vedúcej oddelenia kultúry: Kontakt: Marcela Tomková, vedúca…",
    "url": "https://www.regionsaris.sk/podujatie/vernisaz-predajnej-vystavy-obrazov-maryart/",
    "sources": [
-    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "dbe721e63d61",
@@ -995,48 +994,6 @@
    "new": true
   },
   {
-   "title": "Japonsko, ako ho (ne)poznáte",
-   "start": "2026-12-21T18:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Japonsko, ako ho (ne)poznáte / Viktória Čelovská a Tomáš Jurčenko Jeden deň lyžovať a druhý deň ležať na pláži ? Áno, v Japonsku sa to dá a oni to vyskúšali na vlastnej koži. Na ich mesačnej ceste po Japonsku prešli známe aj menej známe časti tejto úchvatnej krajiny. Z chladného Sappora cez futuristické Tokio a majestátne Fuji až po tropický raj na Okinawe. Kedy? 21.12.2026 (pondelok) o 18:00 Kde? Wave, Prešov Vstupenky kúpite TU . Budú sa na vás tešiť - Viktória Čelovská a Tomáš Jurčenko!…",
-   "url": "https://www.regionsaris.sk/podujatie/japonsko-ako-ho-nepoznate/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "459c901a1688",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
-   "title": "Nad a bez",
-   "start": "2026-12-21T18:30:00",
-   "end": "2026-12-21T23:59:59",
-   "all_day": false,
-   "place": "Spojka Roastery Company, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "*Ako žiť plnohodnotný život v spoločnosti, v ktorej sa neistota a krízy stávajú súčasťou každodennosti? Kde hľadať silu? Relačná performance Nad a bez prepája osobné skúsenosti ľudí, ktorí sa naučili žiť a tvoriť aj v nepriaznivých podmienkach. Taká drzá príbehová nálož. Alebo vyžiadané inscenované rady z Prešova, ako prežiť toto všetko. Gabriela Marcinková a Filip Pavuk sa stretávajú s diváctvom v nevšednej divadelnej blízkosti, aby spoločne zdieľali súčasné príbehy o odolnosti, ktoré sa…",
-   "url": "https://goout.net/cs/nad-a-bez/sziikqy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "a5da049d66ed",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
    "title": "Vianočný dar",
    "start": "2026-12-22T14:00:00",
    "end": "2026-12-22T15:00:00",
@@ -1127,13 +1084,12 @@
    "start": "2026-12-25T16:00:00",
    "end": "2027-01-31T00:00:00",
    "all_day": false,
-   "place": "Kostol sv. Martina v Lipanoch",
+   "place": "",
    "city": "Lipany",
    "organizer": "Pútač.sk",
    "description": "Rímskokatolícka farnosť sv. Martina a mesto Lipany pozývajú na vianočný koncert Ľudové Vianoce v podaní Cimbalovky Maradaš Škvarlovci a ich hostí. Kedy? 25.12.2026 (piatok) o 16:00 Kde? Kostol sv. Martina, Lipany Vstup: voľný Čaro vianočných sviatkov si môžete vychutnať prostredníctvom nádherných kresťanských kolied, tradičných ľudových piesní a jedinečných hudobných vystúpení . Sviatočná atmosféra a čarovné tóny cimbalovej muziky vás určite unesú. Srdečne pozývame všetkých, ktorí si chcú…",
    "url": "https://www.regionsaris.sk/podujatie/vianocny-koncert-ludove-vianoce/",
    "sources": [
-    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "64d779b37365",
@@ -1194,13 +1150,12 @@
    "start": "2026-12-27T00:00:00",
    "end": "2027-01-31T00:00:00",
    "all_day": true,
-   "place": "Telocvičňa ZŠ Komenského 113, Lipany",
+   "place": "",
    "city": "Lipany",
    "organizer": "Pútač.sk",
    "description": "V nedeľu 27. decembra 2026 sa v telocvični ZŠ Komenského 113 v Lipanoch uskutoční spomienkový halový turnaj priateľov Jána Varechu , odchovanca lipianskeho futbalu. Srdečne pozývame všetkých priaznivcov futbalu, aby spoločne podporili hráčov a pripomenuli si pamiatku Jána Varechu. Zdroj: Pútač.sk",
    "url": "https://www.regionsaris.sk/podujatie/spomienkovy-halovy-turnaj-priatelov-jana-varechu/",
    "sources": [
-    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "7421ecc90042",
@@ -1346,6 +1301,27 @@
    "new": true
   },
   {
+   "title": "Nad a bez",
+   "start": "2026-12-30T20:30:00",
+   "end": "2026-12-30T23:59:59",
+   "all_day": false,
+   "place": "Spojka Roastery Company, Prešov",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "*Ako žiť plnohodnotný život v spoločnosti, v ktorej sa neistota a krízy stávajú súčasťou každodennosti? Kde hľadať silu? Relačná performance Nad a bez prepája osobné skúsenosti ľudí, ktorí sa naučili žiť a tvoriť aj v nepriaznivých podmienkach. Taká drzá príbehová nálož. Alebo vyžiadané inscenované rady z Prešova, ako prežiť toto všetko. Gabriela Marcinková a Filip Pavuk sa stretávajú s diváctvom v nevšednej divadelnej blízkosti, aby spoločne zdieľali súčasné príbehy o odolnosti, ktoré sa…",
+   "url": "https://goout.net/cs/nad-a-bez/szwhkqy/",
+   "sources": [
+    "goout.net – Prešov"
+   ],
+   "key": "2fbaca02a026",
+   "topics": [],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-22",
+   "new": true
+  },
+  {
    "title": "Silvestrovský beh",
    "start": "2026-12-31T09:00:00",
    "end": null,
@@ -1394,13 +1370,12 @@
    "start": "2026-12-31T19:00:00",
    "end": "2027-01-31T00:00:00",
    "all_day": false,
-   "place": "Námestie sv. Martina, centrum mesta Lipany",
+   "place": "",
    "city": "Lipany",
    "organizer": "Pútač.sk",
    "description": "Mesto Lipany srdečne pozýva obyvateľov i návštevníkov na Silvester v meste Lipany , ktorý sa uskutoční v centre mesta na námestí. Kedy? 31. decembra 2026 (štvrtok) od 19:00 do 22:00 Kde? Námestie sv. Martina, centrum mesta Lipany Davide Mattioli j e zárukou temperamentnej talianskej energie a skvelej zábavy, pri ktorej si zaspieva a zatancuje celé publikum. Veríme, že pozvanie prijmete, a tešíme sa na spoločné lúčenie sa so starým rokom. Zdroj: Pútač.sk",
    "url": "https://www.regionsaris.sk/podujatie/silvester-v-meste-lipany/",
    "sources": [
-    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "6d8aa093010a",
@@ -1600,29 +1575,6 @@
    ],
    "key": "8a96ad96ca2b",
    "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Žabky Kvapky",
-   "start": "2027-01-10T16:00:00",
-   "end": "2027-01-10T23:59:59",
-   "all_day": false,
-   "place": "Alexander Duchnovič Theatre, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Autorská rozprávka Žabky Kvapky od Divadla Etudy prinesie príbeh žabiek Kvapa a Kvapky a ich jazierka. Kvap sa pripravuje na žabiu olympiádu a Kvapka sa stará o svoje lekná. Ich život pri jazierku však naruší plán vybudovať na jeho mieste zábavný park. Žabky sa preto spolu s novou kamarátkou Ivankou pokúsia zachrániť svoj domov. Veselé predstavenie s pesničkami približuje deťom tému ochrany vody, žiab a prírody. Malí diváci sa zapoja aj do diania na javisku. Sedenie je voľné. Deti do 2 rokov…",
-   "url": "https://goout.net/cs/zabky-kvapky/szvrfqy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "73de831dbd92",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
    "free": false,
    "community": false,
    "notes": [],
@@ -1923,29 +1875,6 @@
    "new": true
   },
   {
-   "title": "Viva Opera! – Eva Pieronová",
-   "start": "2027-01-23T18:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Eva Pieronová a jej VIVA OPERA – večer, v ktorom hudba spája svety a emócie nemajú hranice. Kedy? 23.1.2027 (sobota) o 18:00 Kde? Evanjelické kolégium, Prešov Čaká vás pestrý hudobný program, v ktorom sa noblesa opery prelína s krásou populárnych melódií, virtuozitou a temperamentom. Večer plný kontrastov, prekvapení a emócií, ktoré oslovia milovníkov klasickej hudby aj tých, ktorí ju chcú objaviť v nových podobách. Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/viva-opera-eva-pieronova/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "980b8b88a21d",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
    "title": "Večer najlepších filmov a seriálov roka 2026 s Petrom Konečným",
    "start": "2027-01-28T19:00:00",
    "end": "2027-01-31T00:00:00",
@@ -2187,15 +2116,14 @@
   {
    "title": "Tour Jubilantom 2027: Vec + Kriss Krimm & Zverina",
    "start": "2027-02-19T20:00:00",
-   "end": "2027-02-25T00:00:00",
+   "end": "2027-02-19T23:59:59",
    "all_day": false,
    "place": "Wave – centrum nezávislej kultúry, Prešov",
    "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Veselý album s veselým vizuálom vyráža rozveseliť fanúšikov na Tour Jubilantom 2027 . Oslavovať hudbu a život budeme vo veselej kombinácii. Keďže sa Zverina nanominoval na albume do 3 skladieb, zaistil si miesto v zostave. Rodovo a vekovo to vyváži Kriss Krimm , ktorá bude mať vonku ešte čerstvejší album Patterns a príde tiež s vlastnou šou. Kedy? 19.2.2027 (piatok) o 20:00 Kde? Wave, Prešov Vstupenky kúpite TU . Budeme mať so sebou exkluzívny čerstvý merch, a aj vinyly a CD, ktoré vám radi…",
-   "url": "https://www.regionsaris.sk/podujatie/tour-jubilantom-2027-vec-kriss-krimm-zverina/",
+   "organizer": "",
+   "description": "Text organizátora: Veselý album s veselým vizuálom vyráža rozveseliť fanúšikov na Tour Jubilantom 2027. Oslavovať hudbu a život budeme vo veselej kombinácii. Keďže sa Zverina nanominoval na albume do 3 skladieb, zaistil si miesto v zostave. Rodovo a vekovo to vyváži Kriss Krimm, ktorá bude mať vonku ešte čerstvejší album a príde tiež s vlastnou šou. Budeme mať so sebou exkluzívny čerstvý merch, a aj vinyly a CD, ktoré vám radi podpíšeme. Poriadne si to napočúvajte, nech ste pripravení!",
+   "url": "https://goout.net/cs/tour-jubilantom-2027-vec+kriss-krimm-and-zverina/szbvopy/",
    "sources": [
-    "Región Šariš",
     "goout.net – Prešov"
    ],
    "key": "c2b9a3249b68",
