@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T13:30:03",
+ "updated": "2026-12-23T13:05:15",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 83,
+   "count": 82,
    "note": "Región Šariš API"
   },
   {
@@ -68,7 +68,7 @@
    "name": "Hvezdáreň a planetárium Prešov",
    "url": "https://astropresov.sk/",
    "ok": true,
-   "count": 32,
+   "count": 31,
    "note": "Events Calendar"
   },
   {
@@ -81,9 +81,9 @@
   {
    "name": "Mesto Lipany",
    "url": "https://www.lipany.sk/kalendar/iCalFeed?category=0&ongoing=0",
-   "ok": false,
-   "count": 0,
-   "note": "TypeError: fetch failed"
+   "ok": true,
+   "count": 19,
+   "note": "iCal"
   },
   {
    "name": "Pridané verejnosťou",
@@ -136,6 +136,27 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
+   "new": true
+  },
+  {
+   "title": "Prešov Night Run",
+   "start": "2026-09-20T00:00:00",
+   "end": "2027-01-31T00:00:00",
+   "all_day": true,
+   "place": "",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "Po vydarených ročníkoch pokračujeme ďalej s našim atmosférickým behom Prešov Night Run! A bude to ešte väčšie, ešte krajšie, bude to proste zážitok! Kedy? 20.9.2026 (nedeľa) Ide o nesúťažný beh v centre Prešova, na ktorom vás bude čakať viac ako 13 hudobno-svetelných zón! Dj, umelci, svetelné dekorácie! A to nie je vôbec všetko! Nebude chýbať ani zaujímavá tombola pred behom, krásna farebná kovová medaila a balíček po dobehnutí. Postupne budeme nahadzovať ďalšie informácie.",
+   "url": "https://www.regionsaris.sk/podujatie/presov-night-run/",
+   "sources": [
+    "Región Šariš"
+   ],
+   "key": "4288ed37fcb0",
+   "topics": [],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-23",
    "new": true
   },
   {
@@ -234,14 +255,15 @@
   {
    "title": "Vernisáž predajnej výstavy obrazov MaryArt",
    "start": "2026-11-20T00:00:00",
-   "end": "2027-02-26T00:00:00",
+   "end": "2027-02-26T23:59:00",
    "all_day": true,
-   "place": "",
+   "place": "Mestská galéria Lipany",
    "city": "Lipany",
-   "organizer": "",
+   "organizer": "Mesto Lipany",
    "description": "Srdečne vás pozývame do Mestskej galérie v Lipanoch na vernisáž a otvorenie predajnej výstavy obrazov MaryArt autorky PaedDr. Márie Lašovej. Základné informácie: Autorka diel: PaedDr. Mária Lašová, Kurátorka výstavy: Gabriela Pinterová, DiS. art., Trvanie výstavy: 20. 11. 2026 – 26. 2. 2027, Miesto: Mestská galéria v Lipanoch Slávnostná vernisáž: 20.11.2026 (piatok) o 16:30 Termín návštevy galérie si, prosím, dohodnite vopred u vedúcej oddelenia kultúry: Kontakt: Marcela Tomková, vedúca…",
    "url": "https://www.regionsaris.sk/podujatie/vernisaz-predajnej-vystavy-obrazov-maryart/",
    "sources": [
+    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "dbe721e63d61",
@@ -280,13 +302,12 @@
    "start": "2026-11-25T00:00:00",
    "end": "2026-12-31T00:00:00",
    "all_day": true,
-   "place": "Hlavná ulica",
+   "place": "",
    "city": "Prešov",
-   "organizer": "Park kultúry a oddychu Prešov",
+   "organizer": "",
    "description": "Pozývame vás na Prešovské vianočné trhy! Trvanie: 25.11.2026 - 31.12.2026 Miesto: Hlavná ulica, Prešov Vianoce chutia lepšie, keď ich trávime spolu. Aj tento rok sa Hlavná ulica premení na hlavné mesto Vianoc , kde si môžete vychutnať predvianočný čas aj posledné dni roka. 70+ vianočných stánkov 20+ vianočných koncertov Charitatívne stánky Drevený betlehem Alej vianočných stromčekov Vianočné atrakcie pre deti Klzisko Vyhliadkové kolo Vratné poháre Všetky potrebné informácie, mapu a detaily…",
    "url": "https://www.regionsaris.sk/podujatie/presovske-vianocne-trhy/",
    "sources": [
-    "PKO Prešov",
     "Región Šariš"
    ],
    "key": "cb27de1156f6",
@@ -994,48 +1015,6 @@
    "new": true
   },
   {
-   "title": "Vianočný dar",
-   "start": "2026-12-22T14:00:00",
-   "end": "2026-12-22T15:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Rodinný vianočný program o kráse zimnej oblohy a príbehu trpasličej planéty Pluto. Dĺžka trvania: 40 minút",
-   "url": "https://astropresov.sk/event/vianocny-dar-3/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "b775a9b96457",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Vianočné pocity naslepo",
-   "start": "2026-12-22T19:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "VIANOČNÉ POCITY NASLEPO Predvianočný filmový večer s prekvapením. Kedy? 22.12.2026 (utorok) o 19:00 Kde? Stromoradie, Prešov Názov filmu zostáva utajený! Vstupné je dobrovoľné a platí sa až po filme. Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/vianocne-pocity-naslepo/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "32e31f228b05",
-   "topics": [],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
    "title": "Ariadnina čelenka",
    "start": "2026-12-23T14:00:00",
    "end": "2026-12-23T15:00:00",
@@ -1084,12 +1063,13 @@
    "start": "2026-12-25T16:00:00",
    "end": "2027-01-31T00:00:00",
    "all_day": false,
-   "place": "",
+   "place": "Kostol sv. Martina v Lipanoch",
    "city": "Lipany",
    "organizer": "Pútač.sk",
    "description": "Rímskokatolícka farnosť sv. Martina a mesto Lipany pozývajú na vianočný koncert Ľudové Vianoce v podaní Cimbalovky Maradaš Škvarlovci a ich hostí. Kedy? 25.12.2026 (piatok) o 16:00 Kde? Kostol sv. Martina, Lipany Vstup: voľný Čaro vianočných sviatkov si môžete vychutnať prostredníctvom nádherných kresťanských kolied, tradičných ľudových piesní a jedinečných hudobných vystúpení . Sviatočná atmosféra a čarovné tóny cimbalovej muziky vás určite unesú. Srdečne pozývame všetkých, ktorí si chcú…",
    "url": "https://www.regionsaris.sk/podujatie/vianocny-koncert-ludove-vianoce/",
    "sources": [
+    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "64d779b37365",
@@ -1150,12 +1130,13 @@
    "start": "2026-12-27T00:00:00",
    "end": "2027-01-31T00:00:00",
    "all_day": true,
-   "place": "",
+   "place": "Telocvičňa ZŠ Komenského 113, Lipany",
    "city": "Lipany",
    "organizer": "Pútač.sk",
    "description": "V nedeľu 27. decembra 2026 sa v telocvični ZŠ Komenského 113 v Lipanoch uskutoční spomienkový halový turnaj priateľov Jána Varechu , odchovanca lipianskeho futbalu. Srdečne pozývame všetkých priaznivcov futbalu, aby spoločne podporili hráčov a pripomenuli si pamiatku Jána Varechu. Zdroj: Pútač.sk",
    "url": "https://www.regionsaris.sk/podujatie/spomienkovy-halovy-turnaj-priatelov-jana-varechu/",
    "sources": [
+    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "7421ecc90042",
@@ -1370,12 +1351,13 @@
    "start": "2026-12-31T19:00:00",
    "end": "2027-01-31T00:00:00",
    "all_day": false,
-   "place": "",
+   "place": "Námestie sv. Martina, centrum mesta Lipany",
    "city": "Lipany",
    "organizer": "Pútač.sk",
    "description": "Mesto Lipany srdečne pozýva obyvateľov i návštevníkov na Silvester v meste Lipany , ktorý sa uskutoční v centre mesta na námestí. Kedy? 31. decembra 2026 (štvrtok) od 19:00 do 22:00 Kde? Námestie sv. Martina, centrum mesta Lipany Davide Mattioli j e zárukou temperamentnej talianskej energie a skvelej zábavy, pri ktorej si zaspieva a zatancuje celé publikum. Veríme, že pozvanie prijmete, a tešíme sa na spoločné lúčenie sa so starým rokom. Zdroj: Pútač.sk",
    "url": "https://www.regionsaris.sk/podujatie/silvester-v-meste-lipany/",
    "sources": [
+    "Mesto Lipany",
     "Región Šariš"
    ],
    "key": "6d8aa093010a",
@@ -1875,6 +1857,30 @@
    "new": true
   },
   {
+   "title": "ADELA A ŠTYRIA CHLAPI",
+   "start": "2027-01-24T19:00:00",
+   "end": null,
+   "all_day": false,
+   "place": "Kino Scala Prešov",
+   "city": "Prešov",
+   "organizer": "Park kultúry a oddychu Prešov",
+   "description": "Diskusia, Stand-up comedy, Pre ženy, Pre mužov",
+   "url": "https://podujatia.pkopresov.sk/event-detail/6ae078c81a65fb5fc55ca449/",
+   "sources": [
+    "PKO Prešov"
+   ],
+   "key": "cc8e82e679a4",
+   "topics": [
+    "Prednášky a besedy",
+    "Koncerty a divadlo"
+   ],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-23",
+   "new": true
+  },
+  {
    "title": "Večer najlepších filmov a seriálov roka 2026 s Petrom Konečným",
    "start": "2027-01-28T19:00:00",
    "end": "2027-01-31T00:00:00",
@@ -2111,29 +2117,6 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Tour Jubilantom 2027: Vec + Kriss Krimm & Zverina",
-   "start": "2027-02-19T20:00:00",
-   "end": "2027-02-19T23:59:59",
-   "all_day": false,
-   "place": "Wave – centrum nezávislej kultúry, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Text organizátora: Veselý album s veselým vizuálom vyráža rozveseliť fanúšikov na Tour Jubilantom 2027. Oslavovať hudbu a život budeme vo veselej kombinácii. Keďže sa Zverina nanominoval na albume do 3 skladieb, zaistil si miesto v zostave. Rodovo a vekovo to vyváži Kriss Krimm, ktorá bude mať vonku ešte čerstvejší album a príde tiež s vlastnou šou. Budeme mať so sebou exkluzívny čerstvý merch, a aj vinyly a CD, ktoré vám radi podpíšeme. Poriadne si to napočúvajte, nech ste pripravení!",
-   "url": "https://goout.net/cs/tour-jubilantom-2027-vec+kriss-krimm-and-zverina/szbvopy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "c2b9a3249b68",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
    "new": true
   },
   {
