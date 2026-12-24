@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T13:05:15",
+ "updated": "2026-12-24T13:14:12",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 82,
+   "count": 81,
    "note": "Región Šariš API"
   },
   {
@@ -68,7 +68,7 @@
    "name": "Hvezdáreň a planetárium Prešov",
    "url": "https://astropresov.sk/",
    "ok": true,
-   "count": 31,
+   "count": 30,
    "note": "Events Calendar"
   },
   {
@@ -136,6 +136,27 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
+   "new": true
+  },
+  {
+   "title": "Živá krížová cesta",
+   "start": "2026-04-03T00:00:00",
+   "end": "2027-01-31T00:00:00",
+   "all_day": true,
+   "place": "",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "Pozývame Vás na tradičnú Živú krížovú cestu, ktorá sa uskutoční 3. apríla 2026 v centre Prešova. Dramatizované spracovanie krížovej cesty v podaní dobrovoľníkov a veriacich z farnosti Prešov – Nižná Šebastová Vám priblížia veľkonočné posolstvo priamo v uliciach nášho mesta. POZOR ZMENA: ZÁVER PROGRAMU SA USKUTOČNÍ NA NÁMESTÍ MIERU PRED BUDOVOU PSK. Na príprave a realizácii sa podieľajú: Farnosť Prešov – Nižná Šebastová OÁZA – nádej pre nový život Mesto Prešov Park kultúry a oddychu Príďte…",
+   "url": "https://www.regionsaris.sk/podujatie/ziva-krizova-cesta/",
+   "sources": [
+    "Región Šariš"
+   ],
+   "key": "375fe50d0531",
+   "topics": [],
+   "free": true,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-24",
    "new": true
   },
   {
@@ -1012,50 +1033,6 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Ariadnina čelenka",
-   "start": "2026-12-23T14:00:00",
-   "end": "2026-12-23T15:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre najmenších školákov. Rozprávka je spracovaná podľa gréckej mytológie, z ktorej sa malí návštevníci dozvedia, ako sa na oblohu dostalo súhvezdie Severnej koruny. Program pozostáva z dvoch častí. Prvá časť vyrozpráva pútavý príbeh o krásnej princeznej Ariadne, udatnom Tézeovi a netvorovi Minotaurovi. V druhej časti budú predstavené súhvezdia, ktoré sa nachádzajú v okolí severného pólu. Dĺžka trvania: 25 minút",
-   "url": "https://astropresov.sk/event/ariadnina-celenka-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "ce1f807e7dc5",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Alltide and friends (support: júlia vranuch)",
-   "start": "2026-12-23T19:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Alltide and friends (support: júlia vranuch) alltide vás pozýva na koncert tesne predtým, než sa všetko zhasne. vianočná nálada bude zaručene medzi nami (a možno aj mierne hudobná) Kedy? 23.12.2026 (streda) o 19:00 Kde? Wave, Prešov Vstupenky kúpite TU . Príďte stretnúť ľudí, s ktorými ste sa rok nevideli, a poďme sa všetci obdarovať vzájomnou prítomnosťou. počas večera budeme na stage postupne vyťahovať našich hudobných kamošov, ktorí si s nami zahrajú a zaspievajú. tešíme sa aj na náš support…",
-   "url": "https://www.regionsaris.sk/podujatie/alltide-and-friends-support-julia-vranuch/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "ba423b6ee22a",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
    "new": true
   },
   {
