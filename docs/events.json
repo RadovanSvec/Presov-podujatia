@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:14:12",
+ "updated": "2026-12-25T13:00:18",
  "status": [
   {
    "name": "Región Šariš",
@@ -12,7 +12,7 @@
    "name": "goout.net – Prešov",
    "url": "https://goout.net/cs/presov/akce/lezrhdmkk/",
    "ok": true,
-   "count": 5,
+   "count": 6,
    "note": "JSON-LD"
   },
   {
@@ -25,9 +25,9 @@
   {
    "name": "Krajská knižnica P. O. Hviezdoslava",
    "url": "https://www.kniznica-poh.sk/",
-   "ok": false,
-   "count": 0,
-   "note": "Error: HTTP 403"
+   "ok": true,
+   "count": 24,
+   "note": "odhad z textu stránky (menej presné)"
   },
   {
    "name": "Štátna vedecká knižnica",
@@ -82,7 +82,7 @@
    "name": "Mesto Lipany",
    "url": "https://www.lipany.sk/kalendar/iCalFeed?category=0&ongoing=0",
    "ok": true,
-   "count": 19,
+   "count": 18,
    "note": "iCal"
   },
   {
@@ -1103,6 +1103,27 @@
    "new": true
   },
   {
+   "title": "Štefan: Chiki Liki Tu-a + BDHS + ďalší",
+   "start": "2026-12-26T20:00:00",
+   "end": "2026-12-26T23:59:59",
+   "all_day": false,
+   "place": "Stromoradie, Prešov",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "Na Štefana vystúpia v prešovskom Stromoradí kapely Chiki Liki Tu-a, BDHS a taktiež špeciálny hostia.",
+   "url": "https://goout.net/cs/stefan-chiki-liki-tu-a+bdhs+dalsi/szstqqy/",
+   "sources": [
+    "goout.net – Prešov"
+   ],
+   "key": "f19757c2f829",
+   "topics": [],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-25",
+   "new": true
+  },
+  {
    "title": "Spomienkový halový turnaj priateľov Jána Varechu",
    "start": "2026-12-27T00:00:00",
    "end": "2027-01-31T00:00:00",
@@ -1985,6 +2006,48 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
+   "new": true
+  },
+  {
+   "title": "Aktuality",
+   "start": "2027-02-09T00:00:00",
+   "end": null,
+   "all_day": true,
+   "place": "",
+   "city": "Prešov",
+   "organizer": "Krajská knižnica P. O. Hviezdoslava v Prešove",
+   "description": "Pri príležitosti Medzinárodného dňa darovania kníh môžete tento rok potešiť čitateľov aj vy darovaním knihy našej knižnici. Obdarovať nás môžete počas celého týždňa od pondelka až do dňa zaľúbených na ktorejkoľvek pobočke. Čítaj ďalej Táňa Dubecká",
+   "url": "https://www.kniznica-poh.sk/index.php/aktuality",
+   "sources": [
+    "Krajská knižnica P. O. Hviezdoslava"
+   ],
+   "key": "6e80e3cb9f11",
+   "topics": [],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-25",
+   "new": true
+  },
+  {
+   "title": "Daruj knihu svojej knižnici",
+   "start": "2027-02-09T00:00:00",
+   "end": null,
+   "all_day": true,
+   "place": "",
+   "city": "Prešov",
+   "organizer": "Krajská knižnica P. O. Hviezdoslava v Prešove",
+   "description": "Pri príležitosti Medzinárodného dňa darovania kníh môžete tento rok potešiť čitateľov aj vy darovaním knihy našej knižnici. Obdarovať nás môžete počas celého týždňa od pondelka až do dňa zaľúbených na ktorejkoľvek pobočke. Čítaj ďalej Táňa Dubecká Aktuality",
+   "url": "https://www.kniznica-poh.sk/index.php/aktuality/1274-daruj-knihu-svojej-kniznici",
+   "sources": [
+    "Krajská knižnica P. O. Hviezdoslava"
+   ],
+   "key": "fdd518e17257",
+   "topics": [],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-25",
    "new": true
   },
   {
