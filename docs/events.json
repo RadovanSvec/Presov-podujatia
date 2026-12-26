@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-25T13:00:18",
+ "updated": "2026-12-26T12:31:46",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 81,
+   "count": 80,
    "note": "Región Šariš API"
   },
   {
@@ -25,9 +25,9 @@
   {
    "name": "Krajská knižnica P. O. Hviezdoslava",
    "url": "https://www.kniznica-poh.sk/",
-   "ok": true,
-   "count": 24,
-   "note": "odhad z textu stránky (menej presné)"
+   "ok": false,
+   "count": 0,
+   "note": "TypeError: fetch failed"
   },
   {
    "name": "Štátna vedecká knižnica",
@@ -157,6 +157,27 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-24",
+   "new": true
+  },
+  {
+   "title": "The Only Cuban Party",
+   "start": "2026-08-14T19:00:00",
+   "end": "2027-01-31T00:00:00",
+   "all_day": false,
+   "place": "",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "The Only Cuban Party - najväčšia open air latino párty na Slovensku sa vracia opäť vo veľkom štýle! Kedy? 14.8.2026 o 19:00 Kde? Jarková ulica, Prešov Čaká vás explózia energie, vášne a rytmov, ktorá opäť rozhýbe celý Prešov. Pripravte sa na nezabudnuteľnú noc plnú horúcej hudby, osviežujúcich drinkov a tanca pod holým nebom. Latino Stage : Jose Garcia & Dance Company Ďalších účinkujúcich budú predstavení postupne. Special Guests : Dominika Rošková & Matyáš Adamec",
+   "url": "https://www.regionsaris.sk/podujatie/the-only-cuban-party/",
+   "sources": [
+    "Región Šariš"
+   ],
+   "key": "7d798077080f",
+   "topics": [],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-26",
    "new": true
   },
   {
@@ -1033,30 +1054,6 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Vianočný koncert Ľudové Vianoce",
-   "start": "2026-12-25T16:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "Kostol sv. Martina v Lipanoch",
-   "city": "Lipany",
-   "organizer": "Pútač.sk",
-   "description": "Rímskokatolícka farnosť sv. Martina a mesto Lipany pozývajú na vianočný koncert Ľudové Vianoce v podaní Cimbalovky Maradaš Škvarlovci a ich hostí. Kedy? 25.12.2026 (piatok) o 16:00 Kde? Kostol sv. Martina, Lipany Vstup: voľný Čaro vianočných sviatkov si môžete vychutnať prostredníctvom nádherných kresťanských kolied, tradičných ľudových piesní a jedinečných hudobných vystúpení . Sviatočná atmosféra a čarovné tóny cimbalovej muziky vás určite unesú. Srdečne pozývame všetkých, ktorí si chcú…",
-   "url": "https://www.regionsaris.sk/podujatie/vianocny-koncert-ludove-vianoce/",
-   "sources": [
-    "Mesto Lipany",
-    "Región Šariš"
-   ],
-   "key": "64d779b37365",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
    "new": true
   },
   {
