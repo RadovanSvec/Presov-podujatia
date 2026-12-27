@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-26T12:31:46",
+ "updated": "2026-12-27T12:40:28",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 80,
+   "count": 79,
    "note": "Región Šariš API"
   },
   {
    "name": "goout.net – Prešov",
    "url": "https://goout.net/cs/presov/akce/lezrhdmkk/",
    "ok": true,
-   "count": 6,
+   "count": 5,
    "note": "JSON-LD"
   },
   {
@@ -27,7 +27,7 @@
    "url": "https://www.kniznica-poh.sk/",
    "ok": false,
    "count": 0,
-   "note": "TypeError: fetch failed"
+   "note": "Error: HTTP 403"
   },
   {
    "name": "Štátna vedecká knižnica",
@@ -337,6 +337,27 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
+   "new": true
+  },
+  {
+   "title": "Divadelné popoludnie v Ľuboticiach",
+   "start": "2026-11-22T15:30:00",
+   "end": "2027-01-31T00:00:00",
+   "all_day": false,
+   "place": "",
+   "city": "Okolie",
+   "organizer": "",
+   "description": "Deti zo ZŠ Ľubotice si pripravili program pre malých i veľkých a predvedú ho na podujatí Divadelné popoludnie v Ľuboticiach . Kedy? 22.11.2026 (nedeľa) o 15:30 Kde? Domčekovo, Ľubotice Vstupné: dobrovoľné Program: Rozprávka Drak Fero 3 bájky Scénka Babky klebetnice Príďte sa zabaviť a zapojte sa aj do spoločného spevu a tanca.",
+   "url": "https://www.regionsaris.sk/podujatie/divadelne-popoludnie-v-luboticiach/",
+   "sources": [
+    "Región Šariš"
+   ],
+   "key": "378e78599a45",
+   "topics": [],
+   "free": true,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-27",
    "new": true
   },
   {
@@ -1078,49 +1099,6 @@
    "new": true
   },
   {
-   "title": "Štefanská zábava",
-   "start": "2026-12-26T19:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "Hlavná ulica",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Milí Prešovčania a návštevníci, Park kultúry a oddychu a mesto Prešov Vás srdečne pozývajú na podujatie Štefanská zábava 2026 ! Kedy? 26.12.2026 (sobota) 19:30 ORCHESTER JEANA VALJEANA (OJV) 21:00 DJ ROBO – OLDIES PARTY Všetky informácie a podrobný program nájdete TU. Tešíme sa na Vás! Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/stefanska-zabava/",
-   "sources": [
-    "PKO Prešov",
-    "Región Šariš"
-   ],
-   "key": "b12484cb0ec3",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
-   "title": "Štefan: Chiki Liki Tu-a + BDHS + ďalší",
-   "start": "2026-12-26T20:00:00",
-   "end": "2026-12-26T23:59:59",
-   "all_day": false,
-   "place": "Stromoradie, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Na Štefana vystúpia v prešovskom Stromoradí kapely Chiki Liki Tu-a, BDHS a taktiež špeciálny hostia.",
-   "url": "https://goout.net/cs/stefan-chiki-liki-tu-a+bdhs+dalsi/szstqqy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "f19757c2f829",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-25",
-   "new": true
-  },
-  {
    "title": "Spomienkový halový turnaj priateľov Jána Varechu",
    "start": "2026-12-27T00:00:00",
    "end": "2027-01-31T00:00:00",
@@ -1274,27 +1252,6 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
-   "title": "Nad a bez",
-   "start": "2026-12-30T20:30:00",
-   "end": "2026-12-30T23:59:59",
-   "all_day": false,
-   "place": "Spojka Roastery Company, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "*Ako žiť plnohodnotný život v spoločnosti, v ktorej sa neistota a krízy stávajú súčasťou každodennosti? Kde hľadať silu? Relačná performance Nad a bez prepája osobné skúsenosti ľudí, ktorí sa naučili žiť a tvoriť aj v nepriaznivých podmienkach. Taká drzá príbehová nálož. Alebo vyžiadané inscenované rady z Prešova, ako prežiť toto všetko. Gabriela Marcinková a Filip Pavuk sa stretávajú s diváctvom v nevšednej divadelnej blízkosti, aby spoločne zdieľali súčasné príbehy o odolnosti, ktoré sa…",
-   "url": "https://goout.net/cs/nad-a-bez/szwhkqy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "2fbaca02a026",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-22",
    "new": true
   },
   {
@@ -1876,6 +1833,29 @@
    "new": true
   },
   {
+   "title": "STOPÁROV SPRIEVODCA PO GALAXII",
+   "start": "2027-01-25T19:00:00",
+   "end": null,
+   "all_day": false,
+   "place": "Kino Scala Prešov",
+   "city": "Prešov",
+   "organizer": "Park kultúry a oddychu Prešov",
+   "description": "Divadlo, Pre ženy, Pre mužov",
+   "url": "https://podujatia.pkopresov.sk/event-detail/6a744df4f6273b605b6fd83e/",
+   "sources": [
+    "PKO Prešov"
+   ],
+   "key": "fc30ae5b8c1c",
+   "topics": [
+    "Koncerty a divadlo"
+   ],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-27",
+   "new": true
+  },
+  {
    "title": "Večer najlepších filmov a seriálov roka 2026 s Petrom Konečným",
    "start": "2027-01-28T19:00:00",
    "end": "2027-01-31T00:00:00",
@@ -2112,6 +2092,30 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
+   "new": true
+  },
+  {
+   "title": "Favoritom do Srbska",
+   "start": "2027-02-12T19:00:00",
+   "end": "2027-02-12T23:59:59",
+   "all_day": false,
+   "place": "Stromoradie, Prešov",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "Text organizátora: Gabo chcel ísť do Poľska. Na motorke. Dano chcel ísť tiež. Bez motorky. Tak vzali Danovu tridsaťročnú Škodu Favorit a rozhodli sa pre Srbsko, lebo sa pridal aj Samo, ktorému sa zdalo Poľsko nudné. Viktor sľúbil, že on to celé naplánuje a zorganizuje. No nezoberte ho! A tak sme šli štyria. Je to stand-up? Je to cestovateľské kino? Je to autorské čítanie? Je to stretnutie s autormi a autogramiáda? Nikto nevie. V podstate je to všetko menované dokopy. Gabo so Samom obehnú čo…",
+   "url": "https://goout.net/cs/favoritom-do-srbska/szjihqy/",
+   "sources": [
+    "goout.net – Prešov"
+   ],
+   "key": "77c4fcdd074c",
+   "topics": [
+    "Prednášky a besedy",
+    "Koncerty a divadlo"
+   ],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-27",
    "new": true
   },
   {
