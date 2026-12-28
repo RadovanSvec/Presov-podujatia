@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27T12:40:28",
+ "updated": "2026-12-28T15:00:28",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 79,
+   "count": 78,
    "note": "Región Šariš API"
   },
   {
@@ -25,9 +25,9 @@
   {
    "name": "Krajská knižnica P. O. Hviezdoslava",
    "url": "https://www.kniznica-poh.sk/",
-   "ok": false,
-   "count": 0,
-   "note": "Error: HTTP 403"
+   "ok": true,
+   "count": 24,
+   "note": "odhad z textu stránky (menej presné)"
   },
   {
    "name": "Štátna vedecká knižnica",
@@ -82,7 +82,7 @@
    "name": "Mesto Lipany",
    "url": "https://www.lipany.sk/kalendar/iCalFeed?category=0&ongoing=0",
    "ok": true,
-   "count": 18,
+   "count": 17,
    "note": "iCal"
   },
   {
@@ -115,7 +115,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Rysavá jalovica",
@@ -222,7 +222,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Umenie (ne)myslieť – interaktívna vzdelávacia výstava",
@@ -246,7 +246,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Vianočný bus v Prešove",
@@ -269,7 +269,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Prešovskí bardi výtvarného umenia",
@@ -292,7 +292,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Vernisáž predajnej výstavy obrazov MaryArt",
@@ -316,7 +316,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Katarínska Oldies Party",
@@ -381,7 +381,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Autorská prezentácia - Jaroslav Vencálek: OKRES BARDEJOV",
@@ -517,7 +517,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Dôležité výročia v dejinách Slovenska – ponuka dokumentov",
@@ -540,7 +540,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Dotyk dvoch svetov",
@@ -563,7 +563,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Ťažko na cvičisku, ľahko na bojisku",
@@ -586,7 +586,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Výstava – Cesty ukryté v knihách",
@@ -610,7 +610,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Výstava – Jazyk a jeho podoby na príklade spisovnej slovenčiny",
@@ -634,7 +634,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Uvedenie knihy Z pokoja do pekla",
@@ -655,7 +655,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Mikuláš do rozprávky",
@@ -741,7 +741,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Mikuláš v Light Parku",
@@ -783,7 +783,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Stretnutie s Mikulášom",
@@ -895,7 +895,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "DOD Hotelová akadémia",
@@ -939,7 +939,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Kysacké Vianočné trhy",
@@ -960,7 +960,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Americké Vianoce v Bosákovej banke",
@@ -1054,7 +1054,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Degustačný špeciál vo Vieche",
@@ -1096,31 +1096,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
-  },
-  {
-   "title": "Spomienkový halový turnaj priateľov Jána Varechu",
-   "start": "2026-12-27T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
-   "place": "Telocvičňa ZŠ Komenského 113, Lipany",
-   "city": "Lipany",
-   "organizer": "Pútač.sk",
-   "description": "V nedeľu 27. decembra 2026 sa v telocvični ZŠ Komenského 113 v Lipanoch uskutoční spomienkový halový turnaj priateľov Jána Varechu , odchovanca lipianskeho futbalu. Srdečne pozývame všetkých priaznivcov futbalu, aby spoločne podporili hráčov a pripomenuli si pamiatku Jána Varechu. Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/spomienkovy-halovy-turnaj-priatelov-jana-varechu/",
-   "sources": [
-    "Mesto Lipany",
-    "Región Šariš"
-   ],
-   "key": "7421ecc90042",
-   "topics": [
-    "Výstavy a história"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Horár Jedlička",
@@ -1164,7 +1140,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Zimná obloha",
@@ -1208,7 +1184,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Vianočný dar",
@@ -1252,7 +1228,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Silvestrovský beh",
@@ -1275,7 +1251,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Silvester na hrade Šariš",
@@ -1296,7 +1272,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Silvester v meste Lipany",
@@ -1318,7 +1294,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Silvester 2026",
@@ -1341,7 +1317,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Silvester v Prešove",
@@ -1362,7 +1338,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Dôležité výročia v dejinách Slovenska – ponuka dokumentov",
@@ -1385,7 +1361,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Horár Jedlička",
@@ -1492,7 +1468,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Vianočný dar",
@@ -1536,7 +1512,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "SPRÁVA O STAVE REPUBLIKY",
@@ -1559,7 +1535,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Snow Film Fest",
@@ -1580,7 +1556,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Hudba pod hviezdnou oblohou – Enya",
@@ -1605,7 +1581,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "BURZA STAROŽITNOSTÍ A KURIOZÍT",
@@ -1626,7 +1602,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Pozorovanie večernej oblohy",
@@ -1672,7 +1648,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Horár Jedlička",
@@ -1737,7 +1713,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "100 - ČLENNÝ CIGÁNSKY ORCHESTER Z BUDAPEŠTI",
@@ -1760,7 +1736,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Vesmírne otázniky",
@@ -1874,7 +1850,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Pozorovanie večernej oblohy",
@@ -1939,7 +1915,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Hviezdy nášho neba",
@@ -1983,7 +1959,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Aktuality",
@@ -2050,7 +2026,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Mytológia a hviezdna obloha",
@@ -2095,30 +2071,6 @@
    "new": true
   },
   {
-   "title": "Favoritom do Srbska",
-   "start": "2027-02-12T19:00:00",
-   "end": "2027-02-12T23:59:59",
-   "all_day": false,
-   "place": "Stromoradie, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Text organizátora: Gabo chcel ísť do Poľska. Na motorke. Dano chcel ísť tiež. Bez motorky. Tak vzali Danovu tridsaťročnú Škodu Favorit a rozhodli sa pre Srbsko, lebo sa pridal aj Samo, ktorému sa zdalo Poľsko nudné. Viktor sľúbil, že on to celé naplánuje a zorganizuje. No nezoberte ho! A tak sme šli štyria. Je to stand-up? Je to cestovateľské kino? Je to autorské čítanie? Je to stretnutie s autormi a autogramiáda? Nikto nevie. V podstate je to všetko menované dokopy. Gabo so Samom obehnú čo…",
-   "url": "https://goout.net/cs/favoritom-do-srbska/szjihqy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "77c4fcdd074c",
-   "topics": [
-    "Prednášky a besedy",
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-27",
-   "new": true
-  },
-  {
    "title": "Rozprávanie o Slniečku",
    "start": "2027-02-13T11:00:00",
    "end": "2027-02-13T12:00:00",
@@ -2158,6 +2110,29 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
+   "new": true
+  },
+  {
+   "title": "Tour Jubilantom 2027: Vec + Kriss Krimm & Zverina",
+   "start": "2027-02-19T20:00:00",
+   "end": "2027-02-19T23:59:59",
+   "all_day": false,
+   "place": "Wave – centrum nezávislej kultúry, Prešov",
+   "city": "Prešov",
+   "organizer": "",
+   "description": "Text organizátora: Veselý album s veselým vizuálom vyráža rozveseliť fanúšikov na Tour Jubilantom 2027. Oslavovať hudbu a život budeme vo veselej kombinácii. Keďže sa Zverina nanominoval na albume do 3 skladieb, zaistil si miesto v zostave. Rodovo a vekovo to vyváži Kriss Krimm, ktorá bude mať vonku ešte čerstvejší album a príde tiež s vlastnou šou. Budeme mať so sebou exkluzívny čerstvý merch, a aj vinyly a CD, ktoré vám radi podpíšeme. Poriadne si to napočúvajte, nech ste pripravení!",
+   "url": "https://goout.net/cs/tour-jubilantom-2027-vec+kriss-krimm-and-zverina/szbvopy/",
+   "sources": [
+    "goout.net – Prešov"
+   ],
+   "key": "c2b9a3249b68",
+   "topics": [
+    "Koncerty a divadlo"
+   ],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-28",
    "new": true
   },
   {
@@ -2263,7 +2238,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-20",
-   "new": true
+   "new": false
   },
   {
    "title": "Vesmír je náš svet",
