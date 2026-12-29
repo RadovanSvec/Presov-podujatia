@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,8 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_DIR = path.join(ROOT, 'docs');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
+const REFRESH_TOKEN = process.env.REFRESH_TOKEN || '';
+const REFRESH_COOLDOWN_MS = Number(process.env.REFRESH_COOLDOWN_MS) || 60_000;
 
 const app = express();
 app.use(express.json());
@@ -15,6 +18,8 @@ app.use(express.json());
 // Basic security headers
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 });
 
@@ -54,10 +59,31 @@ app.get('/api/config', async (_req, res, next) => {
   }
 });
 
+function isAuthorizedRefresh(req) {
+  if (!REFRESH_TOKEN) return true;
+  const auth = req.get('authorization') || '';
+  const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  const headerToken = req.get('x-refresh-token') || '';
+  const candidate = bearer || headerToken;
+  if (!candidate) return false;
+  const a = Buffer.from(candidate);
+  const b = Buffer.from(REFRESH_TOKEN);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 let refreshPromise = null;
-app.post('/api/refresh', async (_req, res, next) => {
+let lastRefreshAt = 0;
+app.post('/api/refresh', async (req, res, next) => {
   try {
+    if (!isAuthorizedRefresh(req)) {
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
+    const now = Date.now();
+    if (!refreshPromise && now - lastRefreshAt < REFRESH_COOLDOWN_MS) {
+      return res.status(429).json({ error: 'Too many refresh requests. Try again later.' });
+    }
     if (!refreshPromise) {
+      lastRefreshAt = now;
       refreshPromise = runBot().finally(() => {
         refreshPromise = null;
       });

@@ -2,6 +2,11 @@
   "days_ahead": 75,
   "new_days": 7,
   "repo": "RadovanSvec/Presov-podujatia",
+  "site_url": "https://podujatia.agregat.cc",
+  "umami": {
+    "src": "https://umami.agregat.cc/script.js",
+    "website_id": "3702e850-e00d-493f-90ea-a1087f5f591e"
+  },
   "cities": ["Prešov", "Lipany", "Sabinov"],
   "default_topics": ["Prednášky a besedy", "Koncerty a divadlo", "Výstavy a história"],
   "topics": {

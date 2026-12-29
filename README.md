@@ -1,38 +1,31 @@
 # Podujatia v Prešove a okolí – bot
 
-Každý deň ráno prejde weby v Prešove (Región Šariš, PKO Prešov, goout.net, knižnice…), zlúči podujatia,
-odstráni duplikáty a vytvorí webovú stránku s popisom, miestom a organizátorom.
-Stránka má filter podľa tém (prednášky, koncerty a divadlo, výstavy), vyhľadávanie a značku **Nové**
-pri podujatiach, ktoré pribudli za posledných 7 dní. Dá sa tiež odoberať ako kalendár v mobile.
+Každý deň ráno prejde weby v Prešove a okolí (Región Šariš, PKO Prešov, goout.net, knižnice, divadlá…), zlúči podujatia,
+odstráni duplikáty a vytvorí statickú webovú stránku v priečinku `docs/` s popisom, miestom a organizátorom.
+Stránka má filter podľa tém a miest, vyhľadávanie, značku **Nové** pri podujatiach za posledných 7 dní,
+export obľúbených podujatí aj odber ako kalendár (`events.ics`) alebo RSS (`feed.xml`).
 
-## Nastavenie (asi 10 minút, zadarmo)
+## Lokálne spustenie (Node.js >= 20)
 
-1. Vytvor si účet na <https://github.com>.
-2. Vpravo hore **+ → New repository**. Názov napr. `podujatia-presov`, viditeľnosť **Public**
-   (Pages zadarmo fungujú pre verejné repozitáre). Potvrď **Create repository**.
-3. V repozitári klikni **Add file → Upload files** a nahraj tieto súbory z priečinka:
-   `bot.py`, `config.json`, `manual_events.json`, `requirements.txt`, `README.md`.
-   Potvrď **Commit changes**.
-4. Súbor s automatickým spúšťaním vytvor ručne (priečinok s bodkou sa pri nahrávaní často stratí):
-   **Add file → Create new file**, do poľa názvu napíš presne `.github/workflows/update.yml`
-   (lomky vytvoria priečinky) a vlož obsah súboru `update.yml` z tohto balíka. **Commit changes**.
-5. **Settings → Pages**: *Source* = **Deploy from a branch**, *Branch* = **main**, priečinok **/docs** → **Save**.
-6. Karta **Actions → Aktualizácia podujatí → Run workflow**. Po minúte-dvoch sa vytvorí priečinok `docs`.
-   Ak sa Actions pýtajú na povolenie, povoľ ich. Ak beh skončí chybou pri ukladaní, otvor
-   **Settings → Actions → General → Workflow permissions** a zvoľ *Read and write permissions*.
-7. Stránka bude na `https://TVOJE-MENO.github.io/podujatia-presov/`. Ďalej sa obnovuje sama každý deň
-   (zdroje môžeš vypnúť/zapnúť a pridať v `config.json`).
+```bash
+npm install
+npm run update   # stiahne podujatia a vygeneruje docs/
+npm start        # spustí lokálny Express server na http://localhost:3000
+npm test         # spustí jednotkové testy (node --test)
+```
 
-**Kalendár v mobile:** v kalendári pridaj odoberaný kalendár z adresy
-`https://TVOJE-MENO.github.io/podujatia-presov/events.ics`.
+## Nasadenie cez GitHub Pages a automatická aktualizácia
+
+1. Vytvor si verejný repozitár na <https://github.com> (alebo použi fork tohto repozitára).
+2. Automatická aktualizácia je nastavená v `.github/workflows/update.yml` (každý deň ráno + ručné spustenie cez **Actions → Aktualizácia podujatí → Run workflow**).
+3. V **Settings → Actions → General → Workflow permissions** zvoľ *Read and write permissions*, aby mohol workflow ukladať zmeny do `docs/`.
+4. V **Settings → Pages** nastav *Source* = **Deploy from a branch**, *Branch* = **main**, priečinok **/docs**.
+5. Kalendár v mobile je možné odoberať z adresy `https://TVOJA-DOMENA/events.ics`.
 
 ## Prečo si prvý beh skontrolovať
 
-Weby majú rôznu štruktúru a bot ich pri prvom behu „skúša čítať“ viacerými spôsobmi. Dolu na stránke je
+Weby majú rôznu štruktúru a bot ich číta viacerými adaptérmi. Dolu na stránke je
 rozbalovač **Stav zdrojov**: ✓ znamená, že zdroj dal podujatia, ✗ že zlyhal (a prečo).
-Ak niektorý zdroj dáva 0 podujatí alebo chybu, pošli mi jeho riadok (alebo log z karty Actions) a doladím ho.
-Niektoré weby môžu blokovať prístup z GitHubu; vtedy sa bot dá spustiť aj na tvojom počítači (`pip install -r requirements.txt`, `python bot.py`).
-
 Ak zdroj jeden deň zlyhá, ostanú zobrazené jeho podujatia z predošlého behu.
 
 ## Pridanie zdrojov a podujatí
@@ -40,7 +33,7 @@ Ak zdroj jeden deň zlyhá, ostanú zobrazené jeho podujatia z predošlého beh
 - **Nový web:** do `config.json` pridaj riadok do `sources`, napr.
   `{"name": "Mesto Sabinov", "type": "auto", "url": "https://...", "organizer": "Mesto Sabinov", "local": false}`.
   Pri `"local": false` sa podujatia ponechajú, len ak text obsahuje niektoré mesto zo zoznamu `places`.
-- **Podujatie z Facebooku alebo plagátu:** pridaj ho ručne do `manual_events.json`:
+- **Podujatie z Facebooku alebo plagátu:** pridaj ho ručne do `manual_events.json` (alebo cez tlačidlo *+ Pridať podujatie* na stránke):
   `[{"title": "Beseda", "date": "2027-01-15", "time": "17:00", "place": "Knižnica", "organizer": "…", "url": "https://…"}]`
 - **Témy a kľúčové slová** sa upravujú v `config.json` (`topics`).
 
