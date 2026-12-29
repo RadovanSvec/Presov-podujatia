@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-28T15:00:28",
+ "updated": "2026-12-29T14:25:51",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 78,
+   "count": 77,
    "note": "Región Šariš API"
   },
   {
    "name": "goout.net – Prešov",
    "url": "https://goout.net/cs/presov/akce/lezrhdmkk/",
    "ok": true,
-   "count": 5,
+   "count": 7,
    "note": "JSON-LD"
   },
   {
@@ -41,7 +41,7 @@
    "url": "https://www.djz.sk/program",
    "ok": false,
    "count": 0,
-   "note": "Error: HTTP 404"
+   "note": "TypeError: fetch failed"
   },
   {
    "name": "Divadlo Alexandra Duchnoviča",
@@ -68,21 +68,21 @@
    "name": "Hvezdáreň a planetárium Prešov",
    "url": "https://astropresov.sk/",
    "ok": true,
-   "count": 30,
-   "note": "Events Calendar"
+   "count": 9,
+   "note": "odhad z textu stránky (menej presné)"
   },
   {
    "name": "Mesto Sabinov (MsKS)",
    "url": "https://www.kulturnestredisko.sk/kic-podujatia/",
    "ok": false,
    "count": 0,
-   "note": "Error: HTTP 404"
+   "note": "Error: Anti-bot JS challenge"
   },
   {
    "name": "Mesto Lipany",
    "url": "https://www.lipany.sk/kalendar/iCalFeed?category=0&ongoing=0",
    "ok": true,
-   "count": 17,
+   "count": 16,
    "note": "iCal"
   },
   {
@@ -116,90 +116,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "Rysavá jalovica",
-   "start": "2026-01-31T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Rysavá jalovica je humorne ladená divadelná adaptácia poviedky Martina Kukučína, ktorá zobrazuje typické črty slovenského vidieckeho života. Kedy? 31.1.2026 (nedeľa) o 17:00 Kde? Kino Scala, Prešov Vstupenky kúpite TU . Príbeh sleduje jednoduchého, no dobrosrdečného gazdu Adama Krtu, ktorý sa vyberie na jarmok s úmyslom kúpiť jalovicu. Počas cesty sa však nechá zlákať alkoholom a zábavou, čo vedie k sérii komických i absurdných situácií. Hra s nadsázkou a ľudovým humorom poukazuje na ľudské…",
-   "url": "https://www.regionsaris.sk/podujatie/rysava-jalovica/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "38dbd2c0838e",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Živá krížová cesta",
-   "start": "2026-04-03T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Pozývame Vás na tradičnú Živú krížovú cestu, ktorá sa uskutoční 3. apríla 2026 v centre Prešova. Dramatizované spracovanie krížovej cesty v podaní dobrovoľníkov a veriacich z farnosti Prešov – Nižná Šebastová Vám priblížia veľkonočné posolstvo priamo v uliciach nášho mesta. POZOR ZMENA: ZÁVER PROGRAMU SA USKUTOČNÍ NA NÁMESTÍ MIERU PRED BUDOVOU PSK. Na príprave a realizácii sa podieľajú: Farnosť Prešov – Nižná Šebastová OÁZA – nádej pre nový život Mesto Prešov Park kultúry a oddychu Príďte…",
-   "url": "https://www.regionsaris.sk/podujatie/ziva-krizova-cesta/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "375fe50d0531",
-   "topics": [],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-24",
-   "new": true
-  },
-  {
-   "title": "The Only Cuban Party",
-   "start": "2026-08-14T19:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "The Only Cuban Party - najväčšia open air latino párty na Slovensku sa vracia opäť vo veľkom štýle! Kedy? 14.8.2026 o 19:00 Kde? Jarková ulica, Prešov Čaká vás explózia energie, vášne a rytmov, ktorá opäť rozhýbe celý Prešov. Pripravte sa na nezabudnuteľnú noc plnú horúcej hudby, osviežujúcich drinkov a tanca pod holým nebom. Latino Stage : Jose Garcia & Dance Company Ďalších účinkujúcich budú predstavení postupne. Special Guests : Dominika Rošková & Matyáš Adamec",
-   "url": "https://www.regionsaris.sk/podujatie/the-only-cuban-party/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "7d798077080f",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-26",
-   "new": true
-  },
-  {
-   "title": "Prešov Night Run",
-   "start": "2026-09-20T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Po vydarených ročníkoch pokračujeme ďalej s našim atmosférickým behom Prešov Night Run! A bude to ešte väčšie, ešte krajšie, bude to proste zážitok! Kedy? 20.9.2026 (nedeľa) Ide o nesúťažný beh v centre Prešova, na ktorom vás bude čakať viac ako 13 hudobno-svetelných zón! Dj, umelci, svetelné dekorácie! A to nie je vôbec všetko! Nebude chýbať ani zaujímavá tombola pred behom, krásna farebná kovová medaila a balíček po dobehnutí. Postupne budeme nahadzovať ďalšie informácie.",
-   "url": "https://www.regionsaris.sk/podujatie/presov-night-run/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "4288ed37fcb0",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-23",
-   "new": true
   },
   {
    "title": "Zberateľská výstava – Krása, ktorá pretrváva",
@@ -319,48 +235,6 @@
    "new": false
   },
   {
-   "title": "Katarínska Oldies Party",
-   "start": "2026-11-21T21:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Obec Ľubotice vás srdečne pozýva na podujatie Katarínska Oldies Party , ktoré sa bude konať už túto sobotu. Kedy? 21.11.2026 (sobota) o 21:00 Kde? Reštaurácia Euphoria, Ľubotice Vstup voľný Pripravená je pre Vás aj krásna tombola.",
-   "url": "https://www.regionsaris.sk/podujatie/katarinska-oldies-party/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "49595776c4c2",
-   "topics": [],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Divadelné popoludnie v Ľuboticiach",
-   "start": "2026-11-22T15:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Deti zo ZŠ Ľubotice si pripravili program pre malých i veľkých a predvedú ho na podujatí Divadelné popoludnie v Ľuboticiach . Kedy? 22.11.2026 (nedeľa) o 15:30 Kde? Domčekovo, Ľubotice Vstupné: dobrovoľné Program: Rozprávka Drak Fero 3 bájky Scénka Babky klebetnice Príďte sa zabaviť a zapojte sa aj do spoločného spevu a tanca.",
-   "url": "https://www.regionsaris.sk/podujatie/divadelne-popoludnie-v-luboticiach/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "378e78599a45",
-   "topics": [],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-27",
-   "new": true
-  },
-  {
    "title": "Prešovské vianočné trhy",
    "start": "2026-11-25T00:00:00",
    "end": "2026-12-31T00:00:00",
@@ -382,118 +256,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "Autorská prezentácia - Jaroslav Vencálek: OKRES BARDEJOV",
-   "start": "2026-11-26T10:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Autorská prezentácia - Jaroslav Vencálek a jeho najnovšia publikácia OKRES BARDEJOV. Kedy? 26.11.2026 o 10:00 Kde? Centrálna študovňa univerzitnej knižnice Prešovskej univerzity, Prešov",
-   "url": "https://www.regionsaris.sk/podujatie/autorska-prezentacia-jaroslav-vencalek/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "6bf2ebec63c2",
-   "topics": [
-    "Prednášky a besedy"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Medzigeneračné dialógy",
-   "start": "2026-11-26T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Nezisková organizácia Kapušany pre všetkých, n. o. Vás srdečne pozýva na posledné stretnutie s názvom Medzigeneračné dialógy. Kedy? 26.11.2026 (štvrtok) o 17:00 Kde? Denný stacionár, Terňa Facilitátor podujatia: PaedDr. Michal Smetanka Témy diskusie: - ľudské práva a tolerancia - história predsudkov a rasizmu - skúsenosti a pohľady rôznych generácií na život v komunite - kyberšikana a nenávistné prejavy - návrhy a odporúčania pre Kódex rešpektu Príďte sa podeliť o svoje názory, skúsenosti a…",
-   "url": "https://www.regionsaris.sk/podujatie/medzigeneracne-dialogy/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "baa39191786f",
-   "topics": [
-    "Výstavy a história"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Noc vonku",
-   "start": "2026-11-26T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Podujatie Noc vonku upozorňuje na problém chudoby a bezdomovectva v spoločnosti, vyjadruje zároveň solidaritu s ľuďmi, ktorí nemajú domov. Účastníci symbolicky prespia vonku, aby si uvedomili, aké náročné je žiť bez prístrešia, a podporili organizácie, ktoré pomáhajú. Spolu s OZ Vagus a ďalšími slovenskými inštitúciami chceme vo štvrtok 26. novembra 2026 od 17:00 upozorniť na túto tému a ukázať, že nám to nie je jedno. Sprievodný program netradičnej „prespávačky\" je určený pre verejnosť,…",
-   "url": "https://www.regionsaris.sk/podujatie/noc-vonku/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "eadc452a627d",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Srdce na dlani",
-   "start": "2026-11-26T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Oceňovanie Srdce na dlani má v Prešovskom kraji za sebou štvrťstoročie príbehov ľudí, ktorí svoj čas, energiu a schopnosti venujú druhým. Pri príležitosti 25. ročníka oceňovania môže verejnosť opäť nominovať jednotlivcov, skupiny, organizácie, firmy či projekty, ktoré si za svoju dobrovoľnícku činnosť zaslúžia uznanie. Kedy? 26.11.2026 o 17:00 Kde? PKO Čierny Orol, Prešov Srdce na dlani je každoročné ocenenie dobrovoľníctva, ktoré v Prešovskom kraji organizuje Prešovské dobrovoľnícke centrum .…",
-   "url": "https://www.regionsaris.sk/podujatie/srdce-na-dlani/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "b7b68adba41a",
-   "topics": [],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Vedecký seminár v rámci cyklu Minulosť našich predkov",
-   "start": "2026-11-30T13:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Štátna vedecká knižnica v Prešove, oddelenie historických knižničných fondov vás pozýva na vedecký seminár v rámci cyklu Minulosť našich predkov II. Kedy? 30.11.2026 (pondelok) o 13.00 Kde? Galéria Bibliotéka, Hlavná 99, Prešov Vstup je voľný. Podujatie je tematicky zamerané na prezentáciu kultúrneho dedičstva v podobe zachovaných slovenských literárnych pamiatok, vizuálnych prameňov či grafiky v kontexte bitky pri Moháči v roku 1526 a osmanskej expanzie do Uhorska. S prednáškami vystúpia Mgr.…",
-   "url": "https://www.regionsaris.sk/podujatie/vedecky-seminar/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "b209c3f65c17",
-   "topics": [
-    "Prednášky a besedy",
-    "Výstavy a história"
-   ],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
   },
   {
    "title": "Cestami známymi i neznámymi – výstava",
@@ -637,245 +399,9 @@
    "new": false
   },
   {
-   "title": "Uvedenie knihy Z pokoja do pekla",
-   "start": "2026-12-02T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Biskupský úrad VD ECAV na Slovensku v Prešove v spolupráci s vydavateľstvom Tranoscius pozýva na uvedenie knihy Z pokoja do pekla (Daniela Hroncová- Faklová). Kedy? 2.12.2026 (streda) o 17:00 Kde? Dvorana Evanjelického kolégia, Prešov Kniha je príbehom starého otca autorky Ondreja Maradíka, ktorý ako policajný inšpektor v Prešove pomáhal a zachraňoval židovské rodiny, za čo zaplatil životom krátko pred skončením vojny v nemeckom koncentračnom tábore Bergen- Belsen. Hudobným hosťom večera bude…",
-   "url": "https://www.regionsaris.sk/podujatie/uvedenie-knihy-z-pokoja-do-pekla/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "c1b1e4b348c7",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Mikuláš do rozprávky",
-   "start": "2026-12-04T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "MIKULÁŠ DO ROZPRÁVKY - Dom kultúry v Hanušovciach nad Topľou sa premení na čarovnú rozprávkovú krajinu plnú snehu, kúziel, smiechu a nezabudnuteľných zážitkov. Kedy? 4.12.2026 (piatok) v dopoludňajších hodinách Kde? Dom kultúry, Hanušovce nad Topľou Pre našich najmenších sme si pripravili mikulášsky program inšpirovaný obľúbenou rozprávkou MRÁZIK, v ktorom vystúpia členovia detského folklórneho súboru Vargovčanik a folklórneho súboru Vargovčan. Program je pripravený pre všetky deti materskej…",
-   "url": "https://www.regionsaris.sk/podujatie/mikulas-do-rozpravky/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "47018bfeba30",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Vianočné trhy v Ľuboticiach",
-   "start": "2026-12-05T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Pozývame vás na Vianočné trhy v Ľuboticiach! Kedy? 5.12.2026 (sobota) Kde? Námestie pred OÚ Ľubotice Okrem trhov vás čaká aj mikulášsky beh pre deti aj dospelých, kolotoč, kultúrny program a príde aj MIKULÁŠ! Všetky informácie nájdete na plagáte v galérii.",
-   "url": "https://www.regionsaris.sk/podujatie/vianocne-trhy-v-luboticiach/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "5dd6f0f81820",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Vianočné trhy s Mikulášom",
-   "start": "2026-12-05T14:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Obec Šarišské Michaľany v spolupráci so Základnou školou s materskou školou Šarišské Michaľany Vás srdečne pozývajú na Vianočné trhy a stretnutie s Mikulášom! Kedy? 5.12.2026 (sobota) od 14:00 Kde? Parkovisko pred nákupným strediskom v Šarišských Michaľanoch Prebehne aj slávnostné rozsvietenie vianočného stromčeka (16:30)!",
-   "url": "https://www.regionsaris.sk/podujatie/vianocne-trhy-s-mikulasom/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "d4c6aa247675",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Mikulášske mini trhy",
-   "start": "2026-12-05T16:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Sabinov",
-   "organizer": "",
-   "description": "Pozývame vás na Mikulášske mini trhy! Kedy? 5.12.2026 (sobota) od 16:00 do 19:00 Kde? Areál Hasičskej zbrojnice, Červenica pri Sabinove Čaká vás bohatý kultúrny program, vianočná fotobúdka, chutné víno, punč a jedlo, rozsvietenie vianočného stromčeka a o 17:00 sa môžete tešiť na slávnostný príchod Mikuláša.",
-   "url": "https://www.regionsaris.sk/podujatie/mikulasske-mini-trhy/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "84069bbff228",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Mikuláš v Light Parku",
-   "start": "2026-12-05T16:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Tisíce svetiel, rozprávkový koč a Mikuláš. Taký bude Mikuláš v LIGHT PARKU! V sobotu 5.12.2026 od 16:30 do 18:30 sa môžete v LIGHT PARK PREŠOV stretnúť s Mikulášom, anjelom a možno aj s čertom. 📍 Prešovský amfiteáter – vstup od nemocnice 🎟️ Vstupenky v predaji priamo na mieste. Nezabudnite si urobiť spoločnú fotografiu pri našom rozžiarenom koči a odniesť si tak krásnu spomienku. Pre deti máme pripravenú drobnú sladkosť. Stretnutie s Mikulášom je v cene bežnej vstupenky – bez príplatku. Kým…",
-   "url": "https://www.regionsaris.sk/podujatie/mikulas-v-light-parku/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "fb41d595fbda",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Mikulášsky večer na Drienici",
-   "start": "2026-12-05T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Obec Drienica pozýva verejnosť na Mikulášsky večer na Drienici! Kedy? 5.12.2026 (sobota) o 17:00 Kde? Obec Drienica Tešiť sa môžete na rozsvietenie vianočného stromčeka, príchod Mikuláša a tiež na Vianočnú rozprávku divadla Portál.",
-   "url": "https://www.regionsaris.sk/podujatie/mikulassky-vecer-na-drienici/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "fcbe2d1f5000",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Stretnutie s Mikulášom",
-   "start": "2026-12-05T17:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Obec Krivany vás pozýva na podujatie Stretnutie s Mikulášom spojené s rozsvietením vianočného stromčeka! Kedy? 5.12.2026 (sobota) o 17:00 Kde? Centrum obce Krivany Tešiť sa môžete aj na ochutnávku vianočného punču.",
-   "url": "https://www.regionsaris.sk/podujatie/stretnutie-s-mikulasom/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "101c8804b338",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Swingové Vianoce v kaštieli",
-   "start": "2026-12-06T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Vychutnajte si nezameniteľnú predvianočnú atmosféru na podujatí Swingové Vianoce v kaštieli , ktoré sa odohrá v krásnych historických priestoroch kaštieľa vo Finticiach. Pozývame vás cestovať v minulosti nielen čarovným prostredím, ale aj na tónoch swingového orchestra s Vianočnými melódiami. To všetko sprevádzané mikulášskym \"welcome drinkom\" a občerstvením počas koncertu. Kedy? 6.12.2026 (nedeľa) o 17:00 Kde? Kaštieľ Fintice Swingové Vianoce predstavuje program zložený z najkrajších…",
-   "url": "https://www.regionsaris.sk/podujatie/swingove-vianoce-v-kastieli/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "0f9c715abb0a",
-   "topics": [
-    "Koncerty a divadlo",
-    "Výstavy a história"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Mikulášske jazdy vo Vianočnom buse",
-   "start": "2026-12-06T13:50:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "DPMP Prešov vás srdečne pozýva na Mikulášske jazdy vo Vianočnom buse! Kedy? 6.12.2026 (nedeľa) Kde? Mesto Prešov Linky: č. 4 a č. 8 Rozpis : Linka č. 4 Odchod 13:50 zo zastávky Sídlisko III smer Pod Šalgovíkom (príchod 14:19) Odchod 14:26 zo zastávky Pod Šalgovíkom smer Sídlisko III (príchod 14:54) Rozpis: Linka č. 8 Odchod 15:00 zo zastávky Sídlisko III smer Sibírska (príchod 15:30) Odchod 15:35 zo zastávky Sibírska smer Sídlisko III cez zastávku Na Hlavnej (o 15:51, príchod na Sídlisko III o…",
-   "url": "https://www.regionsaris.sk/podujatie/mikulasske-jazdy-vo-vianocnom-buse/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "632536f866f1",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Privítanie sv. Mikuláša",
-   "start": "2026-12-06T15:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Privítanie sv. Mikuláša Tohto roku do obce Podhradík zavíta Sv. Mikuláš, kde na vás čakajú tvorivé dielne a Vianočné rozprávky a pesničky. Kedy? 6.12.2026 (nedeľa) od 15:30 Kde? Kultúrna sála OcÚ Podhradík Príchod Sv. Mikuláša očakávame o 17:30 hod. Týmto žiadame rodičov aby nahlásili počet a mená detí, pre ktoré má Sv. Mikuláš priniesť balíček. Nahlasovať počet a mená deti môžete osobne na OcÚ, alebo telefonicky na číslo +421 907 350 149, elektronicky na mail obecpodhradik@gmail.com a taktiež…",
-   "url": "https://www.regionsaris.sk/podujatie/privitanie-sv-mikulasa/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "ac49afe99d92",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "Rómski spisovatelia a spisovateľky v dielach Šarloty Bottovej",
    "start": "2026-12-07T00:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": "2027-01-11T00:00:00",
    "all_day": true,
    "place": "Štátna vedecká knižnica v Prešove",
    "city": "Prešov",
@@ -896,27 +422,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "DOD Hotelová akadémia",
-   "start": "2026-12-09T09:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Hotelová akadémia Prešov pozýva verejnosť a všetkých záujemcov o štúdium na deň otvorených dverí! Kedy? 9.12.2026 (streda) od 9:00 do 13:00 Kde? Hotelová akadémia, Baštová 32, Prešov Program: ukážky prípravy miešaných nápojov, carving a flambovanie, alternatívne spôsoby prípravy kávy, ukážky slávnostného stolovania, inovácie vo vyučovaní cudzích jazykov pomocou AI, otvorené hodiny odborných ekonomických predmetov, prezentácie zahraničnej praxe a projektov ERASMUS+ a mnoho iného. Príďte a…",
-   "url": "https://www.regionsaris.sk/podujatie/dod-hotelova-akademia/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "39e27cdea627",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
   },
   {
    "title": "Výstava súťažných prác z 27. ročníka medzinárodnej súťaže Najkrajší betlehem",
@@ -942,74 +447,6 @@
    "new": false
   },
   {
-   "title": "Kysacké Vianočné trhy",
-   "start": "2026-12-12T15:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "Srdečne Vás pozývame na Kysacké Vianočné Trhy! Kedy? 12.12.2026 (sobota) od 15:30 Kde? Pred KD Kysak Čaká vás vianočná kapustnica a bohatý kultúrny program.",
-   "url": "https://www.regionsaris.sk/podujatie/kysacke-vianocne-trhy/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "b9290d87e71b",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Americké Vianoce v Bosákovej banke",
-   "start": "2026-12-13T15:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Krajské múzeum Prešov vás srdečne pozýva na podujatie Americké Vianoce v Bosákovej banke. Kedy? 13.12.2026 (nedeľa) od 15:00 Kde? Expozícia Michala Bosáka, Bosákova banka, Prešov Vstupné: dospelí 5 €, zľavnené 2,50 € Ako vyzerali Vianoce v Amerike pred sto rokmi? A aké tradície si do novej vlasti priniesli slovenskí vysťahovalci? V nedeľu 13. decembra sa v Bosákovej banke prenesieme do čias, keď Michal Bosák žil a pôsobil za veľkou mlákou. Prostredníctvom krátkej prednášky a komentovanej…",
-   "url": "https://www.regionsaris.sk/podujatie/americke-vianoce-v-bosakovej-banke/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "86c8be070dd4",
-   "topics": [
-    "Prednášky a besedy",
-    "Výstavy a história"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Vianočné melódie LIVE",
-   "start": "2026-12-17T19:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "VIANOČNÉ MELÓDIE LIVE v Poetike Pozývame vás na hudobný večer, v ktorom sa stretnú anjelský spev Daniely Gajdošovej, klavírny sprievod Jakuba Salu a výber melódií, ktoré k Vianociam jednoducho patria. Kedy? 17.12.2026 (štvrtok) o 19:00 Kde? Poetika, Prešov Vstup voľný Daniela Gajdošová – speváčka , ktorá zaujala porotu SuperStar2026 a postúpila do TOP 50 Jakub Sala – klavirista a hudobník, autor scénickej hudby pre divadloVianoce majú svoju melódiu. A niektoré piesne dokážu navodiť tú pravú…",
-   "url": "https://www.regionsaris.sk/podujatie/vianocne-melodie-live-poetika/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "5cc2c56e6996",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": true,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "Vianoce v múzeu Solivar",
    "start": "2026-12-18T14:30:00",
    "end": "2027-01-31T00:00:00",
@@ -1030,143 +467,33 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
-   "new": true
+   "new": false
   },
   {
-   "title": "Vianočné Trhy s úsmevom",
-   "start": "2026-12-19T00:00:00",
-   "end": "2027-01-31T00:00:00",
+   "title": "Aktuálna fáza Mesiaca",
+   "start": "2026-12-29T00:00:00",
+   "end": null,
    "all_day": true,
    "place": "",
    "city": "Prešov",
-   "organizer": "",
-   "description": "Pozývame vás zažiť čaro Vianoc v jedinečnej atmosfére historickej sály PKO Čierny orol už 19. decembra. Čaká vás svet ručnej tvorby, originálnych vianočných darčekov a tradičných remesiel. Na trhoch nájdete: handmade tvorcov a ich originálne výrobky, remeselné workshopy, detský program a aktivity pre najmenších, vianočnú hudbu a sprievodný program. Súčasťou podujatia bude aj druhá certifikácia nových držiteľov značky Regionálny produkt Šariš. Príďte si vychutnať Vianoce trochu inak, v krásnom…",
-   "url": "https://www.regionsaris.sk/podujatie/vianocne-trhy-s-usmevom/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "e93fa575693b",
-   "topics": [
-    "Prednášky a besedy",
-    "Výstavy a história"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Degustačný špeciál vo Vieche",
-   "start": "2026-12-19T19:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "Degustačný špeciál vo Vieche s témou: ČERVENÉ VÍNA 2020🍷🍇 Degustačný večer bude uvedený v osvedčenej zostave Viechy, Martin a Martin. Ochutnávať sa bude výber 8 vín z produkcie viacerých vinárstiev so špeciálnou ponukou chuťoviek na zahryznutie. Kedy? 19.12.2026 (sobota) o 19:00 Kde? Vináreň a vinotéka Viecha pod Klenbami, Hlavnej 77, Prešov Vstupné a predaj vstupeniek: Počas otváracích hodín Viechy pod klenbami, 39 eur na osobu v predpredaji, 45 eur v deň konania. Platba v hotovosti na…",
-   "url": "https://www.regionsaris.sk/podujatie/degustacny-special-vo-vieche/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "7fce2532bcd3",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Štefanský výstup na Kapušiansky hrad",
-   "start": "2026-12-26T10:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Okolie",
-   "organizer": "",
-   "description": "ŠTEFANSKÝ VÝSTUP NA KAPUŠIANSKY HRAD Kedy? 26.12.2026 (sobota) o 10:30 Pozývame všetkých milovníkov turistiky, histórie a dobrej spoločnosti na tradičný Štefanský výstup na Kapušiansky hrad. Podujatie organizuje TK Jantár Kapušany ako regionálnu akciu Klubu slovenských turistov (KST). A tentokrát nás na hrade čaká aj niečo navyše! Čo sme pre vás pripravili? Spoločný sviatočný výstup na hrad. Prehliadku hradu so samotným kastelánom Zdenom Petráskom. Výstup na hradnú vežu a výhľady na okolie.…",
-   "url": "https://www.regionsaris.sk/podujatie/stefansky-vystup-na-kapusiansky-hrad/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "2f36dc000470",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Horár Jedlička",
-   "start": "2026-12-28T11:00:00",
-   "end": "2026-12-28T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
    "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre deti od 4 rokov. V úvode sa deti dozvedia, ako sa striedajú ročné obdobia a čo je pre nich typické. V jeden krásny jasný večer, keď sa na oblohe objaví súhvezdie Orión, rozpráva múdry horár Jedlička úsmevný príbeh o nebojácnom poľovníkovi Oriónovi, jeho verných psíkoch Dunčovi a Huňkovi, zlej kráľovnej Artemis, mocnom Býkovi aj o smelých kuriatkach. Program jednoduchou formou oboznamuje deti so súhvezdiami zimnej oblohy. Dĺžka trvania: 25 minút",
-   "url": "https://astropresov.sk/event/horar-jedlicka-0/",
+   "description": "",
+   "url": "https://www.moonconnection.com/",
    "sources": [
     "Hvezdáreň a planetárium Prešov"
    ],
-   "key": "e577ec755ef8",
+   "key": "8827fe7a0cbc",
    "topics": [],
    "free": false,
    "community": false,
    "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Melódia Vianoc s kapelou BASAWELL a špeciálnymi hosťami",
-   "start": "2026-12-28T18:30:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Tento rok prinesie Melódia Vianoc výnimočné spojenie koncertu a stand-upu. Kedy? 28.12.2026 o 18:30 Kde? M Aréna, Prešov Vstupenky kúpite TU . O hudobnú časť sa postará kapela Basawell so svojím vianočným koncertným programom a pozvanie prijali aj špeciálni hostia Michael Szatmary a Juraj Šoko Tabaček , ktorí sa postarajú o poriadnu dávku humoru. Koncert bude mať aj benefičný charakter a časť z výťažku zo vstupného bude venovaná na benefičný účel. Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/melodia-vianoc-s-kapelou-basawell-a-specialnymi-hostami/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "50c192a655f1",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Zimná obloha",
-   "start": "2026-12-29T14:00:00",
-   "end": "2026-12-29T15:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Patrí do cyklu programov o oblohe v jednotlivých ročných obdobiach. Je uvádzaný s krátkym predprogramom v kupole planetária – Jablko sváru a Trójska vojna (z cyklu: Olymp v časoch antiky). Dej hlavného programu sa odohráva v planetáriu, kde sa pod umelou hviezdnou oblohou rozvíja rozhovor hlavných postáv – Oskara, Karola a Katky o zimnej oblohe. Spomínajú sa typické zimné súhvezdia s najjasnejšími hviezdami a niektoré objekty (hmloviny, otvorené hviezdokopy), ktoré môžeme vidieť na zimnej…",
-   "url": "https://astropresov.sk/event/zimna-obloha-2/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "51a85483315f",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
+   "first_seen": "2026-12-29",
    "new": true
   },
   {
    "title": "Vianočný koncert pri jasličkách",
    "start": "2026-12-29T18:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1187,30 +514,30 @@
    "new": false
   },
   {
-   "title": "Vianočný dar",
-   "start": "2026-12-30T11:00:00",
-   "end": "2026-12-30T12:00:00",
+   "title": "Nad a bez",
+   "start": "2026-12-30T18:30:00",
+   "end": "2026-12-30T23:59:59",
    "all_day": false,
-   "place": "",
+   "place": "Spojka Roastery Company, Prešov",
    "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Rodinný vianočný program o kráse zimnej oblohy a príbehu trpasličej planéty Pluto. Dĺžka trvania: 40 minút",
-   "url": "https://astropresov.sk/event/vianocny-dar-1/",
+   "organizer": "",
+   "description": "*Ako žiť plnohodnotný život v spoločnosti, v ktorej sa neistota a krízy stávajú súčasťou každodennosti? Kde hľadať silu? Relačná performance Nad a bez prepája osobné skúsenosti ľudí, ktorí sa naučili žiť a tvoriť aj v nepriaznivých podmienkach. Taká drzá príbehová nálož. Alebo vyžiadané inscenované rady z Prešova, ako prežiť toto všetko. Gabriela Marcinková a Filip Pavuk sa stretávajú s diváctvom v nevšednej divadelnej blízkosti, aby spoločne zdieľali súčasné príbehy o odolnosti, ktoré sa…",
+   "url": "https://goout.net/cs/nad-a-bez/szgikqy/",
    "sources": [
-    "Hvezdáreň a planetárium Prešov"
+    "goout.net – Prešov"
    ],
-   "key": "43a002916f3a",
+   "key": "2fbaca02a026",
    "topics": [],
    "free": false,
    "community": false,
    "notes": [],
-   "first_seen": "2026-12-21",
+   "first_seen": "2026-12-29",
    "new": true
   },
   {
    "title": "Zvuková vlna: Worst of 2026",
    "start": "2026-12-30T20:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1256,7 +583,7 @@
   {
    "title": "Silvester na hrade Šariš",
    "start": "2026-12-31T11:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1277,7 +604,7 @@
   {
    "title": "Silvester v meste Lipany",
    "start": "2026-12-31T19:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": "2026-12-31T23:59:00",
    "all_day": false,
    "place": "Námestie sv. Martina, centrum mesta Lipany",
    "city": "Lipany",
@@ -1322,7 +649,7 @@
   {
    "title": "Silvester v Prešove",
    "start": "2026-12-31T23:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1364,90 +691,6 @@
    "new": false
   },
   {
-   "title": "Horár Jedlička",
-   "start": "2027-01-02T11:00:00",
-   "end": "2027-01-02T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre deti od 4 rokov. V úvode sa deti dozvedia, ako sa striedajú ročné obdobia a čo je pre nich typické. V jeden krásny jasný večer, keď sa na oblohe objaví súhvezdie Orión, rozpráva múdry horár Jedlička úsmevný príbeh o nebojácnom poľovníkovi Oriónovi, jeho verných psíkoch Dunčovi a Huňkovi, zlej kráľovnej Artemis, mocnom Býkovi aj o smelých kuriatkach. Program jednoduchou formou oboznamuje deti so súhvezdiami zimnej oblohy. Dĺžka trvania: 25 minút",
-   "url": "https://astropresov.sk/event/horar-jedlicka-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "6cf20783d588",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Cesta Miri",
-   "start": "2027-01-04T11:00:00",
-   "end": "2027-01-04T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program je vhodný pre deti od 5 rokov, rodičov aj starých rodičov. Príbeh veľryby Miri a starého vráskavca. Je to príbeh o mori, oblohe, ale aj o dôležitosti rodinného puta. Spolu s veľrybou Mirou budeme cestovať šírim oceánom od severného pólu až k južnému. Zoznámime sa po ceste s ľadovými medveďmi a ich príbehom o veľkom Nanukovi. Na južnej oblohe sa zoznámime so súhvezdiami, o ktorých ste určite doteraz nepočuli. Dĺžka trvania: 33 minút",
-   "url": "https://astropresov.sk/event/cesta-miri-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "a48e116d9777",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Tomášova cesta ku hviezdam",
-   "start": "2027-01-05T14:00:00",
-   "end": "2027-01-05T15:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program vhodný pre mladších školákov. Malý Tomáš si nájde nového neobyčajného kamaráta – Pinkiho, ktorý nie je chlapcom, ale ozajstným svetelným lúčom. Rozpráva Tomášovi svoje zážitky z ciest kozmickým priestorom, zážitky rýchlej jazdy, stretania sa so zaujímavými telesami, tajomstvá z vnútra Slnka. Aké veľké je Slnko? Prečo žiari? Bude nám vždy dávať teplo a svetlo? Čo sú to hviezdy? Ako fungujú prírodné hodiny? Po zvedavých otázkach sa spolu vyberú na výlet slnečnou sústavou. Navštívia…",
-   "url": "https://astropresov.sk/event/tomasova-cesta-ku-hviezdam-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "d1a71a643bc4",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Zimná obloha",
-   "start": "2027-01-07T18:00:00",
-   "end": "2027-01-07T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Patrí do cyklu programov o oblohe v jednotlivých ročných obdobiach. Je uvádzaný s krátkym predprogramom v kupole planetária – Jablko sváru a Trójska vojna (z cyklu: Olymp v časoch antiky). Dej hlavného programu sa odohráva v planetáriu, kde sa pod umelou hviezdnou oblohou rozvíja rozhovor hlavných postáv – Oskara, Karola a Katky o zimnej oblohe. Spomínajú sa typické zimné súhvezdia s najjasnejšími hviezdami a niektoré objekty (hmloviny, otvorené hviezdokopy), ktoré môžeme vidieť na zimnej…",
-   "url": "https://astropresov.sk/event/zimna-obloha-0/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "74ca9bb0508c",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "ŠTEFAN ŠTEC S FAJTOU - ŠTEDRUJ",
    "start": "2027-01-08T18:00:00",
    "end": null,
@@ -1469,27 +712,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "Vianočný dar",
-   "start": "2027-01-09T11:00:00",
-   "end": "2027-01-09T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Rodinný vianočný program o kráse zimnej oblohy a príbehu trpasličej planéty Pluto. Dĺžka trvania: 40 minút",
-   "url": "https://astropresov.sk/event/vianocny-dar-2/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "8a96ad96ca2b",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
   },
   {
    "title": "Ocenení ilustrátori BIB 2025 – prvá výstavná zastávka v roku 2027 v ŠVK v Prešove",
@@ -1540,7 +762,7 @@
   {
    "title": "Snow Film Fest",
    "start": "2027-01-13T18:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1559,20 +781,19 @@
    "new": false
   },
   {
-   "title": "Hudba pod hviezdnou oblohou – Enya",
+   "title": "Hudba pod hviezdnou oblohou – Johann Sebastian Bach",
    "start": "2027-01-14T18:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
    "organizer": "Pútač.sk",
-   "description": "Hudba pod hviezdnou oblohou - Enya Do predstavy pokoja a relaxu určite zapadnú aj skladby od hudobnej ikony, Enyi. Pripravte sa na hudobnú cestu do sveta Enyiných melódií plných snov a fantázie. Objavte magické skladby, ktoré dokážu zrelaxovať myseľ a dušu a nechajte sa uniesť do tajomných svetov hudby. Zažite jedinečný hudobný zážitok s Enyou! Kedy? 28.1.2027 (štvrtok) o 18:00 Kde? Hvezdáreň a planetárium, Prešov Vstupné: 5 € Dĺžka trvania: 50 minút Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-enya/",
+   "description": "Hudba pod hviezdnou oblohou – Johann Sebastian Bach Hudobný audiovizuálny program o géniovi barokovej hudby. V zaujímavom prostredí, pod umelou nebeskou klenbou plnou žiarivých hviezd, odznievajú najvýznamnejšie hudobné diela J. S. Bacha, doplnené rozprávaním o jeho živote a tvorbe. Kedy? 14.1.2027 (štvrtok) o 18:00 Kde? Hvezdáreň a planetárium, Prešov Vstupné: 5 € Dĺžka trvania: 50 minút Zdroj: Pútač.sk",
+   "url": "https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-johann-sebastian-bach/",
    "sources": [
-    "Hvezdáreň a planetárium Prešov",
     "Región Šariš"
    ],
-   "key": "5cc6b78dcef1",
+   "key": "f79af738ef8c",
    "topics": [
     "Koncerty a divadlo",
     "Výstavy a história"
@@ -1580,8 +801,8 @@
    "free": false,
    "community": false,
    "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
+   "first_seen": "2026-12-29",
+   "new": true
   },
   {
    "title": "BURZA STAROŽITNOSTÍ A KURIOZÍT",
@@ -1605,31 +826,10 @@
    "new": false
   },
   {
-   "title": "Pozorovanie večernej oblohy",
-   "start": "2027-01-15T18:00:00",
-   "end": "2027-01-15T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "ďalekohľadmi hvezdárne.",
-   "url": "https://astropresov.sk/event/pozorovanie-vecernej-oblohy/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "e909e7c9f614",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "Novoročný koncert Diridonky",
-   "start": "2027-01-16T00:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": true,
+   "start": "2027-01-16T17:00:00",
+   "end": null,
+   "all_day": false,
    "place": "Kino Scala Prešov",
    "city": "Prešov",
    "organizer": "Pútač.sk",
@@ -1649,48 +849,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "Horár Jedlička",
-   "start": "2027-01-16T11:00:00",
-   "end": "2027-01-16T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre deti od 4 rokov. V úvode sa deti dozvedia, ako sa striedajú ročné obdobia a čo je pre nich typické. V jeden krásny jasný večer, keď sa na oblohe objaví súhvezdie Orión, rozpráva múdry horár Jedlička úsmevný príbeh o nebojácnom poľovníkovi Oriónovi, jeho verných psíkoch Dunčovi a Huňkovi, zlej kráľovnej Artemis, mocnom Býkovi aj o smelých kuriatkach. Program jednoduchou formou oboznamuje deti so súhvezdiami zimnej oblohy. Dĺžka trvania: 25 minút",
-   "url": "https://astropresov.sk/event/horar-jedlicka-2/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "0acfcfe1ca4c",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Po západe Slnka",
-   "start": "2027-01-21T18:00:00",
-   "end": "2027-01-21T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program popisuje oblohu v istý jarný deň v 21. storočí v našich zemepisných šírkach, na severnom póle, na zemskom rovníku a na južnom póle. Okrem planét, najjasnejších hviezd a známych súhvezdí sa spomínajú najznámejšie galaxie, hmloviny a hviezdokopy, ktoré sú zároveň všeobecne charakterizované. Názorne je vysvetlený polárny deň a polárna noc. Spomenuté sú extrasolárne planéty a rádiová správa pre prípadné mimozemské civilizácie. Dĺžka trvania: 40 minút",
-   "url": "https://astropresov.sk/event/po-zapade-slnka/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "ecd2d627629a",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
   },
   {
    "title": "RIADITEĽKY ZEMEGULE",
@@ -1739,29 +897,6 @@
    "new": false
   },
   {
-   "title": "Vesmírne otázniky",
-   "start": "2027-01-23T11:00:00",
-   "end": "2027-01-23T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Hudobný program pre deti od 5 do 9 rokov spracovaný formou muzikálu. Prostredníctvom veselých pesničiek sa deti oboznamujú so Zemou a jej najbližším okolím – s Mesiacom, súhvezdiami, Slnkom a jeho súrodencami hviezdami. Baladickou piesňou 9-poschodový dom sú predstavené všetky planéty slnečnej sústavy. V závere zaznieva optimistická pieseň Lúče. Piesne sú prepojené dialógmi medzi Mesiacom, kométou Amálkou a dievčatkom Klárkou. Dĺžka trvania: 36 minút",
-   "url": "https://astropresov.sk/event/vesmirne-otazniky/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "9db8e42204d3",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "K-POP DETSKÁ SHOW",
    "start": "2027-01-23T14:00:00",
    "end": null,
@@ -1782,7 +917,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-21",
-   "new": true
+   "new": false
   },
   {
    "title": "ADELA A ŠTYRIA CHLAPI",
@@ -1832,9 +967,33 @@
    "new": true
   },
   {
+   "title": "Hudba pod hviezdnou oblohou – Enya",
+   "start": "2027-01-28T18:00:00",
+   "end": null,
+   "all_day": false,
+   "place": "",
+   "city": "Prešov",
+   "organizer": "Pútač.sk",
+   "description": "Hudba pod hviezdnou oblohou - Enya Do predstavy pokoja a relaxu určite zapadnú aj skladby od hudobnej ikony, Enyi. Pripravte sa na hudobnú cestu do sveta Enyiných melódií plných snov a fantázie. Objavte magické skladby, ktoré dokážu zrelaxovať myseľ a dušu a nechajte sa uniesť do tajomných svetov hudby. Zažite jedinečný hudobný zážitok s Enyou! Kedy? 28.1.2027 (štvrtok) o 18:00 Kde? Hvezdáreň a planetárium, Prešov Vstupné: 5 € Dĺžka trvania: 50 minút Zdroj: Pútač.sk",
+   "url": "https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-enya/",
+   "sources": [
+    "Región Šariš"
+   ],
+   "key": "5cc6b78dcef1",
+   "topics": [
+    "Koncerty a divadlo",
+    "Výstavy a história"
+   ],
+   "free": false,
+   "community": false,
+   "notes": [],
+   "first_seen": "2026-12-20",
+   "new": false
+  },
+  {
    "title": "Večer najlepších filmov a seriálov roka 2026 s Petrom Konečným",
    "start": "2027-01-28T19:00:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1853,51 +1012,9 @@
    "new": false
   },
   {
-   "title": "Pozorovanie večernej oblohy",
-   "start": "2027-01-29T18:00:00",
-   "end": "2027-01-29T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "ďalekohľadmi hvezdárne.",
-   "url": "https://astropresov.sk/event/pozorovanie-vecernej-oblohy-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "0f3433dc636d",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Martin a hviezda",
-   "start": "2027-01-30T11:00:00",
-   "end": "2027-01-30T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre deti od 4 rokov o Martinovi a jeho ceste za žiarivou hviezdou. Cesta k jeho hviezdičke je veľmi zaujímavá, lebo je plná stretnutí s vesmírnymi telesami. Martin opustí našu Zem, potom slnečnú sústavu a preletí aj okolo niektorých súhvezdí. Pretože sa mu podarí dostať sa celkom blízko k vytúženej hviezde, naučí sa od nej peknú riekanku. Dĺžka trvania: 30 minút",
-   "url": "https://astropresov.sk/event/martin-a-hviezda/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "9615efb5c4e8",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "ZA OPONOU – Výnimočné príbehy, výnimoční ľudia",
    "start": "2027-01-30T18:30:00",
-   "end": "2027-01-31T00:00:00",
+   "end": null,
    "all_day": false,
    "place": "",
    "city": "Prešov",
@@ -1918,30 +1035,9 @@
    "new": false
   },
   {
-   "title": "Hviezdy nášho neba",
-   "start": "2027-02-04T18:00:00",
-   "end": "2027-02-04T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Zameriava sa na niektoré výnimočné hviezdy nášho neba a niektoré extrémne objekty – neutrónové hviezdy, pulzary, supernovy a čierne diery v súvislosti s najnovšími vedeckými výsledkami ich výskumu. Na pozadí rozprávania o oblohe počas školského roka, teda od jesene do leta, sú uvedené zaujímavé informácie o konkrétnych hviezdach, ako aj o vývoji hviezd vo všeobecnosti – od vzniku, cez najdlhšiu fázu ich existencie, až po zánik. Rozobraté sú záverečné štádiá vývoja hviezd podľa hmotností a tiež…",
-   "url": "https://astropresov.sk/event/hviezdy-nasho-neba/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "95411249471b",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "Všetko čo má Ander rád",
    "start": "2027-02-07T00:00:00",
-   "end": "2027-02-25T00:00:00",
+   "end": null,
    "all_day": true,
    "place": "",
    "city": "Sabinov",
@@ -2006,7 +1102,7 @@
   {
    "title": "Hudba pod hviezdnou oblohou – The Beatles",
    "start": "2027-02-11T00:00:00",
-   "end": "2027-02-25T00:00:00",
+   "end": null,
    "all_day": true,
    "place": "",
    "city": "Prešov",
@@ -2014,7 +1110,6 @@
    "description": "Hudba pod hviezdnou oblohou – The Beatles Kedy? 11.2.2027 (štvrtok) Kde? Hvezdáreň a planetárium, Prešov Vstupné: 5 € pre 2 osoby Dĺžka trvania: 60 minút Hudobný audiovizuálny program v planetáriu o rockovej skupine 60-tych rokov 20. storočia The Beatles , ktorej piesne si podmanili celý svet. Alebo inak, príbeh štyroch mladíkov z Liverpoolu, ktorí svojou hudbou, textami ale i konaním nezmazateľne ovplyvnili vývoj populárnej hudby. Zdroj: Pútač.sk",
    "url": "https://www.regionsaris.sk/podujatie/hudba-pod-hviezdnou-oblohou-the-beatles/",
    "sources": [
-    "Hvezdáreň a planetárium Prešov",
     "Región Šariš"
    ],
    "key": "f12d8919f78d",
@@ -2027,90 +1122,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "Mytológia a hviezdna obloha",
-   "start": "2027-02-12T17:00:00",
-   "end": "2027-02-12T18:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Vstupné: 4,00 € pre 2 osoby Rozprávanie o antických mytologických predstavách, ich pôvode a význame. Najvýraznejším nebeským telesám – Slnku, Mesiacu a planétam – boli priradené božské vlastnosti. Mnohé súhvezdia nočnej oblohy predstavovali mytologické postavy, opradené tými najzaujímavejšími ľudskými a zvieracími príbehmi. Na pozadí týchto rozprávaní sa návštevník postupne oboznámi s najvýraznejšími súhvezdiami severnej hviezdnej oblohy a ich zvláštnosťami. Dĺžka trvania: 41 minút",
-   "url": "https://astropresov.sk/event/mytologia-a-hviezdna-obloha-0/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "20d91b6aae02",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Pozorovanie večernej oblohy",
-   "start": "2027-02-12T18:00:00",
-   "end": "2027-02-12T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "ďalekohľadmi hvezdárne.",
-   "url": "https://astropresov.sk/event/pozorovanie-vecernej-oblohy-2/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "c43d817c13dd",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Rozprávanie o Slniečku",
-   "start": "2027-02-13T11:00:00",
-   "end": "2027-02-13T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre deti od 4 rokov. V rozprávke sú vysvetlené základné vlastnosti Slnka. Je Slnko zdrojom tepla a svetla? Aká je veľkosť Slnka v porovnaní s inými hviezdami? Aké sú prejavy slnečnej činnosti? Je rozdiel medzi hviezdou a planétou? Dĺžka trvania: 18 minút",
-   "url": "https://astropresov.sk/event/rozpravanie-o-slniecku/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "f4c7af51cbfa",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Obloha nad nami",
-   "start": "2027-02-18T18:00:00",
-   "end": "2027-02-18T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program vhodný pre prvú návštevu, určený dospelým a dospievajúcim. Pútavou formou ponúka základné astronomické informácie tak, že návštevník získava všeobecný obraz o vesmíre, jeho stavbe, vzdialenostiach, o postavení Zeme vo vesmíre a dôsledkoch tohto postavenia pre život na Zemi a každodenný život človeka. Program je uvádzaný krátkym predprogramom vo hviezdnej sále – Od Veľkého tresku k oblohe nad nami (fyzika vesmíru). Dĺžka trvania: 41 minút",
-   "url": "https://astropresov.sk/event/obloha-nad-nami/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "0e23df1d43dd",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
   },
   {
    "title": "Tour Jubilantom 2027: Vec + Kriss Krimm & Zverina",
@@ -2136,90 +1147,6 @@
    "new": true
   },
   {
-   "title": "Ariadnina čelenka",
-   "start": "2027-02-20T11:00:00",
-   "end": "2027-02-20T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomická rozprávka pre najmenších školákov. Rozprávka je spracovaná podľa gréckej mytológie, z ktorej sa malí návštevníci dozvedia, ako sa na oblohu dostalo súhvezdie Severnej koruny. Program pozostáva z dvoch častí. Prvá časť vyrozpráva pútavý príbeh o krásnej princeznej Ariadne, udatnom Tézeovi a netvorovi Minotaurovi. V druhej časti budú predstavené súhvezdia, ktoré sa nachádzajú v okolí severného pólu. Dĺžka trvania: 25 minút",
-   "url": "https://astropresov.sk/event/ariadnina-celenka/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "7bea2c96e2de",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Slnko a hodinár",
-   "start": "2027-02-22T11:00:00",
-   "end": "2027-02-22T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program o hodinách a čase pre najmenších školákov. Opäť sa začína nový deň. Všetci sa prebúdzajú – zvieratká, vtáčiky, ľudia. Tu si na svoje prichádzajú všetky budíky, pretože majú dôležitú úlohu. Ale aké to bolo kedysi, keď budíkov na svete nebolo? Program ponúka prehlad hodín od gnómonu, hodín s plavákom, presýpacích hodín, kyvadlových hodín, až po moderné budíky. V závere sa deti formou riekaniek naučia určovať čas podla ručičkových hodín. Dĺžka trvania: 28 minút",
-   "url": "https://astropresov.sk/event/slnko-a-hodinar-0/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "5d53724a4157",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Mesiac na vandrovke",
-   "start": "2027-02-23T14:00:00",
-   "end": "2027-02-23T15:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program vhodný pre najmenších školákov. Počas programu sa deti stávajú svedkami pútavých rozhovorov Slnka a Mesiaca. Dozvedia sa, čo robí Slnko na oblohe počas dna a aj to, prečo Mesiac mení na oblohe svoj výzor. Múdry Povozník ich zoznámi s niektorými súhvezdiami a Vodnár im vyrozpráva veselú rozprávku. Dĺžka trvania: 24 minút",
-   "url": "https://astropresov.sk/event/mesiac-na-vandrovke/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "2ec16253d948",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Princ Peter",
-   "start": "2027-02-24T11:00:00",
-   "end": "2027-02-24T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Astronomický rozprávkový program vhodný pre mladších školákov. Pôvodný rozprávkový program pod umelou hviezdnou oblohou planetária je spracovaný v štýle klasickej rozprávky. Princ Peter požiada princeznú Drahoslavu o ruku. Musí však splniť jednu úlohu, a to správne odpovedať na otázku: Čo je na tomto svete najdrahšie? Na odpoveď má iba jeden pokus. Aby neriskoval a nezlyhal, vyberie sa do ríše hviezd a poradí sa s najmúdrejším kráľom vo vesmíre – veľkým Jupiterom. Ako sa dostane do ríše hviezd,…",
-   "url": "https://astropresov.sk/event/princ-peter-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "9aba26bc9cb1",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
    "title": "Peťa Polnišová & Evelyn: Inžinierky lásky (comedy show)",
    "start": "2027-02-25T17:30:00",
    "end": "2027-02-25T23:59:59",
@@ -2239,90 +1166,6 @@
    "notes": [],
    "first_seen": "2026-12-20",
    "new": false
-  },
-  {
-   "title": "Vesmír je náš svet",
-   "start": "2027-02-25T18:00:00",
-   "end": "2027-02-25T19:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Stručný prehľad projekčných možností prístroja planetária pri vysvetľovaní niektorých astronomických javov a zákonitostí. Po popise prístroja nasleduje ukážka nočnej oblohy a niektorých významných súhvezdí, obohatená rozprávaním antických mýtických príbehov. Názorne sa vysvetľuje striedanie dna a noci a ďalej výška Slnka napoludnie v priebehu striedajúcich sa ročných období. Zaujímavá je ukážka oblohy pozorovateľnej zo severného pólu, z rovníka a z južného pólu. V závere sa zobrazuje zdanlivý…",
-   "url": "https://astropresov.sk/event/vesmir-je-nas-svet-0/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "5447f9ba4bdf",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Tomášova cesta ku hviezdam",
-   "start": "2027-02-26T11:00:00",
-   "end": "2027-02-26T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Program vhodný pre mladších školákov. Malý Tomáš si nájde nového neobyčajného kamaráta – Pinkiho, ktorý nie je chlapcom, ale ozajstným svetelným lúčom. Rozpráva Tomášovi svoje zážitky z ciest kozmickým priestorom, zážitky rýchlej jazdy, stretania sa so zaujímavými telesami, tajomstvá z vnútra Slnka. Aké veľké je Slnko? Prečo žiari? Bude nám vždy dávať teplo a svetlo? Čo sú to hviezdy? Ako fungujú prírodné hodiny? Po zvedavých otázkach sa spolu vyberú na výlet slnečnou sústavou. Navštívia…",
-   "url": "https://astropresov.sk/event/tomasova-cesta-ku-hviezdam/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "8b7a212a9fee",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Pozorovanie večernej oblohy",
-   "start": "2027-02-26T19:00:00",
-   "end": "2027-02-26T20:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "ďalekohľadmi hvezdárne.",
-   "url": "https://astropresov.sk/event/pozorovanie-vecernej-oblohy-3/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "6abf44bb6244",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
-  },
-  {
-   "title": "Potulky oblohou",
-   "start": "2027-02-27T11:00:00",
-   "end": "2027-02-27T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Čo je to Slnko a prečo je také veľké? Prečo cez deň na oblohe nevidíme hviezdy? Ako ďaleko sú hviezdy? Sú všetky rovnako jasné? Čo sú to súhvezdia? Ako vyzerá Veľký voz alebo Malý voz alebo Lýra? Počuli ste už niečo o Mliečnej ceste? Prečo planéty tiež žiaria na oblohe? Tieto a mnohé ďalšie otázky program pútavo skúma a zodpovedá. Dĺžka trvania: 20 minút",
-   "url": "https://astropresov.sk/event/potulky-oblohou/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "1b921db35cab",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-21",
-   "new": true
   }
  ]
 }
