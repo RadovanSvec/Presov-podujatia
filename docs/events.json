@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-30T13:39:25",
+ "updated": "2026-12-31T13:56:26",
  "status": [
   {
    "name": "Región Šariš",
    "url": "https://www.regionsaris.sk/wp-json/wp/v2/podujatie?per_page=100&orderby=date&order=desc",
    "ok": true,
-   "count": 77,
+   "count": 76,
    "note": "Región Šariš API"
   },
   {
    "name": "goout.net – Prešov",
    "url": "https://goout.net/cs/presov/akce/lezrhdmkk/",
    "ok": true,
-   "count": 7,
+   "count": 5,
    "note": "JSON-LD"
   },
   {
@@ -68,7 +68,7 @@
    "name": "Hvezdáreň a planetárium Prešov",
    "url": "https://astropresov.sk/",
    "ok": true,
-   "count": 28,
+   "count": 27,
    "note": "Events Calendar"
   },
   {
@@ -132,30 +132,6 @@
    ],
    "key": "9b08a0264b63",
    "topics": [
-    "Výstavy a história"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
-   "title": "Umenie (ne)myslieť – interaktívna vzdelávacia výstava",
-   "start": "2026-11-04T00:00:00",
-   "end": "2026-12-31T00:00:00",
-   "all_day": true,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Krajská knižnica P. O. Hviezdoslava v Prešove pozýva žiakov končiacich ročníkov základných a stredných škôl, školské kolektívy aj širokú verejnosť na interaktívnu vzdelávaciu výstavu UMENIE (NE)MYSLIEŤ, ktorá sa venuje téme radikalizácie mladých ľudí a možnostiam jej prevencie prostredníctvom kritického myslenia. Výstava bude sprístupnená od 4. novembra do 31. decembra 2026 v pivničných priestoroch knižnice na Slovenskej 18 v Prešove. Interaktívna výstava UMENIE (NE)MYSLIEŤ približuje príčiny,…",
-   "url": "https://www.regionsaris.sk/podujatie/umenie-nemysliet-interaktivna-vzdelavacia-vystava/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "c20dccaef943",
-   "topics": [
-    "Prednášky a besedy",
     "Výstavy a história"
    ],
    "free": false,
@@ -1038,71 +1014,6 @@
    "new": false
   },
   {
-   "title": "Vianočný dar",
-   "start": "2026-12-30T11:00:00",
-   "end": "2026-12-30T12:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Hvezdáreň a planetárium v Prešove",
-   "description": "Rodinný vianočný program o kráse zimnej oblohy a príbehu trpasličej planéty Pluto. Dĺžka trvania: 40 minút",
-   "url": "https://astropresov.sk/event/vianocny-dar-1/",
-   "sources": [
-    "Hvezdáreň a planetárium Prešov"
-   ],
-   "key": "43a002916f3a",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-30",
-   "new": true
-  },
-  {
-   "title": "Nad a bez",
-   "start": "2026-12-30T18:30:00",
-   "end": "2026-12-30T23:59:59",
-   "all_day": false,
-   "place": "Spojka Roastery Company, Prešov",
-   "city": "Prešov",
-   "organizer": "",
-   "description": "*Ako žiť plnohodnotný život v spoločnosti, v ktorej sa neistota a krízy stávajú súčasťou každodennosti? Kde hľadať silu? Relačná performance Nad a bez prepája osobné skúsenosti ľudí, ktorí sa naučili žiť a tvoriť aj v nepriaznivých podmienkach. Taká drzá príbehová nálož. Alebo vyžiadané inscenované rady z Prešova, ako prežiť toto všetko. Gabriela Marcinková a Filip Pavuk sa stretávajú s diváctvom v nevšednej divadelnej blízkosti, aby spoločne zdieľali súčasné príbehy o odolnosti, ktoré sa…",
-   "url": "https://goout.net/cs/nad-a-bez/szgikqy/",
-   "sources": [
-    "goout.net – Prešov"
-   ],
-   "key": "2fbaca02a026",
-   "topics": [],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-29",
-   "new": true
-  },
-  {
-   "title": "Zvuková vlna: Worst of 2026",
-   "start": "2026-12-30T20:00:00",
-   "end": "2027-01-31T00:00:00",
-   "all_day": false,
-   "place": "",
-   "city": "Prešov",
-   "organizer": "Pútač.sk",
-   "description": "Zvuková vlna: Worst of 2026 Ani v roku 2026 vás Worst of neminie! Opäť sa spoločne obzrieme za tým najhorším, čo hudobná scéna za uplynulých dvanásť mesiacov vyprodukovala. Kedy? 30.12.2026 (streda) o 20:00 Kde? Wave, Prešov Vstupenky kúpite TU . Čaká vás tradičná dávka (ne)zabudnuteľných hitov, hudobných katastrof, bizarných trendov a umeleckých rozhodnutí, pri ktorých zostáva rozum stáť. Tešíme sa na Vás! Zdroj: Pútač.sk",
-   "url": "https://www.regionsaris.sk/podujatie/zvukova-vlna-worst-of-2026/",
-   "sources": [
-    "Región Šariš"
-   ],
-   "key": "0c5c1bd57808",
-   "topics": [
-    "Koncerty a divadlo"
-   ],
-   "free": false,
-   "community": false,
-   "notes": [],
-   "first_seen": "2026-12-20",
-   "new": false
-  },
-  {
    "title": "Silvestrovský beh",
    "start": "2026-12-31T09:00:00",
    "end": null,
@@ -1678,7 +1589,7 @@
    "community": false,
    "notes": [],
    "first_seen": "2026-12-23",
-   "new": true
+   "new": false
   },
   {
    "title": "STOPÁROV SPRIEVODCA PO GALAXII",
